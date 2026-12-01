@@ -13,8 +13,11 @@ export function Logo({ href = "#top", className }: { href?: string; className?: 
         .filter(Boolean)
         .join(" ")}
     >
-      <span className="whitespace-nowrap font-display text-logo font-medium">
-        ARTHA <span className="sr-only">&amp;</span><Spiral className="relative top-0.5 inline-block size-5 -translate-x-px" /> EARTH
+      <span className="flex items-center gap-2 whitespace-nowrap font-display text-logo font-medium">
+        <span className="-mr-0.5">ARTHA</span>
+        <span className="sr-only">&amp;</span>
+        <Spiral className="-mr-px size-5 shrink-0" />
+        <span>EARTH</span>
       </span>
       <span className="mt-0.75 text-logo-tag font-medium">VEDIC KNOWLEDGE</span>
     </a>

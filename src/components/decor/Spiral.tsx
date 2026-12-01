@@ -1,5 +1,6 @@
 // Спіраль, що замінює «&» у логотипі: розкручується від центру
 // й закінчується у верхньому правому куті.
+// viewBox зсунуто так, щоб намальована спіраль стояла рівно по центру рамки.
 const TURNS = 2.1;
 const STEPS = 140;
 const END_ANGLE = -Math.PI / 4;
@@ -22,7 +23,7 @@ const PATH = buildPath();
 
 export function Spiral({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+    <svg className={className} viewBox="-0.655 -1.195 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
       <path d={PATH} />
     </svg>
   );
