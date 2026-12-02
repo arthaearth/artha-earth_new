@@ -24,3 +24,4 @@ export const Hover: Story = { parameters: { pseudo: { hover: true } } };
 export const Focus: Story = { parameters: { pseudo: { focusVisible: true } } };
 export const Disabled: Story = { args: { disabled: true } };
 export const WithHint: Story = { args: { label: "Telegram або email", hint: "Так я зв'яжуся з вами після запису." } };
+export const WithError: Story = { args: { error: "Вкажіть ім'я: мінімум 2 символи." } };

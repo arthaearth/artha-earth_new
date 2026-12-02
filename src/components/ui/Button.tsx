@@ -18,14 +18,14 @@ type AsLink = Common & { href: string } & Omit<AnchorHTMLAttributes<HTMLAnchorEl
 export type ButtonProps = AsButton | AsLink;
 
 const base =
-  "inline-flex items-center justify-center whitespace-nowrap rounded-control transition " +
+  "inline-flex items-center justify-center rounded-control transition max-sm:max-w-full max-sm:text-center sm:whitespace-nowrap " +
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft " +
   "disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:cursor-not-allowed aria-disabled:opacity-45 " +
   "disabled:pointer-events-none aria-disabled:pointer-events-none";
 
 const variants: Record<Variant, string> = {
   solid:
-    "gap-7 bg-accent font-semibold text-ink-on-accent shadow-glow " +
+    "gap-4 bg-accent font-semibold text-ink-on-accent shadow-glow sm:gap-7 " +
     "hover:shadow-glow-strong hover:brightness-110",
   // межа порожньої кнопки — ink-muted (≥ 3:1), не line
   outline:
@@ -33,7 +33,7 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "min-h-control px-6 text-button",
+  md: "min-h-control px-5 py-2 text-button sm:px-6 sm:py-0",
   sm: "min-h-touch px-4.5 py-3 text-button-sm",
 };
 

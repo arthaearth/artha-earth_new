@@ -1,0 +1,32 @@
+import { useId, type InputHTMLAttributes, type ReactNode } from "react";
+import { FieldError } from "./FieldError";
+
+type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & { children: ReactNode; error?: string };
+
+/** Галочка згоди. Клік по тексту теж ставить галочку. */
+export function Checkbox({ children, error, className, id, ...rest }: Props) {
+  const auto = useId();
+  const fieldId = id ?? auto;
+  const errorId = error ? `${fieldId}-error` : undefined;
+  return (
+    <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}>
+      <label htmlFor={fieldId} className="flex min-h-touch cursor-pointer items-start gap-3 text-body-sm text-ink-soft has-disabled:cursor-not-allowed has-disabled:opacity-45">
+        <input
+          id={fieldId}
+          type="checkbox"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={errorId}
+          className={[
+            "mt-0.5 size-6 shrink-0 cursor-pointer rounded-hairline border bg-canvas-deep accent-accent scheme-dark",
+            error ? "border-danger" : "border-ink-muted",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft",
+            "disabled:cursor-not-allowed",
+          ].join(" ")}
+          {...rest}
+        />
+        <span>{children}</span>
+      </label>
+      {error && <FieldError id={errorId}>{error}</FieldError>}
+    </div>
+  );
+}
