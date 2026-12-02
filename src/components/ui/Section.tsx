@@ -60,13 +60,13 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
         <>
           {/* на телефоні картинка лежить окремою смугою знизу, на ширших екранах займає весь блок */}
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-96 lg:inset-0 lg:h-auto">
-            <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60 mix-blend-multiply" />
+            <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-90 mix-blend-multiply" />
             {/* дымка: верх закрито туманом (заголовок, текст, поля), дерева проступають нижче, де тексту немає */}
-            <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/70 via-45% to-paper/0 lg:via-paper/85 lg:via-38%" />
+            <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/75 via-35% to-paper/0 to-75% lg:via-paper/90 lg:via-34% lg:to-60%" />
           </div>
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 hidden bg-linear-to-l from-paper via-paper/85 via-50% to-paper/0 lg:block"
+            className="absolute inset-0 -z-10 hidden bg-linear-to-l from-paper via-paper/80 via-58% to-paper/0 lg:block"
           />
         </>
       )}
