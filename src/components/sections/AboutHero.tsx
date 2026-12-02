@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Spiral } from "../decor/Spiral";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 
@@ -10,7 +9,7 @@ const FACTS = [
 ];
 
 
-/** Перший екран сторінки «Про мене»: фото в рамці з розмитим лісом на тлі акварельних сосен; справа заголовок, текст і короткі факти. */
+/** Перший екран сторінки «Про мене»: фото в рамці з розмитим лісом, що розчиняється зверху й знизу, на тлі акварельних сосен; справа заголовок, текст і короткі факти. */
 export function AboutHero() {
   return (
     <section
@@ -25,12 +24,12 @@ export function AboutHero() {
         <div className="absolute inset-0 bg-linear-to-t from-paper/50 to-paper/0 to-40%" />
       </div>
       <div className="grid items-center gap-10 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16 xl:gap-24">
-        {/* рамка: розмитий ліс, верх розчиняється в беж; у центрі фото з маркою-спіраллю, унизу підпис */}
+        {/* рамка: розмитий ліс, верх і низ розчиняються в беж; у центрі фото, унизу підпис */}
         <div className="relative flex aspect-portrait w-full max-w-lg items-center justify-center lg:justify-self-end">
-          <div aria-hidden="true" className="fade-top absolute inset-0 overflow-hidden bg-paper-deep">
+          <div aria-hidden="true" className="fade-y absolute inset-0 overflow-hidden bg-paper-deep">
             <Image src="/images/hero-forest.jpg" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-35 mix-blend-multiply blur-xs" />
-            {/* зелено-коричнева заливка: світліша за темний ліс, але тепла */}
-            <div className="absolute inset-0 bg-linear-to-b from-ink-muted/30 via-ink-on-paper-soft/30 to-accent-deep/70" />
+            {/* зелено-коричнева заливка: найкрасивіша в середині, до країв розчиняється */}
+            <div className="absolute inset-0 bg-linear-to-b from-ink-muted/30 via-accent-deep/45 to-ink-muted/30" />
           </div>
           <div className="relative aspect-3/4 w-2/3">
             <Image
@@ -41,10 +40,8 @@ export function AboutHero() {
               sizes="(min-width: 1024px) 26vw, 66vw"
               className="object-cover"
             />
-            {/* марка з логотипа: ніжна коричнева спіраль у кутку фото */}
-            <Spiral className="absolute bottom-3 right-3 size-12 text-accent-deep opacity-70 md:size-14" />
           </div>
-          <p className="absolute inset-x-4 bottom-5 text-center text-micro font-medium uppercase text-ink">
+          <p className="absolute inset-x-4 bottom-5 text-center text-micro font-medium uppercase text-ink-on-paper">
             Паломництво · Бадрінатх · Індія · червень 2025
           </p>
         </div>
