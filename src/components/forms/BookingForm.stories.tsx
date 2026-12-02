@@ -131,6 +131,28 @@ export const Success: Story = {
   },
 };
 
+export const SubmitAgain: Story = {
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const fill = async () => {
+      await userEvent.type(c.getByLabelText("Ваше ім'я"), "Олена");
+      await userEvent.type(c.getByLabelText("Email"), "olena@example.com");
+      await userEvent.type(c.getByLabelText("Ваш запит"), "Хочу записатися на консультацію.");
+      await submit(c);
+    };
+    await fill();
+    await expect(await c.findByText(COPY.success)).toBeInTheDocument();
+    // кнопка повертає чисту форму, подяка зникає, курсор у першому полі
+    await userEvent.click(c.getByRole("button", { name: COPY.again }));
+    await expect(c.queryByText(COPY.success)).toBeNull();
+    await expect(c.getByLabelText("Ваше ім'я")).toHaveValue("");
+    await expect(c.getByLabelText("Ваше ім'я")).toHaveFocus();
+    // і другу заявку можна надіслати
+    await fill();
+    await expect(await c.findByText(COPY.success)).toBeInTheDocument();
+  },
+};
+
 const failAction = async (_p: BookingState, d: FormData): Promise<BookingState> => ({
   status: "error",
   message: COPY.sendFailed,

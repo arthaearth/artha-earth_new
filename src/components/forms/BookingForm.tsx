@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, type FormEvent } from "react";
+import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "../ui/Button";
 import { ErrorSummary, type ErrorItem } from "../ui/ErrorSummary";
 import { Input } from "../ui/Input";
@@ -21,8 +21,16 @@ const ID: Record<Field, string> = {
   message: "booking-message",
 };
 
-/** Форма запису на бежевому фоні: ім'я, пошта, повідомлення. Помилки показуються після натискання кнопки. */
+/**
+ * Форма запису на бежевому фоні. Після успіху показується подяка й кнопка «Надіслати ще одну заявку»:
+ * вона прибирає подяку й повертає чисту форму (кожен новий «раунд» монтується заново з порожнім станом).
+ */
 export function BookingForm({ action }: Props) {
+  const [round, setRound] = useState(0);
+  return <FormRound key={round} action={action} focusFirst={round > 0} onAgain={() => setRound((r) => r + 1)} />;
+}
+
+function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolean; onAgain: () => void }) {
   const [state, formAction, pending] = useActionState(action, INITIAL_STATE);
   const summaryRef = useRef<HTMLDivElement>(null);
   const failRef = useRef<HTMLDivElement>(null);
@@ -31,6 +39,11 @@ export function BookingForm({ action }: Props) {
   const errors = state.errors ?? {};
   const values = state.values;
   const items: ErrorItem[] = FIELDS.filter((f) => errors[f]).map((f) => ({ id: ID[f], text: errors[f] as string }));
+
+  // після «ще однієї заявки» курсор стає в перше поле
+  useEffect(() => {
+    if (focusFirst) document.getElementById(ID.name)?.focus();
+  }, [focusFirst]);
 
   // після кожного результату знімаємо блокування повторної відправки; якщо є помилки, фокус на зведення
   useEffect(() => {
@@ -56,6 +69,11 @@ export function BookingForm({ action }: Props) {
           <p className="font-display text-title font-medium italic text-ink-on-paper">{COPY.success}</p>
         )}
       </div>
+      {state.status === "success" && (
+        <Button type="button" variant="outline" onPaper className="mt-8 max-sm:w-full" onClick={onAgain}>
+          {COPY.again}
+        </Button>
+      )}
 
       {state.status !== "success" && (
         <form id="contact" action={formAction} onSubmit={onSubmit} noValidate>
