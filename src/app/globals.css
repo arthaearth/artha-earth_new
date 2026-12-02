@@ -132,7 +132,7 @@
   --container-hero: 50.625rem;
   --container-lead: 37.5rem;
   --container-sub: 36.5rem;
-  --breakpoint-xs: 26.3125rem; /* 421px: дуже вузькі телефони */
+  --breakpoint-xs: 24rem; /* 384px: від цієї ширини мови стоять у шапці біля бургера, нижче перенесені в меню */
   --breakpoint-lg: 68.75rem; /* 1100px: де меню згортається в бургер */
 
   /* ---- Трекінг ---- */

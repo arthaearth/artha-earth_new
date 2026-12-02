@@ -14,7 +14,7 @@ export const NAV = [
   { href: "#approach", label: "Мій підхід" },
   { href: "#contacts", label: "Контакти" },
 ];
-export const LANGS = ["UA", "RU", "EN"] as const;
+export const LANGS = ["UA", "RU"] as const;
 
 /** Верхнє меню: закріплюється й при прокручуванні отримує напівпрозорий розмитий фон. */
 export function SiteHeader() {
@@ -72,7 +72,7 @@ export function SiteHeader() {
           </NavLink>
         ))}
       </nav>
-      <div className="flex items-center justify-end gap-5.5">
+      <div className="flex items-center justify-end gap-1 sm:gap-5.5">
         <LangSwitcher languages={LANGS} value={lang} onChange={setLang} className="max-xs:hidden" />
         <Button href="#contacts" variant="outline" size="sm" className="max-sm:hidden">
           Записатися

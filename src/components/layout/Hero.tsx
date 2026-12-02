@@ -45,7 +45,7 @@ export function Hero() {
       <Image src="/images/light-rays.png" alt="" width={1254} height={1254} aria-hidden
         className={`${rays} right-3/100 -top-9/100 w-3/10 opacity-10 blur-xs animate-rays-2-sm sm:animate-rays-2`} />
 
-      <div aria-hidden="true" className="pointer-events-none absolute -right-30 top-yantra-top aspect-yantra w-yantra opacity-15 sm:opacity-25 lg:yantra-offset-left lg:right-auto lg:opacity-60">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-30 top-yantra-top aspect-yantra w-yantra opacity-15 lg:yantra-offset-left lg:right-auto lg:opacity-60">
         <div className="absolute inset-0 origin-yantra animate-orbit-cw motion-reduce:animate-none">
           <Image src="/images/yantra-glow-clean.png" alt="" fill sizes="570px" priority
             className="object-contain fx-smoke-a animate-smoke-1 motion-reduce:animate-none" />
