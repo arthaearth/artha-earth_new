@@ -1,4 +1,4 @@
-import { Section, type SectionTone } from "../ui/Section";
+import { Section, type SectionTone } from "./Section";
 import { Text } from "../ui/Text";
 
 const FACTS = [
@@ -19,11 +19,11 @@ export function ApproachShort({ tone = "plain", pines }: { tone?: SectionTone; p
         розуміння й спокій, а не на страх: розуміння обставин і причин уже перший крок до
         покращення ситуації.
       </Text>
-      <dl className="mt-10 grid gap-x-10 gap-y-6 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-10 grid gap-x-10 gap-y-6 md:mt-14 md:grid-cols-2 lg:grid-cols-4">
         {FACTS.map((f) => (
           <div key={f.label} className={["border-t pt-4", paper ? "border-line" : "border-line/40"].join(" ")}>
             <dt className={["text-caption font-medium uppercase", paper ? "text-accent-deep" : "text-accent"].join(" ")}>{f.label}</dt>
-            <dd className={["mt-2 text-body-sm sm:text-body", paper ? "text-ink-on-paper" : "text-ink"].join(" ")}>{f.value}</dd>
+            <dd className={["mt-2 text-body-sm md:text-body", paper ? "text-ink-on-paper" : "text-ink"].join(" ")}>{f.value}</dd>
           </div>
         ))}
       </dl>

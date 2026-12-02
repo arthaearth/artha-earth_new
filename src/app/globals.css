@@ -132,8 +132,12 @@
   --container-hero: 50.625rem;
   --container-lead: 37.5rem;
   --container-sub: 36.5rem;
+  /* Брейкпоінти: лише ці префікси, стандартні sm: і 2xl: скинуто. Мобільна версія без префікса (375). */
+  --breakpoint-*: initial;
   --breakpoint-xs: 24rem; /* 384px: від цієї ширини мови стоять у шапці біля бургера, нижче перенесені в меню */
-  --breakpoint-lg: 68.75rem; /* 1100px: де меню згортається в бургер */
+  --breakpoint-md: 48rem; /* 768px: планшет */
+  --breakpoint-lg: 64rem; /* 1024px: десктопна розкладка, повне меню */
+  --breakpoint-xl: 90rem; /* 1440px: широкі бічні поля */
 
   /* ---- Трекінг ---- */
   --tracking-eyebrow: 0.125em;

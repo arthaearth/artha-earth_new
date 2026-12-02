@@ -17,7 +17,7 @@ export function Card({ title, meta, children, className, calm, onPaper }: Props)
   return (
     <article
       className={[
-        "flex flex-col gap-4 rounded-card border p-6 sm:p-8",
+        "flex flex-col gap-4 rounded-card border p-6 md:p-8",
         onPaper ? "border-line/60 bg-paper-deep" : "border-line/40 bg-canvas-deep/50",
         className,
       ]
@@ -26,7 +26,7 @@ export function Card({ title, meta, children, className, calm, onPaper }: Props)
     >
       <Text variant="title" onPaper={onPaper}>{title}</Text>
       {meta && <p className={["text-caption font-medium uppercase", onPaper ? "text-accent-deep" : "text-accent"].join(" ")}>{meta}</p>}
-      <div className={["text-body-sm sm:text-body", onPaper ? "text-ink-on-paper-soft" : "text-ink-soft", calm ? "leading-relaxed" : ""].filter(Boolean).join(" ")}>{children}</div>
+      <div className={["text-body-sm md:text-body", onPaper ? "text-ink-on-paper-soft" : "text-ink-soft", calm ? "leading-relaxed" : ""].filter(Boolean).join(" ")}>{children}</div>
     </article>
   );
 }

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { PineLine } from "../decor/PineLine";
-import { Divider } from "./Divider";
-import { Text } from "./Text";
+import { Divider } from "../ui/Divider";
+import { Text } from "../ui/Text";
 
 export type SectionTone = "plain" | "forest" | "paper";
 
@@ -33,9 +33,9 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
       id={id}
       aria-labelledby={`${id}-title`}
       className={[
-        "relative isolate scroll-mt-header overflow-hidden px-gutter-sm py-section-sm sm:px-gutter-md lg:px-gutter lg:py-section",
+        "relative isolate scroll-mt-header overflow-hidden px-gutter-sm py-section-sm md:px-gutter-md xl:px-gutter lg:py-section",
         paper ? "bg-paper" : "",
-        forest && pines ? "pb-24 sm:pb-40 lg:pb-48" : "",
+        forest && pines ? "pb-24 md:pb-40 lg:pb-48" : "",
         className,
       ]
         .filter(Boolean)
@@ -48,7 +48,7 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
           {pines && (
             <PineLine
               className={[
-                "pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-16 w-full sm:h-28",
+                "pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-16 w-full md:h-28",
                 pines === "paper" ? "text-paper" : "text-canvas",
               ].join(" ")}
             />
@@ -64,7 +64,7 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
               alt=""
               fill
               sizes="100vw"
-              className="object-cover object-left opacity-45 mix-blend-multiply max-lg:opacity-22"
+              className="object-cover object-left opacity-22 mix-blend-multiply lg:opacity-45"
             />
             <div className="absolute inset-0 hidden bg-linear-to-l from-paper via-paper/80 via-50% to-paper/0 lg:block" />
             <div className="absolute inset-0 bg-linear-to-b from-paper/70 to-paper/0 to-18%" />
@@ -87,17 +87,17 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
           </>
         );
         return split ? (
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-24">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-24">
             <div>
               {head}
-              {intro && <div className="mt-6 sm:mt-8">{intro}</div>}
+              {intro && <div className="mt-6 md:mt-8">{intro}</div>}
             </div>
             <div>{children}</div>
           </div>
         ) : (
           <>
             {head}
-            <div className="mt-8 sm:mt-12">{children}</div>
+            <div className="mt-8 md:mt-12">{children}</div>
           </>
         );
       })()}

@@ -1,7 +1,7 @@
 import { submitBooking } from "@/app/actions/booking";
-import { BookingBlock } from "@/components/layout/BookingBlock";
-import { Hero } from "@/components/layout/Hero";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { BookingBlock } from "@/components/sections/BookingBlock";
+import { Hero } from "@/components/sections/Hero";
+import { SiteHeader } from "@/components/sections/SiteHeader";
 
 /**
  * Головна: шапка, перший екран і форма заявки. Блоки «Консультації», «Про мене», «Мій підхід» не підійшли:

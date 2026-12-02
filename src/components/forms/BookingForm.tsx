@@ -70,7 +70,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
         )}
       </div>
       {state.status === "success" && (
-        <Button type="button" variant="outline" onPaper className="mt-8 max-sm:w-full" onClick={onAgain}>
+        <Button type="button" variant="outline" onPaper className="mt-8 w-full md:w-auto" onClick={onAgain}>
           {COPY.again}
         </Button>
       )}
@@ -90,7 +90,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
           )}
           {items.length > 0 && <ErrorSummary ref={summaryRef} title={COPY.summaryTitle} errors={items} onPaper />}
 
-          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
             <Input
               id={ID.name}
               name="name"
@@ -139,7 +139,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
               hint={COPY.messageHint}
               defaultValue={values?.message ?? ""}
               error={errors.message}
-              className="sm:col-span-2"
+              className="md:col-span-2"
               onPaper
             />
           </div>
@@ -152,9 +152,9 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
             </label>
           </div>
 
-          <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-sm text-caption text-ink-on-paper-muted">{COPY.consentNote}</p>
-            <Button type="submit" withArrow onPaper disabled={pending} className="max-sm:w-full">
+          <div className="mt-10 flex flex-col gap-6 md:flex-row md:flex-wrap md:items-center md:justify-between">
+            <p className="text-caption text-ink-on-paper-muted md:max-w-sm md:grow md:basis-60">{COPY.consentNote}</p>
+            <Button type="submit" withArrow onPaper disabled={pending} className="w-full md:w-auto">
               {pending ? COPY.pending : COPY.submit}
             </Button>
           </div>

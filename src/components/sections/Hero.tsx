@@ -15,7 +15,7 @@ export function Hero() {
     <section
       data-hero
       id="top"
-      className="relative flex min-h-screen flex-col overflow-hidden bg-canvas pt-header sm:h-screen sm:min-h-hero-min sm:max-h-hero-max"
+      className="relative flex min-h-screen flex-col overflow-hidden bg-canvas pt-header md:h-screen md:min-h-hero-min md:max-h-hero-max"
     >
       {/* фільтри «течії» для золотої димки */}
       <svg width="0" height="0" className="absolute size-0" aria-hidden focusable="false">
@@ -38,14 +38,14 @@ export function Hero() {
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-canvas-deep/80 via-canvas-deep/25 via-55% to-transparent" />
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-canvas/90 via-canvas/70 via-48% to-canvas/35" />
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-canvas/70 to-transparent to-50%" />
-      <div aria-hidden="true" className="absolute inset-0 bg-canvas-deep/50 sm:hidden" />
+      <div aria-hidden="true" className="absolute inset-0 bg-canvas-deep/50 md:hidden" />
 
       <Image src="/images/light-rays.png" alt="" width={1254} height={1254} priority
-        className={`${rays} -right-1/25 -top-3/50 w-2/5 max-w-145 origin-rays animate-rays-1-sm sm:animate-rays-1`} />
+        className={`${rays} -right-1/25 -top-3/50 w-2/5 max-w-145 origin-rays animate-rays-1-sm md:animate-rays-1`} />
       <Image src="/images/light-rays.png" alt="" width={1254} height={1254} aria-hidden
-        className={`${rays} right-3/100 -top-9/100 w-3/10 opacity-10 blur-xs animate-rays-2-sm sm:animate-rays-2`} />
+        className={`${rays} right-3/100 -top-9/100 w-3/10 opacity-10 blur-xs animate-rays-2-sm md:animate-rays-2`} />
 
-      <div aria-hidden="true" className="pointer-events-none absolute -right-30 top-yantra-top aspect-yantra w-yantra opacity-15 lg:yantra-offset-left lg:right-auto lg:opacity-60">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-30 top-yantra-top aspect-yantra w-yantra opacity-15 lg:opacity-30 xl:yantra-offset-left xl:right-auto xl:opacity-60">
         <div className="absolute inset-0 origin-yantra animate-orbit-cw motion-reduce:animate-none">
           <Image src="/images/yantra-glow-clean.png" alt="" fill sizes="570px" priority
             className="object-contain fx-smoke-a animate-smoke-1 motion-reduce:animate-none" />
@@ -59,29 +59,29 @@ export function Hero() {
       </div>
       <GoldDust />
 
-      <div className="relative z-10 my-auto flex max-w-hero flex-col px-gutter-sm py-12 sm:px-gutter-md sm:py-0 lg:px-gutter">
+      <div className="relative z-10 my-auto flex max-w-hero flex-col px-gutter-sm py-12 md:px-gutter-md md:py-0 xl:px-gutter">
         <Text variant="eyebrow">Давні ведичні знання для сучасного життя</Text>
         <Text variant="display" className="mb-6 mt-5">«Сила в спокої»</Text>
-        <Text variant="lead">
+        <Text variant="lead" className="max-w-lead">
           Пізнайте свою природу. Відкрийте власні ресурси. Знайдіть внутрішню опору та ясність у
           прийнятті важливих життєвих рішень.
         </Text>
-        <Text variant="body" className="mt-2.5">
+        <Text variant="body" className="mt-2.5 max-w-sub">
           Індивідуальні консультації з Астрології (Джйотіш), ведичної нумерології, Васту та Аюрведи.
         </Text>
         <Text variant="quote" className="mt-6">Не просто практикувати йогу. Жити в йозі.</Text>
-        <div className="mt-10 flex flex-wrap items-center gap-4 sm:gap-9">
+        <div className="mt-10 flex flex-wrap items-center gap-4 md:gap-9">
           <Button href="#contacts" withArrow>Записатися на консультацію</Button>
           <Button href="#approach" variant="outline">Мій підхід</Button>
         </div>
       </div>
 
-      <footer className="relative z-10 grid items-center gap-2 px-gutter-sm pb-4.5 pt-3.5 sm:gap-6 sm:px-gutter-md lg:h-strip lg:grid-cols-bar lg:px-gutter lg:py-0">
+      <footer className="relative z-10 grid items-center gap-2 px-gutter-sm pb-4.5 pt-3.5 md:gap-6 md:px-gutter-md lg:h-strip lg:grid-cols-bar xl:px-gutter lg:py-0">
         <Divider className="absolute inset-x-0 top-0" />
-        <span className="whitespace-nowrap text-caption-fluid font-medium uppercase text-ink-soft sm:text-caption">
+        <span className="whitespace-nowrap text-caption-fluid font-medium uppercase text-ink-soft md:text-caption">
           Понад 10 років вивчення ведичних наук
         </span>
-        <ul className="flex flex-nowrap gap-list whitespace-nowrap text-caption-fluid font-medium uppercase text-ink-soft sm:text-caption">
+        <ul className="flex flex-nowrap gap-list whitespace-nowrap text-caption-fluid font-medium uppercase text-ink-soft md:text-caption">
           {DIRECTIONS.map((d, i) => (
             <li key={d} className="flex gap-list">
               {i > 0 && <span aria-hidden="true" className="font-bold text-ink-muted">·</span>}

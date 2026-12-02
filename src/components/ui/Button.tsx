@@ -20,14 +20,14 @@ type AsLink = Common & { href: string } & Omit<AnchorHTMLAttributes<HTMLAnchorEl
 export type ButtonProps = AsButton | AsLink;
 
 const base =
-  "inline-flex items-center justify-center rounded-control transition max-sm:max-w-full max-sm:text-center sm:whitespace-nowrap " +
+  "inline-flex items-center justify-center rounded-control transition max-w-full text-center md:max-w-none md:whitespace-nowrap " +
   "focus-visible:outline-2 focus-visible:outline-offset-4 " +
   "disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:cursor-not-allowed aria-disabled:opacity-45 " +
   "disabled:pointer-events-none aria-disabled:pointer-events-none";
 
 const variants: Record<Variant, string> = {
   solid:
-    "gap-4 bg-accent font-semibold text-ink-on-accent shadow-glow sm:gap-7 " +
+    "gap-4 bg-accent font-semibold text-ink-on-accent shadow-glow md:gap-7 " +
     "hover:shadow-glow-strong hover:brightness-110",
   // межа порожньої кнопки — ink-muted (≥ 3:1), не line
   outline:
@@ -35,7 +35,7 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "min-h-control px-5 py-2 text-button sm:px-6 sm:py-0",
+  md: "min-h-control px-5 py-2 text-button md:px-6 md:py-0",
   sm: "min-h-touch px-4.5 py-3 text-button-sm",
 };
 
@@ -51,7 +51,7 @@ export function Button(props: ButtonProps) {
   const { variant = "solid", size = "md", withArrow, onPaper, disabled, className, children, ...rest } = props;
   const paperVariants: Record<Variant, string> = {
     // як у «Мій підхід»: 2px рамка, що світлішає, і мʼяка зміна заливки за ті самі 150 мс
-    solid: "gap-4 border-2 border-canvas bg-canvas font-semibold text-ink hover:border-accent-deep hover:bg-ink-on-paper-soft sm:gap-7",
+    solid: "gap-4 border-2 border-canvas bg-canvas font-semibold text-ink hover:border-accent-deep hover:bg-ink-on-paper-soft md:gap-7",
     outline: "border-2 border-ink-on-paper-muted font-medium text-ink-on-paper hover:border-ink-on-paper hover:bg-ink-on-paper/5",
   };
   const cls = [base, onPaper ? "focus-visible:outline-accent-deep" : "focus-visible:outline-accent-soft", onPaper ? paperVariants[variant] : variants[variant], sizes[size], size === "sm" && variant === "outline" && !onPaper ? "bg-canvas-deep/60 font-semibold text-ink" : "", className]

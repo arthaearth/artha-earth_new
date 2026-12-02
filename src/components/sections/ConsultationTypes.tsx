@@ -1,5 +1,5 @@
 import { Card } from "../ui/Card";
-import { Section, type SectionTone } from "../ui/Section";
+import { Section, type SectionTone } from "./Section";
 import { Text } from "../ui/Text";
 
 const TYPES = [
@@ -25,7 +25,7 @@ export function ConsultationTypes({ tone = "plain", pines }: { tone?: SectionTon
         усвідомленою у думках, словах і діях, зберігати внутрішню рівновагу й щодня наближатися до
         пізнання своєї істинної природи.
       </Text>
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:mt-14">
+      <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3 md:mt-14">
         {TYPES.map((t) => (
           <li key={t.title} className="flex">
             <Card calm={calm} onPaper={paper} title={t.title} meta={"meta" in t ? t.meta : undefined} className="w-full">
