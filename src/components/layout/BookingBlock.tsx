@@ -1,10 +1,10 @@
-import { submitBooking } from "@/app/actions/booking";
+import type { BookingAction } from "@/lib/booking";
 import { BookingForm } from "../forms/BookingForm";
 import { Section } from "../ui/Section";
 import { Text } from "../ui/Text";
 
 /** Блок 5 головної: «Записатися на консультацію». Бежевий фон, зліва заголовок і текст, справа форма. Контакти будуть окремим блоком. */
-export function BookingBlock() {
+export function BookingBlock({ action }: { action: BookingAction }) {
   return (
     <Section
       id="contacts"
@@ -23,7 +23,7 @@ export function BookingBlock() {
         </div>
       }
     >
-      <BookingForm action={submitBooking} />
+      <BookingForm action={action} />
     </Section>
   );
 }

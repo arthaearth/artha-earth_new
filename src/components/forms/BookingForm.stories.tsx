@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fireEvent, userEvent, within } from "storybook/test";
 import { BookingForm } from "./BookingForm";
-import { submitBooking } from "@/app/actions/booking";
+import { validateOnlyAction } from "./demoActions";
 import { COPY, MESSAGE_LIMIT, type BookingState } from "@/lib/booking";
 
 const slow = async (): Promise<BookingState> => {
@@ -12,8 +12,8 @@ const slow = async (): Promise<BookingState> => {
 const meta = {
   title: "Forms/BookingForm",
   component: BookingForm,
-  // справжня серверна функція: вона лише перевіряє поля й повертає результат, листа не надсилає
-  args: { action: submitBooking },
+  // у Storybook лист нікуди не йде: підставлена дія лише перевіряє поля (справжня лежить у src/app/actions/booking.ts)
+  args: { action: validateOnlyAction },
   decorators: [(Story) => <div className="w-full max-w-xl bg-paper p-8"><Story /></div>],
   parameters: {
     layout: "centered",
@@ -22,7 +22,7 @@ const meta = {
         component:
           "Форма запису на бежевому фоні: ім'я, пошта, повідомлення (до 1000 символів). Помилки з'являються після натискання кнопки, а не під час друку. " +
           "Над формою зведення помилок (кожна помилка — посилання на своє поле), на нього переходить фокус; біля поля той самий текст, `aria-invalid` і `aria-describedby`. " +
-          "Введене не стирається. Поле-пастка для ботів приховане від людей і скрінрідерів. Листа форма поки не надсилає. Тексти лежать в `src/lib/booking.ts`.",
+          "Введене не стирається. Поле-пастка для ботів приховане від людей і скрінрідерів. На сайті серверна дія надсилає лист через Resend, а при збої показує повідомлення над формою й лишає введене. У Storybook лист не надсилається. Тексти лежать в `src/lib/booking.ts`.",
       },
     },
   },
@@ -128,6 +128,29 @@ export const Success: Story = {
     await expect(await c.findByText(COPY.success)).toBeInTheDocument();
     await expect(canvasElement.querySelector("form")).toBeNull(); // форма зникає
     await expect(canvasElement.querySelector('[role="status"]')).toHaveTextContent(COPY.success);
+  },
+};
+
+const failAction = async (_p: BookingState, d: FormData): Promise<BookingState> => ({
+  status: "error",
+  message: COPY.sendFailed,
+  values: { name: String(d.get("name")), email: String(d.get("email")), birthDate: "", birthTime: "", message: String(d.get("message")) },
+});
+
+export const SendFailure: Story = {
+  args: { action: failAction },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.type(c.getByLabelText("Ваше ім'я"), "Олена");
+    await userEvent.type(c.getByLabelText("Email"), "olena@example.com");
+    await userEvent.type(c.getByLabelText("Ваш запит"), "Хочу записатися на консультацію.");
+    await submit(c);
+    const alert = await c.findByText(COPY.sendFailed);
+    await expect(alert).toBeInTheDocument();
+    // успіху немає, форма на місці, введене не стерлося
+    await expect(c.queryByText(COPY.success)).toBeNull();
+    await expect(c.getByLabelText("Ваше ім'я")).toHaveValue("Олена");
+    await expect(c.getByLabelText("Ваш запит")).toHaveValue("Хочу записатися на консультацію.");
   },
 };
 

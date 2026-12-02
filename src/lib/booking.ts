@@ -15,6 +15,7 @@ export const COPY = {
   submit: "Надіслати запит",
   pending: "Надсилаю…",
   success: "Дякую! Ваш запит отримано. Я відповім найближчим часом.",
+  sendFailed: "Заявка не надіслалась. Спробуйте ще раз або напишіть мені на пошту.",
   consentNote: "Надсилаючи форму, ви погоджуєтеся на обробку даних виключно для відповіді на ваш запит.",
   errors: {
     nameEmpty: "Вкажіть ім'я",
@@ -33,6 +34,8 @@ export type BookingErrors = Partial<Record<Field, string>>;
 
 export type BookingState = {
   status: "idle" | "error" | "success";
+  /** Загальне повідомлення про збій (лист не надіслано). Показується над формою. */
+  message?: string;
   /** Помилки полів: той самий текст показується у зведенні й біля поля. */
   errors?: BookingErrors;
   /** Введені значення: React 19 очищає поля після action, тому повертаємо їх і підставляємо через defaultValue. */
@@ -83,3 +86,6 @@ export function validateBooking(v: BookingValues): BookingErrors {
   else if (v.message.length > MESSAGE_LIMIT) e.message = COPY.errors.messageTooLong;
   return e;
 }
+
+/** Серверна дія, яку викликає форма. */
+export type BookingAction = (prev: BookingState, data: FormData) => Promise<BookingState>;

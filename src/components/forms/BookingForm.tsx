@@ -5,11 +5,11 @@ import { Button } from "../ui/Button";
 import { ErrorSummary, type ErrorItem } from "../ui/ErrorSummary";
 import { Input } from "../ui/Input";
 import { Textarea } from "../ui/Textarea";
-import { COPY, FIELDS, INITIAL_STATE, TRAP_FIELD, type BookingState, type Field } from "@/lib/booking";
+import { COPY, FIELDS, INITIAL_STATE, TRAP_FIELD, type BookingAction, type Field } from "@/lib/booking";
 
 type Props = {
   /** Серверна дія. У Storybook підставляється імітація. */
-  action: (prev: BookingState, data: FormData) => Promise<BookingState>;
+  action: BookingAction;
 };
 
 // у кожного поля власний id, зведення помилок посилається на них
@@ -25,6 +25,7 @@ const ID: Record<Field, string> = {
 export function BookingForm({ action }: Props) {
   const [state, formAction, pending] = useActionState(action, INITIAL_STATE);
   const summaryRef = useRef<HTMLDivElement>(null);
+  const failRef = useRef<HTMLDivElement>(null);
   const sending = useRef(false);
 
   const errors = state.errors ?? {};
@@ -35,6 +36,7 @@ export function BookingForm({ action }: Props) {
   useEffect(() => {
     sending.current = false;
     if (items.length > 0) summaryRef.current?.focus();
+    else if (state.message) failRef.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
@@ -56,7 +58,18 @@ export function BookingForm({ action }: Props) {
       </div>
 
       {state.status !== "success" && (
-        <form action={formAction} onSubmit={onSubmit} noValidate>
+        <form id="contact" action={formAction} onSubmit={onSubmit} noValidate>
+          {state.message && items.length === 0 && (
+            <div
+              ref={failRef}
+              tabIndex={-1}
+              role="alert"
+              className="mb-8 border-l-4 border-danger-on-paper bg-paper-deep p-5 text-body-sm text-danger-on-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep scroll-mt-32"
+            >
+              <span className="sr-only">Помилка: </span>
+              {state.message}
+            </div>
+          )}
           {items.length > 0 && <ErrorSummary ref={summaryRef} title={COPY.summaryTitle} errors={items} onPaper />}
 
           <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">

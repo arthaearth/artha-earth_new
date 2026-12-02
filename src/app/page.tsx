@@ -1,3 +1,4 @@
+import { submitBooking } from "@/app/actions/booking";
 import { BookingBlock } from "@/components/layout/BookingBlock";
 import { Hero } from "@/components/layout/Hero";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -12,7 +13,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
-        <BookingBlock />
+        <BookingBlock action={submitBooking} />
       </main>
     </>
   );

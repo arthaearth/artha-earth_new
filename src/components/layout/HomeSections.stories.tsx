@@ -3,6 +3,7 @@ import { AboutShort } from "./AboutShort";
 import { ApproachShort } from "./ApproachShort";
 import { BookingBlock } from "./BookingBlock";
 import { ConsultationTypes } from "./ConsultationTypes";
+import { validateOnlyAction } from "../forms/demoActions";
 
 const meta = {
   title: "Layouts/Home sections",
@@ -25,7 +26,7 @@ const all = (tone: "plain" | "forest" | "paper") => (
     <ConsultationTypes tone={tone} />
     <AboutShort tone={tone} />
     <ApproachShort tone={tone} />
-    <BookingBlock />
+    <BookingBlock action={validateOnlyAction} />
   </>
 );
 
@@ -38,11 +39,11 @@ export const Alternating: Story = {
       <ConsultationTypes tone="paper" />
       <AboutShort tone="forest" pines="paper" />
       <ApproachShort tone="paper" />
-      <BookingBlock />
+      <BookingBlock action={validateOnlyAction} />
     </>
   ),
 };
 export const Services: Story = { render: () => <ConsultationTypes /> };
 export const About: Story = { render: () => <AboutShort /> };
 export const Approach: Story = { render: () => <ApproachShort /> };
-export const Booking: Story = { render: () => <BookingBlock /> };
+export const Booking: Story = { render: () => <BookingBlock action={validateOnlyAction} /> };
