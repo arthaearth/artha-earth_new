@@ -38,9 +38,15 @@ export function BookingBlock({ action }: { action: BookingAction }) {
           <Divider className="my-8 max-w-lead" />
           <p className="text-body-sm text-ink-on-paper-soft">Зручніше написати особисто?</p>
           <div className="mt-2 flex flex-wrap gap-x-8">
-            <ContactLink label="Telegram" icon="telegram" />
-            <ContactLink label="WhatsApp" icon="whatsapp" />
+            <ContactLink label="Telegram" icon="telegram" href="https://t.me/+380504211569" target="_blank" rel="noopener noreferrer" />
+            <ContactLink label="WhatsApp" icon="whatsapp" href="https://wa.me/380504211569" target="_blank" rel="noopener noreferrer" />
           </div>
+          <p className="mt-2 text-body-sm text-ink-on-paper-soft">
+            Телефон:{" "}
+            <a href="tel:+380504211569" className="text-ink-on-paper underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep">
+              +38 050 421 15 69
+            </a>
+          </p>
         </div>
       }
     >
