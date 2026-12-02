@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Типографіка першого екрана: eyebrow, display, lead, body, quote, caption. Текст статичний, тому станів hover/focus/disabled немає. " +
+          "Типографіка першого екрана: eyebrow, display, heading, title, lead, body, quote, caption. Текст статичний, тому станів hover/focus/disabled немає. " +
           "Display — Cormorant Garamond курсивом, решта — Manrope. Один display (h1) на сторінку; зміни тег через `as`, а не розмір.",
       },
     },
@@ -20,6 +20,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Eyebrow: Story = { args: { variant: "eyebrow", children: "Давні ведичні знання для сучасного життя" } };
 export const Display: Story = { args: { variant: "display", children: "«Сила в спокої»" } };
+export const Heading: Story = { args: { variant: "heading", children: "Жити в йозі" } };
+export const Title: Story = { args: { variant: "title", children: "Стосунки" } };
 export const Lead: Story = { args: { variant: "lead", children: "Пізнайте свою природу. Відкрийте власні ресурси." } };
 export const Body: Story = { args: { variant: "body", children: "Індивідуальні консультації з Астрології, ведичної нумерології, Васту та Аюрведи." } };
 export const Quote: Story = { args: { variant: "quote", children: "Не просто практикувати йогу. Жити в йозі." } };

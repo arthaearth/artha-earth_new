@@ -43,6 +43,15 @@
   --text-display-sm: 3.25rem;
   --text-display-sm--line-height: 1.25;
   --text-display-sm--letter-spacing: -0.058em;
+  --text-heading: 2.75rem;
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.03em;
+  --text-heading-sm: 2rem;
+  --text-heading-sm--line-height: 1.2;
+  --text-heading-sm--letter-spacing: -0.02em;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: 0em;
   --text-lead: 1.25rem;
   --text-lead--line-height: 1.44;
   --text-lead--letter-spacing: 0.05em;
@@ -90,6 +99,8 @@
   --spacing-gutter: 6.25rem; /* бічне поле сторінки, десктоп */
   --spacing-gutter-md: 2rem; /* планшет */
   --spacing-gutter-sm: 1.25rem; /* телефон */
+  --spacing-section: 7.5rem; /* вертикальний відступ секції, десктоп */
+  --spacing-section-sm: 4rem; /* телефон */
   --spacing-header: 5.8125rem; /* висота шапки */
   --spacing-header-compact: 4.75rem; /* шапка після прокручування */
   --spacing-strip: 4.625rem; /* нижній рядок першого екрана */
@@ -103,6 +114,7 @@
 
   /* ---- Пропорції та розміри контейнерів ---- */
   --aspect-yantra: 569 / 581;
+  --aspect-portrait: 4 / 5; /* місце під фото на сторінці «Про мене» */
   --aspect-cover: 2200 / 1352; /* обкладинка: пропорція фонового фото першого екрана */
   --container-hero: 50.625rem;
   --container-lead: 37.5rem;
@@ -153,6 +165,7 @@
 /* Іменовані утиліти замість значень у квадратних дужках у компонентах. */
 @utility grid-cols-bar { grid-template-columns: 1fr auto 1fr; }
 @utility grid-cols-bar-sm { grid-template-columns: auto 1fr; }
+@utility grid-cols-about { grid-template-columns: 2fr 1fr; }
 @utility gap-list { gap: 0.6em; }
 @utility origin-rays { transform-origin: 80% 12%; }
 @utility origin-yantra { transform-origin: 50% 48.5%; }

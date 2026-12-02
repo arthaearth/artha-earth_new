@@ -1,0 +1,25 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { ContactLink } from "./ContactLink";
+
+const meta = {
+  title: "Components/ContactLink",
+  component: ContactLink,
+  args: { label: "Telegram", href: "#contacts", primary: true },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Посилання на канал зв'язку: Telegram, WhatsApp, Instagram, пошта. `primary` для основних каналів. " +
+          "Без `href` це заглушка (disabled): посилання ще не додано. Межа — `ink-muted` (≥ 3:1), як у кнопки без заливки.",
+      },
+    },
+  },
+} satisfies Meta<typeof ContactLink>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const Hover: Story = { parameters: { pseudo: { hover: true } } };
+export const Focus: Story = { parameters: { pseudo: { focusVisible: true } } };
+export const Disabled: Story = { args: { href: undefined } };
+export const Secondary: Story = { args: { label: "Instagram", primary: false } };
