@@ -1,109 +1,107 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
+import { useActionState, useEffect, useRef, type FormEvent } from "react";
 import { Button } from "../ui/Button";
-import { Checkbox } from "../ui/Checkbox";
-import { FieldError } from "../ui/FieldError";
+import { ErrorSummary, type ErrorItem } from "../ui/ErrorSummary";
 import { Input } from "../ui/Input";
-import { Select } from "../ui/Select";
-import { Text } from "../ui/Text";
 import { Textarea } from "../ui/Textarea";
-import {
-  DIRECTIONS,
-  INITIAL_STATE,
-  LIMITS,
-  readValues,
-  validateBooking,
-  type BookingErrors,
-  type BookingState,
-} from "@/lib/booking";
+import { COPY, FIELDS, INITIAL_STATE, TRAP_FIELD, type BookingState, type Field } from "@/lib/booking";
 
 type Props = {
-  /** Серверна дія відправки. У Storybook підставляється імітація. */
+  /** Серверна дія. У Storybook підставляється імітація. */
   action: (prev: BookingState, data: FormData) => Promise<BookingState>;
-  className?: string;
 };
 
-/** Форма запису: показує помилки біля полів, блокується під час відправки, після успіху дякує. */
-export function BookingForm({ action, className }: Props) {
+// у кожного поля власний id, зведення помилок посилається на них
+const ID: Record<Field, string> = { name: "booking-name", email: "booking-email", message: "booking-message" };
+
+/** Форма запису на бежевому фоні: ім'я, пошта, повідомлення. Помилки показуються після натискання кнопки. */
+export function BookingForm({ action }: Props) {
   const [state, formAction, pending] = useActionState(action, INITIAL_STATE);
-  const [clientErrors, setClientErrors] = useState<BookingErrors | null>(null);
-  const formRef = useRef<HTMLFormElement>(null);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const sending = useRef(false);
 
-  // помилки з сервера мають пріоритет, поки користувач не почав виправляти
-  const errors = clientErrors ?? state.errors ?? {};
-  const values = state.values ?? {};
+  const errors = state.errors ?? {};
+  const values = state.values;
+  const items: ErrorItem[] = FIELDS.filter((f) => errors[f]).map((f) => ({ id: ID[f], text: errors[f] as string }));
 
-  // фокус на перше поле з помилкою
+  // після кожного результату знімаємо блокування повторної відправки; якщо є помилки, фокус на зведення
   useEffect(() => {
-    if (Object.keys(errors).length === 0) return;
-    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-  }, [clientErrors, state.errors]); // eslint-disable-line react-hooks/exhaustive-deps
+    sending.current = false;
+    if (items.length > 0) summaryRef.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
-    const found = validateBooking(readValues(new FormData(e.currentTarget)));
-    if (Object.keys(found).length > 0) {
-      e.preventDefault();
-      setClientErrors(found);
-    } else {
-      setClientErrors(null);
+    if (pending || sending.current) {
+      e.preventDefault(); // повторне натискання не надсилає форму вдруге
+      return;
     }
-  }
-
-  if (state.status === "success") {
-    return (
-      <div role="status" className={["flex flex-col gap-3 rounded-card border border-line/60 bg-canvas-deep/60 p-6 sm:p-8", className].filter(Boolean).join(" ")}>
-        <Text variant="title">Дякую, заявку отримано</Text>
-        <Text variant="body" className="text-ink-soft">
-          Я особисто зв&rsquo;яжуся з вами, щоб узгодити деталі консультації.
-        </Text>
-      </div>
-    );
+    sending.current = true;
   }
 
   return (
-    <form
-      ref={formRef}
-      action={formAction}
-      onSubmit={onSubmit}
-      noValidate
-      aria-describedby={state.message ? "booking-error" : undefined}
-      className={["flex flex-col gap-6", className].filter(Boolean).join(" ")}
-    >
-      <fieldset disabled={pending} className="flex flex-col gap-6 disabled:opacity-80">
-        <Select name="direction" label="Напрямок" options={DIRECTIONS} placeholder="Оберіть напрямок консультації" defaultValue={values.direction ?? ""} error={errors.direction} />
-        <Input name="name" label="Ім'я" autoComplete="name" maxLength={LIMITS.name} defaultValue={values.name ?? ""} error={errors.name} />
-        <Input
-          name="contact"
-          label="Telegram, WhatsApp або пошта"
-          autoComplete="off"
-          maxLength={LIMITS.contact}
-          defaultValue={values.contact ?? ""}
-          error={errors.contact}
-          hint="Так я зв'яжуся з вами після запису."
-        />
-        <Textarea name="message" label="Ваш запит" maxLength={LIMITS.message} defaultValue={values.message ?? ""} error={errors.message} />
-        {/* приманка для ботів: людина це поле не бачить */}
-        <div aria-hidden="true" className="sr-only">
-          <label>
-            Не заповнюйте
-            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-          </label>
-        </div>
-        <Checkbox name="consent" defaultChecked={values.consent === "on"} error={errors.consent}>
-          Погоджуюсь на обробку моїх даних для зв&rsquo;язку щодо консультації.
-        </Checkbox>
-      </fieldset>
+    <>
+      {/* Контейнер role="status" є на сторінці завжди; текст підставляється після надсилання */}
+      <div role="status" aria-live="polite">
+        {state.status === "success" && (
+          <p className="font-display text-title font-medium italic text-ink-on-paper">{COPY.success}</p>
+        )}
+      </div>
 
-      {state.message && (
-        <div id="booking-error" role="alert">
-          <FieldError>{state.message}</FieldError>
-        </div>
+      {state.status !== "success" && (
+        <form action={formAction} onSubmit={onSubmit} noValidate>
+          {items.length > 0 && <ErrorSummary ref={summaryRef} title={COPY.summaryTitle} errors={items} onPaper />}
+
+          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            <Input
+              id={ID.name}
+              name="name"
+              label="Ваше ім'я"
+              autoComplete="name"
+              defaultValue={values?.name ?? ""}
+              error={errors.name}
+              onPaper
+            />
+            <Input
+              id={ID.email}
+              name="email"
+              type="email"
+              label="Email"
+              autoComplete="email"
+              defaultValue={values?.email ?? ""}
+              error={errors.email}
+              onPaper
+            />
+            <Textarea
+              id={ID.message}
+              name="message"
+              label="Ваш запит"
+              placeholder="Коротко опишіть тему, з якою хочете попрацювати…"
+              hint={COPY.messageHint}
+              defaultValue={values?.message ?? ""}
+              error={errors.message}
+              className="sm:col-span-2"
+              onPaper
+            />
+          </div>
+
+          {/* Поле-пастка для ботів: приховане з екрана й від скрінрідерів, без Tab, без автозаповнення */}
+          <div aria-hidden="true" className="sr-only">
+            <label>
+              Не заповнюйте це поле
+              <input type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete="off" />
+            </label>
+          </div>
+
+          <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-sm text-caption text-ink-on-paper-muted">{COPY.consentNote}</p>
+            <Button type="submit" withArrow onPaper disabled={pending} className="max-sm:w-full">
+              {pending ? COPY.pending : COPY.submit}
+            </Button>
+          </div>
+        </form>
       )}
-
-      <Button type="submit" withArrow disabled={pending} className="self-start max-sm:w-full">
-        {pending ? "Надсилаю…" : "Надіслати заявку"}
-      </Button>
-    </form>
+    </>
   );
 }

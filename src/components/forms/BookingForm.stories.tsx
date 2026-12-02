@@ -1,13 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { BookingForm } from "./BookingForm";
-import type { BookingState } from "@/lib/booking";
+import { submitBooking } from "@/app/actions/booking";
+import { COPY, MESSAGE_LIMIT, type BookingState } from "@/lib/booking";
 
-const ok = async (): Promise<BookingState> => ({ status: "success" });
-const fail = async (): Promise<BookingState> => ({
-  status: "error",
-  message: "Не вдалося надіслати заявку. Спробуйте ще раз або напишіть мені в месенджер.",
-});
 const slow = async (): Promise<BookingState> => {
   await new Promise((r) => setTimeout(r, 60_000));
   return { status: "success" };
@@ -16,15 +12,17 @@ const slow = async (): Promise<BookingState> => {
 const meta = {
   title: "Forms/BookingForm",
   component: BookingForm,
-  args: { action: ok },
-  decorators: [(Story) => <div className="w-[min(100vw-2rem,32rem)] p-4"><Story /></div>],
+  // справжня серверна функція: вона лише перевіряє поля й повертає результат, листа не надсилає
+  args: { action: submitBooking },
+  decorators: [(Story) => <div className="w-full max-w-xl bg-paper p-8"><Story /></div>],
   parameters: {
+    layout: "centered",
     docs: {
       description: {
         component:
-          "Форма запису: напрямок, ім'я, контакт, запит і згода. Помилки показуються біля полів і читаються екранним читачем, фокус переходить на перше поле з помилкою. " +
-          "Під час відправки форма блокується, після успіху з'являється подяка. Серверна дія на сайті надсилає заявку на пошту; у Storybook підставлена імітація. " +
-          "Не прибирай згоду й не додавай поля без потреби: чим коротша форма, тим більше заявок.",
+          "Форма запису на бежевому фоні: ім'я, пошта, повідомлення (до 1000 символів). Помилки з'являються після натискання кнопки, а не під час друку. " +
+          "Над формою зведення помилок (кожна помилка — посилання на своє поле), на нього переходить фокус; біля поля той самий текст, `aria-invalid` і `aria-describedby`. " +
+          "Введене не стирається. Поле-пастка для ботів приховане від людей і скрінрідерів. Листа форма поки не надсилає. Тексти лежать в `src/lib/booking.ts`.",
       },
     },
   },
@@ -32,55 +30,66 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const submit = (c: ReturnType<typeof within>) => userEvent.click(c.getByRole("button", { name: COPY.submit }));
+
 export const Default: Story = {};
 
 export const Errors: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await userEvent.click(c.getByRole("button", { name: /Надіслати заявку/ }));
-    await expect(await c.findByText("Оберіть напрямок консультації.")).toBeInTheDocument();
-    await expect(c.getByText("Вкажіть ім'я: мінімум 2 символи.")).toBeInTheDocument();
-    await expect(c.getByText("Потрібна згода на обробку даних.")).toBeInTheDocument();
+    await submit(c);
+    const summary = await c.findByRole("group", { name: COPY.summaryTitle });
+    await expect(summary).toHaveFocus();
+    await expect(summary).toHaveAttribute("tabindex", "-1");
+    for (const t of [COPY.errors.nameEmpty, COPY.errors.emailEmpty, COPY.errors.messageEmpty]) {
+      await expect(c.getAllByText(t)).toHaveLength(2); // у зведенні й біля поля
+    }
+    const name = c.getByLabelText("Ваше ім'я");
+    await expect(name).toHaveAttribute("aria-invalid", "true");
+    const describedBy = name.getAttribute("aria-describedby")!;
+    await expect(canvasElement.querySelector(`#${describedBy}`)).toHaveTextContent(`Помилка: ${COPY.errors.nameEmpty}`);
   },
 };
 
-export const PrashnaNeedsEmail: Story = {
+export const InvalidEmail: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await userEvent.selectOptions(c.getByLabelText("Напрямок"), "Прашна");
-    await userEvent.type(c.getByLabelText("Ім'я"), "Олена");
-    await userEvent.type(c.getByLabelText("Telegram, WhatsApp або пошта"), "@olena");
-    await userEvent.type(c.getByLabelText("Ваш запит"), "Чи варто змінювати роботу цього року?");
-    await userEvent.click(c.getByLabelText(/Погоджуюсь/));
-    await userEvent.click(c.getByRole("button", { name: /Надіслати заявку/ }));
-    await expect(await c.findByText(/Для «Прашни» потрібна електронна пошта/)).toBeInTheDocument();
+    await userEvent.type(c.getByLabelText("Ваше ім'я"), "Олена");
+    await userEvent.type(c.getByLabelText("Email"), "olena@");
+    await userEvent.type(c.getByLabelText("Ваш запит"), "Хочу записатися.");
+    await submit(c);
+    await expect(await c.findAllByText(COPY.errors.emailInvalid)).toHaveLength(2);
+    // введене не стерлося
+    await expect(c.getByLabelText("Ваше ім'я")).toHaveValue("Олена");
+    await expect(c.getByLabelText("Ваш запит")).toHaveValue("Хочу записатися.");
+  },
+};
+
+export const MessageTooLong: Story = {
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.type(c.getByLabelText("Ваше ім'я"), "Олена");
+    await userEvent.type(c.getByLabelText("Email"), "olena@example.com");
+    const long = "а".repeat(MESSAGE_LIMIT + 1);
+    const field = c.getByLabelText("Ваш запит");
+    await userEvent.click(field);
+    await userEvent.paste(long);
+    await submit(c);
+    await expect(await c.findAllByText(COPY.errors.messageTooLong)).toHaveLength(2);
+    await expect(field).toHaveValue(long);
   },
 };
 
 export const Success: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await userEvent.selectOptions(c.getByLabelText("Напрямок"), "Стосунки");
-    await userEvent.type(c.getByLabelText("Ім'я"), "Олена");
-    await userEvent.type(c.getByLabelText("Telegram, WhatsApp або пошта"), "olena@example.com");
-    await userEvent.type(c.getByLabelText("Ваш запит"), "Хочу зрозуміти сумісність у стосунках.");
-    await userEvent.click(c.getByLabelText(/Погоджуюсь/));
-    await userEvent.click(c.getByRole("button", { name: /Надіслати заявку/ }));
-    await expect(await c.findByText("Дякую, заявку отримано")).toBeInTheDocument();
-  },
-};
-
-export const ServerError: Story = {
-  args: { action: fail },
-  play: async ({ canvasElement }) => {
-    const c = within(canvasElement);
-    await userEvent.selectOptions(c.getByLabelText("Напрямок"), "Васту");
-    await userEvent.type(c.getByLabelText("Ім'я"), "Олена");
-    await userEvent.type(c.getByLabelText("Telegram, WhatsApp або пошта"), "olena@example.com");
-    await userEvent.type(c.getByLabelText("Ваш запит"), "Розбір квартири за планом.");
-    await userEvent.click(c.getByLabelText(/Погоджуюсь/));
-    await userEvent.click(c.getByRole("button", { name: /Надіслати заявку/ }));
-    await expect(await c.findByRole("alert")).toHaveTextContent("Не вдалося надіслати заявку");
+    await userEvent.type(c.getByLabelText("Ваше ім'я"), "  Олена  ");
+    await userEvent.type(c.getByLabelText("Email"), "olena@example.com");
+    await userEvent.type(c.getByLabelText("Ваш запит"), "Хочу записатися на консультацію.");
+    await submit(c);
+    await expect(await c.findByText(COPY.success)).toBeInTheDocument();
+    await expect(canvasElement.querySelector("form")).toBeNull(); // форма зникає
+    await expect(canvasElement.querySelector('[role="status"]')).toHaveTextContent(COPY.success);
   },
 };
 
@@ -89,12 +98,10 @@ export const Pending: Story = {
   parameters: { a11y: { test: "todo" } },
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await userEvent.selectOptions(c.getByLabelText("Напрямок"), "Рішення");
-    await userEvent.type(c.getByLabelText("Ім'я"), "Олена");
-    await userEvent.type(c.getByLabelText("Telegram, WhatsApp або пошта"), "olena@example.com");
+    await userEvent.type(c.getByLabelText("Ваше ім'я"), "Олена");
+    await userEvent.type(c.getByLabelText("Email"), "olena@example.com");
     await userEvent.type(c.getByLabelText("Ваш запит"), "Вибір часу для переїзду.");
-    await userEvent.click(c.getByLabelText(/Погоджуюсь/));
-    await userEvent.click(c.getByRole("button", { name: /Надіслати заявку/ }));
-    await expect(await c.findByRole("button", { name: /Надсилаю/ })).toBeDisabled();
+    await submit(c);
+    await expect(await c.findByRole("button", { name: COPY.pending })).toBeDisabled();
   },
 };

@@ -8,6 +8,8 @@ type Common = {
   size?: Size;
   /** Стрілка після підпису. */
   withArrow?: boolean;
+  /** Кольори для бежевого фону. */
+  onPaper?: boolean;
   disabled?: boolean;
   className?: string;
   children: ReactNode;
@@ -19,7 +21,7 @@ export type ButtonProps = AsButton | AsLink;
 
 const base =
   "inline-flex items-center justify-center rounded-control transition max-sm:max-w-full max-sm:text-center sm:whitespace-nowrap " +
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft " +
+  "focus-visible:outline-2 focus-visible:outline-offset-4 " +
   "disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:cursor-not-allowed aria-disabled:opacity-45 " +
   "disabled:pointer-events-none aria-disabled:pointer-events-none";
 
@@ -46,8 +48,12 @@ function Arrow() {
 }
 
 export function Button(props: ButtonProps) {
-  const { variant = "solid", size = "md", withArrow, disabled, className, children, ...rest } = props;
-  const cls = [base, variants[variant], sizes[size], size === "sm" && variant === "outline" ? "bg-canvas-deep/60 font-semibold text-ink" : "", className]
+  const { variant = "solid", size = "md", withArrow, onPaper, disabled, className, children, ...rest } = props;
+  const paperVariants: Record<Variant, string> = {
+    solid: "gap-4 bg-canvas font-semibold text-ink hover:bg-canvas-deep sm:gap-7",
+    outline: "border-2 border-ink-on-paper-muted font-medium text-ink-on-paper hover:border-ink-on-paper hover:bg-ink-on-paper/5",
+  };
+  const cls = [base, onPaper ? "focus-visible:outline-accent-deep" : "focus-visible:outline-accent-soft", onPaper ? paperVariants[variant] : variants[variant], sizes[size], size === "sm" && variant === "outline" && !onPaper ? "bg-canvas-deep/60 font-semibold text-ink" : "", className]
     .filter(Boolean)
     .join(" ");
   const content = (

@@ -25,7 +25,7 @@ const all = (tone: "plain" | "forest" | "paper") => (
     <ConsultationTypes tone={tone} />
     <AboutShort tone={tone} />
     <ApproachShort tone={tone} />
-    <BookingBlock tone={tone} />
+    <BookingBlock />
   </>
 );
 
@@ -38,7 +38,7 @@ export const Alternating: Story = {
       <ConsultationTypes tone="paper" />
       <AboutShort tone="forest" pines="paper" />
       <ApproachShort tone="paper" />
-      <BookingBlock tone="forest" pines={false} />
+      <BookingBlock />
     </>
   ),
 };

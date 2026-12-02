@@ -17,10 +17,15 @@ type Props = {
   tone?: SectionTone;
   /** Для forest: колір силуету сосен збігається з фоном наступного блоку. false: без сосен. */
   pines?: "canvas" | "paper" | false;
+  /** Для paper: ледь помітний туманний ліс на фоні. */
+  fog?: boolean;
+  /** Двоколонкова розкладка: заголовок і `intro` ліворуч, вміст праворуч (від 1100 px). */
+  split?: boolean;
+  intro?: ReactNode;
 };
 
 /** Блок сторінки: eyebrow, заголовок і вміст з бічними полями макета. Тон змінює фон і кольори тексту. */
-export function Section({ id, eyebrow, title, children, className, tone = "plain", pines = "canvas" }: Props) {
+export function Section({ id, eyebrow, title, children, className, tone = "plain", pines = "canvas", fog, split, intro }: Props) {
   const forest = tone === "forest";
   const paper = tone === "paper";
   return (
@@ -50,16 +55,38 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
           )}
         </>
       )}
-      {tone === "plain" && <Divider className="absolute inset-x-0 top-0" />}
-      {eyebrow && (
-        <Text variant="eyebrow" onPaper={paper}>
-          {eyebrow}
-        </Text>
+      {paper && fog && (
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-10 mix-blend-multiply" />
       )}
-      <Text variant="heading" onPaper={paper} id={`${id}-title`} className={eyebrow ? "mt-3" : ""}>
-        {title}
-      </Text>
-      <div className="mt-8 sm:mt-12">{children}</div>
+      {tone === "plain" && <Divider className="absolute inset-x-0 top-0" />}
+      {(() => {
+        const head = (
+          <>
+            {eyebrow && (
+              <Text variant="eyebrow" onPaper={paper}>
+                {eyebrow}
+              </Text>
+            )}
+            <Text variant="heading" onPaper={paper} id={`${id}-title`} className={eyebrow ? "mt-3" : ""}>
+              {title}
+            </Text>
+          </>
+        );
+        return split ? (
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-24">
+            <div>
+              {head}
+              {intro && <div className="mt-6 sm:mt-8">{intro}</div>}
+            </div>
+            <div>{children}</div>
+          </div>
+        ) : (
+          <>
+            {head}
+            <div className="mt-8 sm:mt-12">{children}</div>
+          </>
+        );
+      })()}
     </section>
   );
 }

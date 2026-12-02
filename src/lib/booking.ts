@@ -1,53 +1,62 @@
-export const DIRECTIONS = ["Рішення", "Стосунки", "Дім і ритм життя", "Васту", "Прашна"] as const;
-export type Direction = (typeof DIRECTIONS)[number];
-
-export const FIELDS = ["direction", "name", "contact", "message", "consent"] as const;
+/**
+ * Форма запису: поля, тексти й перевірка. Одна й та сама перевірка працює і в серверній функції,
+ * і в Storybook. Усі тексти тут: щоб замінити їх на свої, правте лише цей файл.
+ */
+export const FIELDS = ["name", "email", "message"] as const;
 export type Field = (typeof FIELDS)[number];
+
+export const MESSAGE_LIMIT = 1000;
+
+export const COPY = {
+  summaryTitle: "Виправте помилки у формі",
+  messageHint: `До ${MESSAGE_LIMIT} символів`,
+  submit: "Надіслати запит",
+  pending: "Надсилаю…",
+  success: "Дякую! Ваш запит отримано. Я відповім найближчим часом.",
+  consentNote: "Надсилаючи форму, ви погоджуєтеся на обробку даних виключно для відповіді на ваш запит.",
+  errors: {
+    nameEmpty: "Вкажіть ім'я",
+    emailEmpty: "Вкажіть електронну пошту",
+    emailInvalid: "Пошта має бути у форматі name@example.com",
+    messageEmpty: "Напишіть кілька слів про ваш запит",
+    messageTooLong: `Повідомлення задовге: не більше ${MESSAGE_LIMIT} символів`,
+  },
+} as const;
 
 export type BookingValues = Record<Field, string>;
 export type BookingErrors = Partial<Record<Field, string>>;
 
 export type BookingState = {
-  status: "idle" | "success" | "error";
-  /** Помилки полів. */
+  status: "idle" | "error" | "success";
+  /** Помилки полів: той самий текст показується у зведенні й біля поля. */
   errors?: BookingErrors;
-  /** Загальна помилка (не вдалося надіслати). */
-  message?: string;
-  /** Введені значення, щоб форма не очищалась після помилки. */
-  values?: Partial<BookingValues>;
+  /** Введені значення: React 19 очищає поля після action, тому повертаємо їх і підставляємо через defaultValue. */
+  values?: BookingValues;
 };
 
 export const INITIAL_STATE: BookingState = { status: "idle" };
 
-export const LIMITS = { name: 100, contact: 200, message: 2000 } as const;
+/** Назва honeypot-поля нейтральна: браузер не підставить у неї дані автозаповненням. */
+export const TRAP_FIELD = "trap_q7x";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-export const looksLikeEmail = (v: string) => EMAIL_RE.test(v.trim());
 
-/** Читає поля форми як рядки й обрізає зайві пробіли. */
+/** Читає поля форми як рядки. Пробіли на початку й у кінці прибираються. */
 export function readValues(data: FormData): BookingValues {
   const get = (k: Field) => {
     const v = data.get(k);
     return typeof v === "string" ? v.trim() : "";
   };
-  return { direction: get("direction"), name: get("name"), contact: get("contact"), message: get("message"), consent: get("consent") };
+  return { name: get("name"), email: get("email"), message: get("message") };
 }
 
-/** Перевірка однакова в браузері й на сервері. Повертає порожній об'єкт, якщо все гаразд. */
+/** Повертає порожній об'єкт, якщо все гаразд. */
 export function validateBooking(v: BookingValues): BookingErrors {
   const e: BookingErrors = {};
-  if (!DIRECTIONS.includes(v.direction as Direction)) e.direction = "Оберіть напрямок консультації.";
-  if (v.name.length < 2) e.name = "Вкажіть ім'я: мінімум 2 символи.";
-  else if (v.name.length > LIMITS.name) e.name = `Ім'я задовге: до ${LIMITS.name} символів.`;
-
-  if (v.contact.length < 3) e.contact = "Вкажіть, як з вами зв'язатися: Telegram, WhatsApp або пошта.";
-  else if (v.contact.length > LIMITS.contact) e.contact = `Задовго: до ${LIMITS.contact} символів.`;
-  else if (v.contact.includes("@") && !v.contact.startsWith("@") && !looksLikeEmail(v.contact)) e.contact = "Перевірте адресу пошти.";
-  else if (v.direction === "Прашна" && !looksLikeEmail(v.contact)) e.contact = "Для «Прашни» потрібна електронна пошта: відповідь надійде на неї.";
-
-  if (v.message.length < 10) e.message = "Опишіть запит хоча б кількома словами (мінімум 10 символів).";
-  else if (v.message.length > LIMITS.message) e.message = `Задовго: до ${LIMITS.message} символів.`;
-
-  if (v.consent !== "on") e.consent = "Потрібна згода на обробку даних.";
+  if (v.name === "") e.name = COPY.errors.nameEmpty;
+  if (v.email === "") e.email = COPY.errors.emailEmpty;
+  else if (!EMAIL_RE.test(v.email)) e.email = COPY.errors.emailInvalid;
+  if (v.message === "") e.message = COPY.errors.messageEmpty;
+  else if (v.message.length > MESSAGE_LIMIT) e.message = COPY.errors.messageTooLong;
   return e;
 }
