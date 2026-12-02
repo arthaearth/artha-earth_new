@@ -60,7 +60,7 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
         <>
           {/* на телефоні картинка лежить окремою смугою знизу, на ширших екранах займає весь блок */}
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-96 lg:inset-0 lg:h-auto">
-            <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-90 mix-blend-multiply" />
+            <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-55 mix-blend-multiply contrast-50 brightness-125" />
             {/* дымка: верх закрито туманом (заголовок, текст, поля), дерева проступають нижче, де тексту немає */}
             <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/75 via-35% to-paper/0 to-75% lg:via-paper/90 lg:via-34% lg:to-60%" />
             {/* низ трохи світліший: мʼяка дымка в самому низу блока */}
