@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
@@ -18,18 +21,32 @@ const BLOCKS = [
   },
 ];
 
-/** Історія з плану сайту: два блоки й заклик записатися. Скелет: оформлення додамо наступним кроком. */
+/** Історія з плану: за замовчуванням згорнута, відкривається кнопкою «Читати далі». Далі заклик записатися. */
 export function AboutStory() {
+  const [open, setOpen] = useState(false);
   return (
     <section aria-labelledby="story-title" className="relative isolate bg-paper px-gutter-sm pb-section-sm md:px-gutter-md lg:pb-section xl:px-gutter">
       <Divider />
-      <Text variant="eyebrow" onPaper className="mt-section-sm lg:mt-section">
-        Мій шлях
-      </Text>
       <h2 id="story-title" className="sr-only">
         Мій шлях
       </h2>
-      <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
+      <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between lg:mt-12">
+        <Text variant="eyebrow" onPaper>
+          Мій шлях
+        </Text>
+        <Button
+          type="button"
+          variant="outline"
+          onPaper
+          aria-expanded={open}
+          aria-controls="story-content"
+          onClick={() => setOpen((v) => !v)}
+          className="w-full md:w-auto"
+        >
+          {open ? "Згорнути" : "Читати далі"}
+        </Button>
+      </div>
+      <div id="story-content" hidden={!open} className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
         {BLOCKS.map((b) => (
           <div key={b.title}>
             <h3 className="font-display text-title font-medium italic text-ink-on-paper">{b.title}</h3>

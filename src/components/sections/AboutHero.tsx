@@ -44,7 +44,7 @@ export function AboutHero() {
             Про мене
           </Text>
           <Text variant="heading" as="h1" onPaper id="about-title" className="mt-3">
-            Шлях у ведичних науках
+            Знання, прожиті на власному досвіді.
           </Text>
           <Text variant="lead" onPaper className="mt-8">
             Мій шлях вивчення Ведичних наук розпочався у 2015 році під керівництвом мого Вчителя — Шиви Ваккья Сіддха Баби.
