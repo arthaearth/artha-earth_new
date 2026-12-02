@@ -43,7 +43,7 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
     // клієнт створюється тут, усередині функції, а не на рівні файлу
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from: "Портфоліо <onboarding@resend.dev>",
+      from: "Artha & Earth <onboarding@resend.dev>",
       to,
       replyTo: oneLine(values.email),
       subject: oneLine(`Заявка з сайту від ${values.name}`),
