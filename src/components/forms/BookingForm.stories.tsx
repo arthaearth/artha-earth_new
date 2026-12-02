@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, fireEvent, userEvent, within } from "storybook/test";
 import { BookingForm } from "./BookingForm";
 import { submitBooking } from "@/app/actions/booking";
 import { COPY, MESSAGE_LIMIT, type BookingState } from "@/lib/booking";
@@ -77,6 +77,44 @@ export const MessageTooLong: Story = {
     await submit(c);
     await expect(await c.findAllByText(COPY.errors.messageTooLong)).toHaveLength(2);
     await expect(field).toHaveValue(long);
+  },
+};
+
+export const BirthDataOptional: Story = {
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    // без дати й часу народження форма проходить
+    await userEvent.type(c.getByLabelText("Ваше ім'я"), "Олена");
+    await userEvent.type(c.getByLabelText("Email"), "olena@example.com");
+    await userEvent.type(c.getByLabelText("Ваш запит"), "Хочу записатися на консультацію.");
+    await submit(c);
+    await expect(await c.findByText(COPY.success)).toBeInTheDocument();
+  },
+};
+
+export const FutureBirthDate: Story = {
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.type(c.getByLabelText("Ваше ім'я"), "Олена");
+    await userEvent.type(c.getByLabelText("Email"), "olena@example.com");
+    await userEvent.type(c.getByLabelText("Ваш запит"), "Хочу записатися.");
+    await fireEvent.change(c.getByLabelText("Дата народження"), { target: { value: "2999-01-01" } });
+    await submit(c);
+    await expect(await c.findAllByText(COPY.errors.birthDateFuture)).toHaveLength(2);
+    await expect(c.getByLabelText("Дата народження")).toHaveValue("2999-01-01"); // введене не стерлося
+  },
+};
+
+export const WithBirthData: Story = {
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.type(c.getByLabelText("Ваше ім'я"), "Олена");
+    await userEvent.type(c.getByLabelText("Email"), "olena@example.com");
+    await fireEvent.change(c.getByLabelText("Дата народження"), { target: { value: "1990-05-14" } });
+    await fireEvent.change(c.getByLabelText("Час народження"), { target: { value: "07:45" } });
+    await userEvent.type(c.getByLabelText("Ваш запит"), "Хочу розбір за картою народження.");
+    await submit(c);
+    await expect(await c.findByText(COPY.success)).toBeInTheDocument();
   },
 };
 

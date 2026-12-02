@@ -13,7 +13,13 @@ type Props = {
 };
 
 // у кожного поля власний id, зведення помилок посилається на них
-const ID: Record<Field, string> = { name: "booking-name", email: "booking-email", message: "booking-message" };
+const ID: Record<Field, string> = {
+  name: "booking-name",
+  email: "booking-email",
+  birthDate: "booking-birth-date",
+  birthTime: "booking-birth-time",
+  message: "booking-message",
+};
 
 /** Форма запису на бежевому фоні: ім'я, пошта, повідомлення. Помилки показуються після натискання кнопки. */
 export function BookingForm({ action }: Props) {
@@ -71,6 +77,27 @@ export function BookingForm({ action }: Props) {
               autoComplete="email"
               defaultValue={values?.email ?? ""}
               error={errors.email}
+              onPaper
+            />
+            <Input
+              id={ID.birthDate}
+              name="birthDate"
+              type="date"
+              label="Дата народження"
+              autoComplete="bday"
+              hint={COPY.birthDateHint}
+              defaultValue={values?.birthDate ?? ""}
+              error={errors.birthDate}
+              onPaper
+            />
+            <Input
+              id={ID.birthTime}
+              name="birthTime"
+              type="time"
+              label="Час народження"
+              hint={COPY.birthTimeHint}
+              defaultValue={values?.birthTime ?? ""}
+              error={errors.birthTime}
               onPaper
             />
             <Textarea
