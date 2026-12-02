@@ -67,16 +67,16 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
   return (
     <>
       {/* Контейнер role="status" є на сторінці завжди; текст підставляється після надсилання */}
-      <div role="status" aria-live="polite">
+      <div role="status" aria-live="polite" className={state.status === "success" ? "my-auto flex flex-col items-center py-12 text-center" : undefined}>
         {state.status === "success" && (
-          <p className="font-display text-title font-medium italic text-accent-deep">{COPY.success}</p>
+          <>
+            <p className="font-display text-title font-medium italic text-accent-deep">{COPY.success}</p>
+            <Button type="button" variant="outline" onPaper className="mt-8 w-full md:w-auto" onClick={onAgain}>
+              {COPY.again}
+            </Button>
+          </>
         )}
       </div>
-      {state.status === "success" && (
-        <Button type="button" variant="outline" onPaper className="mt-8 w-full md:w-auto" onClick={onAgain}>
-          {COPY.again}
-        </Button>
-      )}
 
       {state.status !== "success" && (
         <form id="contact" action={formAction} onSubmit={onSubmit} noValidate>

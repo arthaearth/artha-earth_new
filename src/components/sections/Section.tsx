@@ -92,7 +92,7 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
               {head}
               {intro && <div className="mt-6 md:mt-8">{intro}</div>}
             </div>
-            <div>{children}</div>
+            <div className="flex flex-col">{children}</div>
           </div>
         ) : (
           <>
