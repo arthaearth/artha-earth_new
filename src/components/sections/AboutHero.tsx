@@ -18,7 +18,7 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
       </div>
       {/* велика спіраль з логотипа фоном: жирна лінія, світло-бежева, ледь помітна */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-2/3 -z-10 -translate-y-1/2 md:-right-12">
-        <Spiral strokeWidth={0.9} className="size-yantra text-accent-soft opacity-50 blur-sm md:opacity-35" />
+        <Spiral strokeWidth={0.9} className="size-yantra text-ink-muted opacity-25 blur-sm md:opacity-15" />
       </div>
       <div className="grid items-center gap-10 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16 xl:gap-24">
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
@@ -46,7 +46,7 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
             Знання, прожиті на власному досвіді.
           </Text>
           <Text variant="lead" onPaper className="mt-8">
-            Ведичні науки я почала вивчати у 2007 році, а з 2018 року навчаюся під керівництвом мого Вчителя — Шиви Ваккья Сіддха Баби.
+            Ведичні науки я почала вивчати у 2007 році, а з 2018 року навчаюся під керівництвом мого Вчителя — Шиви Вакья Сіддха Баби.
           </Text>
           <Text variant="body" onPaper className="mt-4 text-ink-on-paper-soft">
             Сьогодні я застосовую ці знання не лише у власному житті, а й допомагаю іншим людям краще зрозуміти себе,
