@@ -72,6 +72,7 @@ export function Hero() {
         <Text variant="quote" className="mt-6">Не просто практикувати йогу. Жити в йозі.</Text>
         <div className="mt-10 flex flex-wrap items-center gap-4 sm:gap-9">
           <Button href="#contacts" withArrow>Записатися на консультацію</Button>
+          <Button href="#approach" variant="outline">Мій підхід</Button>
         </div>
       </div>
 
@@ -88,7 +89,7 @@ export function Hero() {
             </li>
           ))}
         </ul>
-        <a href="#contacts" className="hidden min-h-touch items-center justify-self-end text-caption font-medium tracking-eyebrow text-accent hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft lg:flex">
+        <a href="#services" className="hidden min-h-touch items-center justify-self-end text-caption font-medium tracking-eyebrow text-accent hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft lg:flex">
           Гортати вниз <span aria-hidden="true" className="ml-1.5">↓</span>
         </a>
       </footer>
