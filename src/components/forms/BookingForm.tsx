@@ -4,8 +4,9 @@ import { useActionState, useEffect, useRef, useState, type FormEvent } from "rea
 import { Button } from "../ui/Button";
 import { ErrorSummary, type ErrorItem } from "../ui/ErrorSummary";
 import { Input } from "../ui/Input";
+import { Select } from "../ui/Select";
 import { Textarea } from "../ui/Textarea";
-import { COPY, FIELDS, INITIAL_STATE, TRAP_FIELD, type BookingAction, type Field } from "@/lib/booking";
+import { COPY, CONTACT_METHODS, DETAILS_HINT, DIRECTIONS, FIELDS, INITIAL_STATE, TRAP_FIELD, type BookingAction, type ContactMethod, type Field } from "@/lib/booking";
 
 type Props = {
   /** Серверна дія. У Storybook підставляється імітація. */
@@ -14,11 +15,23 @@ type Props = {
 
 // у кожного поля власний id, зведення помилок посилається на них
 const ID: Record<Field, string> = {
+  direction: "booking-direction",
   name: "booking-name",
-  email: "booking-email",
+  contactMethod: "booking-contact-method",
+  contactDetails: "booking-contact-details",
   birthDate: "booking-birth-date",
   birthTime: "booking-birth-time",
+  birthPlace: "booking-birth-place",
   message: "booking-message",
+};
+
+/** Налаштування поля контактних даних залежно від обраного способу зв'язку. */
+const DETAILS_INPUT: Record<ContactMethod | "none", { type: "text" | "email" | "tel"; mode: "text" | "email" | "tel"; auto: string; placeholder: string }> = {
+  none: { type: "text", mode: "text", auto: "off", placeholder: "" },
+  Telegram: { type: "text", mode: "text", auto: "off", placeholder: "@name" },
+  WhatsApp: { type: "tel", mode: "tel", auto: "tel", placeholder: "+380…" },
+  Instagram: { type: "text", mode: "text", auto: "off", placeholder: "@name" },
+  "Електронна пошта": { type: "email", mode: "email", auto: "email", placeholder: "name@example.com" },
 };
 
 /**
@@ -38,11 +51,16 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
 
   const errors = state.errors ?? {};
   const values = state.values;
+  // спосіб зв'язку визначає підказку, тип і автозаповнення поля контактних даних
+  const [picked, setPicked] = useState<string | null>(null);
+  const chosen = picked ?? values?.contactMethod ?? "";
+  const method: ContactMethod | "none" = (CONTACT_METHODS as readonly string[]).includes(chosen) ? (chosen as ContactMethod) : "none";
+  const det = DETAILS_INPUT[method];
   const items: ErrorItem[] = FIELDS.filter((f) => errors[f]).map((f) => ({ id: ID[f], text: errors[f] as string }));
 
   // після «ще однієї заявки» курсор стає в перше поле
   useEffect(() => {
-    if (focusFirst) document.getElementById(ID.name)?.focus();
+    if (focusFirst) document.getElementById(ID.direction)?.focus();
   }, [focusFirst]);
 
   // після кожного результату знімаємо блокування повторної відправки; якщо є помилки, фокус на зведення
@@ -91,6 +109,17 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
           {items.length > 0 && <ErrorSummary ref={summaryRef} title={COPY.summaryTitle} errors={items} onPaper />}
 
           <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+            <Select
+              id={ID.direction}
+              name="direction"
+              label="Напрям консультації"
+              options={DIRECTIONS}
+              placeholder={COPY.directionPlaceholder}
+              defaultValue={values?.direction ?? ""}
+              error={errors.direction}
+              className="md:col-span-2"
+              onPaper
+            />
             <Input
               id={ID.name}
               name="name"
@@ -100,14 +129,28 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
               error={errors.name}
               onPaper
             />
+            <Select
+              id={ID.contactMethod}
+              name="contactMethod"
+              label="Зручний спосіб зв'язку"
+              options={CONTACT_METHODS}
+              placeholder={COPY.methodPlaceholder}
+              defaultValue={values?.contactMethod ?? ""}
+              onChange={(e) => setPicked(e.target.value)}
+              error={errors.contactMethod}
+              onPaper
+            />
             <Input
-              id={ID.email}
-              name="email"
-              type="email"
-              label="Email"
-              autoComplete="email"
-              defaultValue={values?.email ?? ""}
-              error={errors.email}
+              id={ID.contactDetails}
+              name="contactDetails"
+              type={det.type}
+              inputMode={det.mode}
+              autoComplete={det.auto}
+              placeholder={det.placeholder}
+              label="Контактні дані"
+              hint={DETAILS_HINT[method]}
+              defaultValue={values?.contactDetails ?? ""}
+              error={errors.contactDetails}
               onPaper
             />
             <Input
@@ -131,11 +174,21 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
               error={errors.birthTime}
               onPaper
             />
+            <Input
+              id={ID.birthPlace}
+              name="birthPlace"
+              label="Місце народження"
+              autoComplete="off"
+              hint={COPY.birthPlaceHint}
+              defaultValue={values?.birthPlace ?? ""}
+              error={errors.birthPlace}
+              onPaper
+            />
             <Textarea
               id={ID.message}
               name="message"
               label="Ваш запит"
-              placeholder="Коротко опишіть тему, з якою хочете попрацювати…"
+              placeholder={COPY.messagePlaceholder}
               hint={COPY.messageHint}
               defaultValue={values?.message ?? ""}
               error={errors.message}
