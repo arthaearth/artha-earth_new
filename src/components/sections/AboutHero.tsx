@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Spiral } from "../decor/Spiral";
+import { SpiralDust } from "../decor/SpiralDust";
 import { Text } from "../ui/Text";
 
 /** Перший екран сторінки «Про мене»: фото в світлій рамці на тлі акварельних сосен; справа заголовок, текст і короткі факти. */
@@ -16,9 +16,9 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
         <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/75 via-45% to-paper/0" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
-      {/* велика спіраль з логотипа фоном: тонка лінія, ніжний коричневий */}
+      {/* велика спіраль з логотипа фоном: розсипана золотими крупинками, як пил на сайті */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/2 -z-10 -translate-y-1/2 md:-right-12">
-        <Spiral strokeWidth={0.5} className="size-yantra text-accent-soft opacity-50 blur-xs" />
+        <SpiralDust className="size-yantra text-accent-bright opacity-55" />
       </div>
       <div className="grid items-center gap-10 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16 xl:gap-24">
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}

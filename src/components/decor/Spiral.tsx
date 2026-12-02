@@ -7,6 +7,19 @@ const END_ANGLE = -Math.PI / 4;
 const R_START = 0.4;
 const R_END = 10.5;
 
+/** Точки спіралі в просторі viewBox: від центру назовні. Ними ж користується «пилова» спіраль. */
+export function spiralPoints(steps: number): [number, number][] {
+  const total = TURNS * 2 * Math.PI;
+  const out: [number, number][] = [];
+  for (let i = 0; i <= steps; i++) {
+    const k = i / steps;
+    const phi = END_ANGLE - (1 - k) * total;
+    const r = R_START + (R_END - R_START) * k;
+    out.push([12 + r * Math.cos(phi), 12 + r * Math.sin(phi)]);
+  }
+  return out;
+}
+
 function buildPath() {
   const total = TURNS * 2 * Math.PI;
   const pts: string[] = [];
