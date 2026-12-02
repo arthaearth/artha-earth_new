@@ -63,6 +63,8 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
             <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-90 mix-blend-multiply" />
             {/* дымка: верх закрито туманом (заголовок, текст, поля), дерева проступають нижче, де тексту немає */}
             <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/75 via-35% to-paper/0 to-75% lg:via-paper/90 lg:via-34% lg:to-60%" />
+            {/* низ трохи світліший: мʼяка дымка в самому низу блока */}
+            <div className="absolute inset-0 bg-linear-to-t from-paper/45 to-paper/0 to-40%" />
           </div>
           <div
             aria-hidden="true"
