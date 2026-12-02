@@ -12,7 +12,7 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
     >
       {/* акварельні сосни фоном: найвиразніші зліва, до тексту справа розчиняються в беж */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-left-bottom opacity-55 mix-blend-multiply saturate-85" />
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-left-bottom opacity-60 mix-blend-multiply sepia saturate-300 brightness-150" />
         <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/75 via-45% to-paper/0" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
