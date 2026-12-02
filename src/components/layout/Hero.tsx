@@ -89,7 +89,7 @@ export function Hero() {
             </li>
           ))}
         </ul>
-        <a href="#services" className="hidden min-h-touch items-center justify-self-end text-caption font-medium tracking-eyebrow text-accent hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft lg:flex">
+        <a href="#contacts" className="hidden min-h-touch items-center justify-self-end text-caption font-medium tracking-eyebrow text-accent hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft lg:flex">
           Гортати вниз <span aria-hidden="true" className="ml-1.5">↓</span>
         </a>
       </footer>
