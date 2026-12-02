@@ -3,14 +3,11 @@
  * і в Storybook. Усі тексти тут: щоб замінити їх на свої, правте лише цей файл.
  */
 export const DIRECTIONS = ["Рішення", "Стосунки", "Дім і ритм життя", "Васту", "Прашна"] as const;
-export const CONTACT_METHODS = ["Telegram", "WhatsApp", "Instagram", "Електронна пошта"] as const;
-export type ContactMethod = (typeof CONTACT_METHODS)[number];
 
 export const FIELDS = [
   "direction",
   "name",
-  "contactMethod",
-  "contactDetails",
+  "email",
   "birthDate",
   "birthTime",
   "birthPlace",
@@ -21,19 +18,9 @@ export type Field = (typeof FIELDS)[number];
 export const MESSAGE_LIMIT = 1000;
 export const PLACE_LIMIT = 100;
 
-/** Підказка під полем «Контактні дані» залежить від обраного способу зв'язку. */
-export const DETAILS_HINT: Record<ContactMethod | "none", string> = {
-  none: "Спершу оберіть спосіб зв'язку",
-  Telegram: "Нік у форматі @name або номер телефону",
-  WhatsApp: "Номер у форматі +380…",
-  Instagram: "Нік у форматі @name",
-  "Електронна пошта": "Адреса у форматі name@example.com",
-};
-
 export const COPY = {
   summaryTitle: "Виправте помилки у формі",
   directionPlaceholder: "Оберіть напрям",
-  methodPlaceholder: "Оберіть",
   messagePlaceholder: "Коротко опишіть вашу ситуацію…",
   messageHint: `До ${MESSAGE_LIMIT} символів`,
   birthDateHint: "Необов'язково",
@@ -48,13 +35,8 @@ export const COPY = {
   errors: {
     directionEmpty: "Оберіть напрям консультації",
     nameEmpty: "Вкажіть ім'я",
-    methodEmpty: "Оберіть спосіб зв'язку",
-    methodPrashna: "Для «Прашни» оберіть електронну пошту: відповідь надійде на неї",
-    detailsEmpty: "Вкажіть контактні дані",
-    detailsEmail: "Пошта має бути у форматі name@example.com",
-    detailsTelegram: "Вкажіть нік у форматі @name або номер телефону",
-    detailsWhatsApp: "Вкажіть номер телефону у форматі +380…",
-    detailsInstagram: "Вкажіть нік у форматі @name",
+    emailEmpty: "Вкажіть пошту, на яку надіслати відповідь",
+    emailInvalid: "Пошта має бути у форматі name@example.com",
     birthDateInvalid: "Перевірте дату народження",
     birthDateFuture: "Дата народження не може бути в майбутньому",
     birthTimeInvalid: "Перевірте час народження: години й хвилини",
@@ -85,17 +67,8 @@ export const TRAP_FIELD = "trap_q7x";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/;
-const NICK_RE = /^@?[A-Za-z][A-Za-z0-9_]{4,31}$/; // нік Telegram
-const IG_RE = /^@?[A-Za-z0-9._]{1,30}$/; // нік Instagram
 
 export const looksLikeEmail = (v: string) => EMAIL_RE.test(v.trim());
-
-/** Номер телефону: 7–15 цифр, дозволені +, пробіли, дужки, дефіси. */
-function looksLikePhone(v: string): boolean {
-  if (!/^\+?[0-9][0-9 ()-]*$/.test(v)) return false;
-  const digits = v.replace(/\D/g, "").length;
-  return digits >= 7 && digits <= 15;
-}
 
 /** Справжня календарна дата не раніше 1900 року (2023-02-30 не проходить). */
 function parseDate(v: string): Date | null {
@@ -121,15 +94,8 @@ export function validateBooking(v: BookingValues): BookingErrors {
   if (!(DIRECTIONS as readonly string[]).includes(v.direction)) e.direction = COPY.errors.directionEmpty;
   if (v.name === "") e.name = COPY.errors.nameEmpty;
 
-  const method = (CONTACT_METHODS as readonly string[]).includes(v.contactMethod) ? (v.contactMethod as ContactMethod) : null;
-  if (!method) e.contactMethod = COPY.errors.methodEmpty;
-  else if (v.direction === "Прашна" && method !== "Електронна пошта") e.contactMethod = COPY.errors.methodPrashna;
-
-  if (v.contactDetails === "") e.contactDetails = COPY.errors.detailsEmpty;
-  else if (method === "Електронна пошта" && !EMAIL_RE.test(v.contactDetails)) e.contactDetails = COPY.errors.detailsEmail;
-  else if (method === "Telegram" && !NICK_RE.test(v.contactDetails) && !looksLikePhone(v.contactDetails)) e.contactDetails = COPY.errors.detailsTelegram;
-  else if (method === "WhatsApp" && !looksLikePhone(v.contactDetails)) e.contactDetails = COPY.errors.detailsWhatsApp;
-  else if (method === "Instagram" && !IG_RE.test(v.contactDetails)) e.contactDetails = COPY.errors.detailsInstagram;
+  if (v.email === "") e.email = COPY.errors.emailEmpty;
+  else if (!EMAIL_RE.test(v.email)) e.email = COPY.errors.emailInvalid;
 
   // дата, час і місце народження необов'язкові: перевіряємо, лише якщо заповнено
   if (v.birthDate !== "") {

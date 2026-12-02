@@ -6,7 +6,7 @@ import { ErrorSummary, type ErrorItem } from "../ui/ErrorSummary";
 import { Input } from "../ui/Input";
 import { Select } from "../ui/Select";
 import { Textarea } from "../ui/Textarea";
-import { COPY, CONTACT_METHODS, DETAILS_HINT, DIRECTIONS, FIELDS, INITIAL_STATE, TRAP_FIELD, type BookingAction, type ContactMethod, type Field } from "@/lib/booking";
+import { COPY, DIRECTIONS, FIELDS, INITIAL_STATE, TRAP_FIELD, type BookingAction, type Field } from "@/lib/booking";
 
 type Props = {
   /** Серверна дія. У Storybook підставляється імітація. */
@@ -17,21 +17,11 @@ type Props = {
 const ID: Record<Field, string> = {
   direction: "booking-direction",
   name: "booking-name",
-  contactMethod: "booking-contact-method",
-  contactDetails: "booking-contact-details",
+  email: "booking-email",
   birthDate: "booking-birth-date",
   birthTime: "booking-birth-time",
   birthPlace: "booking-birth-place",
   message: "booking-message",
-};
-
-/** Налаштування поля контактних даних залежно від обраного способу зв'язку. */
-const DETAILS_INPUT: Record<ContactMethod | "none", { type: "text" | "email" | "tel"; mode: "text" | "email" | "tel"; auto: string; placeholder: string }> = {
-  none: { type: "text", mode: "text", auto: "off", placeholder: "" },
-  Telegram: { type: "text", mode: "text", auto: "off", placeholder: "@name" },
-  WhatsApp: { type: "tel", mode: "tel", auto: "tel", placeholder: "+380…" },
-  Instagram: { type: "text", mode: "text", auto: "off", placeholder: "@name" },
-  "Електронна пошта": { type: "email", mode: "email", auto: "email", placeholder: "name@example.com" },
 };
 
 /**
@@ -51,11 +41,6 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
 
   const errors = state.errors ?? {};
   const values = state.values;
-  // спосіб зв'язку визначає підказку, тип і автозаповнення поля контактних даних
-  const [picked, setPicked] = useState<string | null>(null);
-  const chosen = picked ?? values?.contactMethod ?? "";
-  const method: ContactMethod | "none" = (CONTACT_METHODS as readonly string[]).includes(chosen) ? (chosen as ContactMethod) : "none";
-  const det = DETAILS_INPUT[method];
   const items: ErrorItem[] = FIELDS.filter((f) => errors[f]).map((f) => ({ id: ID[f], text: errors[f] as string }));
 
   // після «ще однієї заявки» курсор стає в перше поле
@@ -129,28 +114,14 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
               error={errors.name}
               onPaper
             />
-            <Select
-              id={ID.contactMethod}
-              name="contactMethod"
-              label="Зручний спосіб зв'язку"
-              options={CONTACT_METHODS}
-              placeholder={COPY.methodPlaceholder}
-              defaultValue={values?.contactMethod ?? ""}
-              onChange={(e) => setPicked(e.target.value)}
-              error={errors.contactMethod}
-              onPaper
-            />
             <Input
-              id={ID.contactDetails}
-              name="contactDetails"
-              type={det.type}
-              inputMode={det.mode}
-              autoComplete={det.auto}
-              placeholder={det.placeholder}
-              label="Контактні дані"
-              hint={DETAILS_HINT[method]}
-              defaultValue={values?.contactDetails ?? ""}
-              error={errors.contactDetails}
+              id={ID.email}
+              name="email"
+              type="email"
+              label="Email"
+              autoComplete="email"
+              defaultValue={values?.email ?? ""}
+              error={errors.email}
               onPaper
             />
             <Input
@@ -182,6 +153,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
               hint={COPY.birthPlaceHint}
               defaultValue={values?.birthPlace ?? ""}
               error={errors.birthPlace}
+              className="md:col-span-2"
               onPaper
             />
             <Textarea

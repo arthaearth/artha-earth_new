@@ -38,22 +38,18 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
     const lines = [
       `Напрям: ${values.direction}`,
       `Ім'я: ${values.name}`,
-      `Спосіб зв'язку: ${values.contactMethod}`,
-      `Контакт: ${values.contactDetails}`,
+      `Пошта: ${values.email}`,
     ];
     if (values.birthDate) lines.push(`Дата народження: ${values.birthDate}`);
     if (values.birthTime) lines.push(`Час народження: ${values.birthTime}`);
     if (values.birthPlace) lines.push(`Місце народження: ${values.birthPlace}`);
     lines.push("", "Повідомлення:", values.message);
-    // відповідь «Reply» з пошти працює лише коли клієнт залишив адресу пошти
-    const replyTo = values.contactMethod === "Електронна пошта" ? oneLine(values.contactDetails) : undefined;
-
     // клієнт створюється тут, усередині функції, а не на рівні файлу
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
       from: "Artha & Earth <onboarding@resend.dev>",
       to,
-      replyTo,
+      replyTo: oneLine(values.email),
       subject: oneLine(`Заявка з сайту від ${values.name}`),
       text: lines.join("\n"),
     });

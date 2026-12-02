@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fireEvent, userEvent, within } from "storybook/test";
 import { BookingForm } from "./BookingForm";
 import { validateOnlyAction } from "./demoActions";
-import { COPY, DETAILS_HINT, MESSAGE_LIMIT, type BookingState } from "@/lib/booking";
+import { COPY, MESSAGE_LIMIT, type BookingState } from "@/lib/booking";
 
 const slow = async (): Promise<BookingState> => {
   await new Promise((r) => setTimeout(r, 60_000));
@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Форма запису на бежевому фоні: напрям, ім'я, спосіб зв'язку з контактом (підказка й тип поля залежать від способу; для «Прашни» потрібна пошта), необов'язкові дата, час і місце народження, запит (до 1000 символів). Помилки з'являються після натискання кнопки, а не під час друку. " +
+          "Форма запису на бежевому фоні: напрям, ім'я, пошта, необов'язкові дата, час і місце народження, запит (до 1000 символів). Помилки з'являються після натискання кнопки, а не під час друку. " +
           "Над формою зведення помилок (кожна помилка — посилання на своє поле), на нього переходить фокус; біля поля той самий текст, `aria-invalid` і `aria-describedby`. " +
           "Введене не стирається. Поле-пастка для ботів приховане від людей і скрінрідерів. На сайті серверна дія надсилає лист через Resend, а при збої показує повідомлення над формою й лишає введене. У Storybook лист не надсилається. Тексти лежать в `src/lib/booking.ts`.",
       },
@@ -31,15 +31,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const DIRECTION = "Напрям консультації";
-const METHOD = "Зручний спосіб зв'язку";
-const DETAILS = "Контактні дані";
 
-/** Заповнює обов'язкові поля: напрям, ім'я, спосіб зв'язку, контакт, запит. */
-async function fillRequired(c: ReturnType<typeof within>, o: { direction?: string; method?: string; details?: string; message?: string } = {}) {
+/** Заповнює обов'язкові поля: напрям, ім'я, пошта, запит. */
+async function fillRequired(c: ReturnType<typeof within>, o: { direction?: string; email?: string; message?: string } = {}) {
   await userEvent.selectOptions(c.getByLabelText(DIRECTION), o.direction ?? "Рішення");
   await userEvent.type(c.getByLabelText("Ваше ім'я"), "Олена");
-  await userEvent.selectOptions(c.getByLabelText(METHOD), o.method ?? "Електронна пошта");
-  await userEvent.type(c.getByLabelText(DETAILS), o.details ?? "olena@example.com");
+  await userEvent.type(c.getByLabelText("Email"), o.email ?? "olena@example.com");
   if (o.message !== "") await userEvent.type(c.getByLabelText("Ваш запит"), o.message ?? "Хочу записатися на консультацію.");
 }
 
@@ -54,7 +51,7 @@ export const Errors: Story = {
     const summary = await c.findByRole("group", { name: COPY.summaryTitle });
     await expect(summary).toHaveFocus();
     await expect(summary).toHaveAttribute("tabindex", "-1");
-    for (const t of [COPY.errors.directionEmpty, COPY.errors.nameEmpty, COPY.errors.methodEmpty, COPY.errors.detailsEmpty, COPY.errors.messageEmpty]) {
+    for (const t of [COPY.errors.directionEmpty, COPY.errors.nameEmpty, COPY.errors.emailEmpty, COPY.errors.messageEmpty]) {
       await expect(c.getAllByText(t)).toHaveLength(2); // у зведенні й біля поля
     }
     const name = c.getByLabelText("Ваше ім'я");
@@ -64,37 +61,16 @@ export const Errors: Story = {
   },
 };
 
-export const InvalidContact: Story = {
+export const InvalidEmail: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await fillRequired(c, { details: "olena@", message: "Хочу записатися." });
+    await fillRequired(c, { email: "olena@", message: "Хочу записатися." });
     await submit(c);
-    await expect(await c.findAllByText(COPY.errors.detailsEmail)).toHaveLength(2);
+    await expect(await c.findAllByText(COPY.errors.emailInvalid)).toHaveLength(2);
     // введене не стерлося
     await expect(c.getByLabelText("Ваше ім'я")).toHaveValue("Олена");
-    await expect(c.getByLabelText(DETAILS)).toHaveValue("olena@");
+    await expect(c.getByLabelText("Email")).toHaveValue("olena@");
     await expect(c.getByLabelText("Ваш запит")).toHaveValue("Хочу записатися.");
-  },
-};
-
-export const ContactHintFollowsMethod: Story = {
-  play: async ({ canvasElement }) => {
-    const c = within(canvasElement);
-    await expect(c.getByText(DETAILS_HINT.none)).toBeInTheDocument();
-    await userEvent.selectOptions(c.getByLabelText(METHOD), "Telegram");
-    await expect(c.getByText(DETAILS_HINT.Telegram)).toBeInTheDocument();
-    await userEvent.selectOptions(c.getByLabelText(METHOD), "WhatsApp");
-    await expect(c.getByText(DETAILS_HINT.WhatsApp)).toBeInTheDocument();
-    await expect(c.getByLabelText(DETAILS)).toHaveAttribute("inputmode", "tel");
-  },
-};
-
-export const PrashnaNeedsEmail: Story = {
-  play: async ({ canvasElement }) => {
-    const c = within(canvasElement);
-    await fillRequired(c, { direction: "Прашна", method: "Telegram", details: "@olena_k" });
-    await submit(c);
-    await expect(await c.findAllByText(COPY.errors.methodPrashna)).toHaveLength(2);
   },
 };
 
@@ -182,8 +158,7 @@ const failAction = async (_p: BookingState, d: FormData): Promise<BookingState> 
   values: {
     direction: String(d.get("direction")),
     name: String(d.get("name")),
-    contactMethod: String(d.get("contactMethod")),
-    contactDetails: String(d.get("contactDetails")),
+    email: String(d.get("email")),
     birthDate: "",
     birthTime: "",
     birthPlace: "",
