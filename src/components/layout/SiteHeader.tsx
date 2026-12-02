@@ -8,12 +8,8 @@ import { LangSwitcher } from "../ui/LangSwitcher";
 import { Logo } from "../ui/Logo";
 import { NavLink } from "../ui/NavLink";
 
-export const NAV = [
-  { href: "#about", label: "Про мене" },
-  { href: "#services", label: "Консультації" },
-  { href: "#approach", label: "Мій підхід" },
-  { href: "#contacts", label: "Контакти" },
-];
+// Лишився один пункт: інших блоків на сторінці поки немає, а мертвих посилань не буде.
+export const NAV = [{ href: "#contacts", label: "Контакти" }];
 export const LANGS = ["UA", "RU", "EN"] as const;
 
 /** Верхнє меню: закріплюється й при прокручуванні отримує напівпрозорий розмитий фон. */
