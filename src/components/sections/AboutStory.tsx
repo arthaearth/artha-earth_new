@@ -1,12 +1,9 @@
-import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
-import { Text } from "../ui/Text";
 
 const BLOCKS = [
   {
     title: "Початок шляху",
     paragraphs: [
-      "Ведичні науки я почала вивчати у 2007 році, а з 2018 року навчаюся під керівництвом мого Вчителя — Шиви Вакья Сіддха Баби.",
       "За ці роки я здобула глибокі знання в різних напрямах Ведичної традиції: Джйотіш (Ведична астрологія), Санкхья Шастра (Ведична нумерологія), Аюрведа, Хатха-йога, Васту Шастра (наука про гармонію простору), Німітта Шастра (наука про знаки природи) та інших.",
     ],
   },
@@ -25,33 +22,26 @@ const BLOCKS = [
   },
 ];
 
-/** Історія з плану: за замовчуванням згорнута, відкривається кнопкою «Читати далі». Далі заклик записатися. */
+/** Історія з плану: за замовчуванням згорнута, відкривається кнопкою «Читати далі». Лежить усередині першого екрану. */
 export function AboutStory({ open }: { open: boolean }) {
   return (
-    <section aria-labelledby="story-title" className="relative isolate bg-paper px-gutter-sm pb-section-sm md:px-gutter-md lg:pb-section xl:px-gutter">
-      <Divider />
-      <h2 id="story-title" className="sr-only">
-        Мій шлях
-      </h2>
-      <div id="story-content" hidden={!open} className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-12 xl:gap-16">
-        {BLOCKS.map((b) => (
-          <div key={b.title}>
+    <div id="story-content" hidden={!open} className="pb-8 lg:pb-0">
+      <Divider className="mt-8 lg:mt-10" />
+      <h2 className="sr-only">Мій шлях</h2>
+      <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-4 lg:gap-10 xl:gap-12">
+        {BLOCKS.map((b, i) => (
+          <div key={b.title} className={i === 1 ? "lg:col-span-2" : ""}>
             <h3 className="font-display text-title font-medium italic text-ink-on-paper">{b.title}</h3>
-            <div className="mt-5 grid gap-4">
+            <div className="mt-3 grid gap-3">
               {b.paragraphs.map((p) => (
-                <Text key={p} variant="body" onPaper className="text-ink-on-paper-soft">
+                <p key={p} className="text-body-sm text-ink-on-paper-soft">
                   {p}
-                </Text>
+                </p>
               ))}
             </div>
           </div>
         ))}
       </div>
-      <div className="mt-section-sm lg:mt-section">
-        <Button href="/#contacts" withArrow onPaper className="w-full md:w-auto">
-          Записатися на консультацію
-        </Button>
-      </div>
-    </section>
+    </div>
   );
 }

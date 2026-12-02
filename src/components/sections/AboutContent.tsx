@@ -8,9 +8,8 @@ import { AboutStory } from "./AboutStory";
 export function AboutContent() {
   const [open, setOpen] = useState(false);
   return (
-    <>
-      <AboutHero open={open} onToggle={() => setOpen((v) => !v)} />
+    <AboutHero open={open} onToggle={() => setOpen((v) => !v)}>
       <AboutStory open={open} />
-    </>
+    </AboutHero>
   );
 }

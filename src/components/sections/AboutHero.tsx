@@ -1,18 +1,19 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { Spiral } from "../decor/Spiral";
 import { Text } from "../ui/Text";
 
-/** Перший екран сторінки «Про мене»: фото в світлій рамці на тлі акварельних сосен; справа заголовок, текст і короткі факти. */
-export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+/** Сторінка «Про мене» на одному екрані: фото й текст, а після «Читати далі» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
+export function AboutHero({ open, onToggle, children }: { open: boolean; onToggle: () => void; children?: ReactNode }) {
   return (
     <section
       id="about"
       aria-labelledby="about-title"
-      className="relative isolate overflow-hidden bg-paper px-gutter-sm pb-section-sm pt-header md:px-gutter-md lg:pb-section xl:px-gutter"
+      className={["relative isolate overflow-hidden bg-paper px-gutter-sm pb-section-sm pt-header md:px-gutter-md xl:px-gutter", open ? "lg:pb-12" : "lg:pb-section"].join(" ")}
     >
       {/* акварельні сосни фоном: найвиразніші зліва, до тексту справа розчиняються в беж */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-left-bottom opacity-20 lg:opacity-40 mix-blend-multiply sepia saturate-300 brightness-150" />
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className={["object-cover object-left-bottom mix-blend-multiply sepia saturate-300 brightness-150 transition-opacity duration-700", open ? "opacity-20 lg:opacity-25" : "opacity-20 lg:opacity-40"].join(" ")} />
         <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/75 via-45% to-paper/0" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
@@ -20,10 +21,15 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-2/3 -z-10 hidden -translate-y-1/2 md:-right-12 md:block">
         <Spiral strokeWidth={0.9} className="size-yantra text-ink-muted opacity-7 blur-sm" />
       </div>
-      <div className="grid items-center gap-10 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16 xl:gap-24">
+      <div className={["flex flex-col gap-8 pt-section-sm lg:flex-row lg:items-center lg:gap-16 xl:gap-24", open ? "md:flex-row md:items-center md:gap-10 lg:pt-8" : "lg:pt-16"].join(" ")}>
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
-        <figure className="flex w-full max-w-md flex-col items-center gap-5 lg:justify-self-center">
-          <div className="group relative aspect-3/4 w-full overflow-hidden border-6 border-paper shadow-photo ring-1 ring-line/40">
+        <figure
+          className={[
+            "flex shrink-0 flex-col items-center gap-3 transition-all duration-700 ease-out motion-reduce:transition-none",
+            open ? "w-36 md:w-44 lg:w-52" : "w-full lg:w-1/2",
+          ].join(" ")}
+        >
+          <div className="group relative aspect-3/4 w-full max-w-md overflow-hidden border-6 border-paper shadow-photo ring-1 ring-line/40">
             <Image
               src="/images/about-photo.jpg"
               alt="Фото провідниці консультацій Artha & Earth"
@@ -33,22 +39,22 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>
-          <figcaption className="text-center text-micro font-medium uppercase text-ink-on-paper">
+          <figcaption className={["text-center text-micro font-medium uppercase text-ink-on-paper", open ? "hidden md:block" : ""].join(" ")}>
             Паломництво · Бадрінатх · Індія · червень 2026
           </figcaption>
         </figure>
 
-        <div className="max-w-lead">
+        <div className={["min-w-0 flex-1", open ? "" : "max-w-lead"].join(" ")}>
           <Text variant="eyebrow" onPaper>
             Про мене
           </Text>
           <Text variant="heading" as="h1" onPaper id="about-title" className="mt-3">
             Знання, прожиті на власному досвіді.
           </Text>
-          <Text variant="lead" onPaper className="mt-8">
+          <Text variant="lead" onPaper className={["max-w-lead", open ? "mt-4" : "mt-8"].join(" ")}>
             Ведичні науки я почала вивчати у 2007 році, а з 2018 року навчаюся під керівництвом мого Вчителя — Шиви Вакья Сіддха Баби.
           </Text>
-          <Text variant="body" onPaper className="mt-4 text-ink-on-paper-soft">
+          <Text variant="body" onPaper className={["mt-4 text-ink-on-paper-soft", open ? "hidden" : ""].join(" ")}>
             Сьогодні я застосовую ці знання не лише у власному житті, а й допомагаю іншим людям краще зрозуміти себе,
             розкрити свій потенціал і знайти свій шлях.
           </Text>
@@ -67,6 +73,7 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
           </button>
         </div>
       </div>
+      {children}
     </section>
   );
 }
