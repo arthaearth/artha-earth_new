@@ -12,13 +12,13 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
     >
       {/* акварельні сосни фоном: найвиразніші зліва, до тексту справа розчиняються в беж */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-left-bottom opacity-60 mix-blend-multiply sepia saturate-300 brightness-150" />
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-left-bottom opacity-40 mix-blend-multiply sepia saturate-300 brightness-150" />
         <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/75 via-45% to-paper/0" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
       {/* велика спіраль з логотипа фоном: тонка лінія, ніжний коричневий */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/2 -z-10 -translate-y-1/2 md:-right-12">
-        <Spiral strokeWidth={0.5} className="size-yantra text-accent-soft opacity-80 blur-xs" />
+        <Spiral strokeWidth={0.5} className="size-yantra text-accent-soft opacity-50 blur-xs" />
       </div>
       <div className="grid items-center gap-10 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16 xl:gap-24">
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
