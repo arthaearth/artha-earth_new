@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { SriYantra } from "../decor/SriYantra";
 import { Spiral } from "../decor/Spiral";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
@@ -11,7 +10,7 @@ const FACTS = [
 ];
 
 
-/** Перший екран сторінки «Про мене»: фото зі світлою рамкою, що розчиняється в акварельні сосни; справа заголовок, текст і короткі факти. */
+/** Перший екран сторінки «Про мене»: фото в рамці з розмитим лісом на тлі акварельних сосен; справа заголовок, текст і короткі факти. */
 export function AboutHero() {
   return (
     <section
@@ -25,16 +24,11 @@ export function AboutHero() {
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/85 via-30% to-paper/0 to-75%" />
         <div className="absolute inset-0 bg-linear-to-t from-paper/50 to-paper/0 to-40%" />
       </div>
-      {/* бліда янтра внизу справа: декор, як «sacred chart» у макеті */}
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-24 -z-10 hidden size-yantra opacity-15 lg:block">
-        <SriYantra />
-      </div>
-
       <div className="grid items-center gap-10 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16 xl:gap-24">
-        {/* рамка: світле тло розчиняється до країв, у центрі фото з маркою-спіраллю */}
-        <div className="relative flex aspect-portrait w-full max-w-lg items-center justify-center lg:justify-self-end">
-          <div aria-hidden="true" className="fade-edges absolute -inset-6 -z-10 bg-paper/90" />
-          <div className="relative aspect-3/4 w-2/3 shadow-menu">
+        {/* рамка: розмитий ліс, у центрі фото з маркою-спіраллю */}
+        <div className="relative flex aspect-portrait w-full max-w-lg items-center justify-center overflow-hidden bg-ink-on-paper-soft lg:justify-self-end">
+          <Image src="/images/hero-forest.jpg" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-70 blur-xs" />
+          <div className="relative aspect-3/4 w-2/3">
             <Image
               src="/images/about-photo.jpg"
               alt="Фото провідниці консультацій Artha & Earth"
