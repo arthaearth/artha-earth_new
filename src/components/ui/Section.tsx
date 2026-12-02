@@ -35,6 +35,7 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
       className={[
         "relative isolate scroll-mt-header overflow-hidden px-gutter-sm py-section-sm sm:px-gutter-md lg:px-gutter lg:py-section",
         paper ? "bg-paper" : "",
+        paper && fog ? "pb-48 lg:pb-section" : "",
         forest && pines ? "pb-24 sm:pb-40 lg:pb-48" : "",
         className,
       ]
@@ -57,11 +58,15 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
       )}
       {paper && fog && (
         <>
-          <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-50 mix-blend-multiply" />
-          {/* ліс проявляється зліва під текстом, а під формою фон лишається світлим */}
+          {/* на телефоні картинка лежить окремою смугою знизу, на ширших екранах займає весь блок */}
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-96 lg:inset-0 lg:h-auto">
+            <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60 mix-blend-multiply" />
+            {/* дымка: верх закрито туманом (заголовок, текст, поля), дерева проступають нижче, де тексту немає */}
+            <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/70 via-45% to-paper/0 lg:via-paper/85 lg:via-38%" />
+          </div>
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-linear-to-b from-paper/0 via-paper/65 via-25% to-paper/80 lg:bg-linear-to-l lg:from-paper lg:via-paper/85 lg:via-50% lg:to-paper/0"
+            className="absolute inset-0 -z-10 hidden bg-linear-to-l from-paper via-paper/85 via-50% to-paper/0 lg:block"
           />
         </>
       )}
