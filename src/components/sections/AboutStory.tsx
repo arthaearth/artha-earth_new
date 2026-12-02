@@ -1,7 +1,7 @@
 import { Divider } from "../ui/Divider";
 
-/** Ширина колонок у 12-колонковій сітці від lg: блок «Сьогодні» довший, тож ширший. */
-const SPANS = ["lg:col-span-3", "lg:col-span-4", "lg:col-span-5"];
+/** Ширина колонок у 12-колонковій сітці від lg: три рівні. */
+const SPANS = ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
 
 const BLOCKS = [
   {
@@ -21,9 +21,7 @@ const BLOCKS = [
     title: "Сьогодні",
     paragraphs: [
       "Сьогодні я застосовую ці знання не лише у власному житті, а й допомагаю іншим людям краще зрозуміти себе, розкрити свій потенціал і знайти свій шлях.",
-      "Так народився Artha & Earth — гармонія внутрішнього та зовнішнього світу. Artha — сенс, ресурси та реалізація. Earth — земля, природа та опора.",
-      "Це простір, де ведичні знання допомагають пізнати власну природу, розкрити свій потенціал та вибудувати гармонійний зв'язок між внутрішнім світом і повсякденним життям.",
-      "Не віддалятися від матеріального світу, а навчитися жити в ньому усвідомлено.",
+      "Artha (अर्थ) — одна з чотирьох Пурушартх, цілей людського життя: не лише матеріальний добробут, а й ресурси, сенс, реалізація, здатність створювати стійку основу для життя. Earth — Земля, втілення, природа, тіло, дім, простір, вкоріненість. Разом — гармонійне поєднання внутрішньої природи людини з її проявом у матеріальному світі.",
     ],
   },
 ];
@@ -39,15 +37,8 @@ export function AboutStory({ open }: { open: boolean }) {
           <div key={b.title} className={SPANS[i]}>
             <h3 className="font-display text-title font-medium italic text-ink-on-paper">{b.title}</h3>
             <div className="mt-3 grid gap-3">
-              {b.paragraphs.map((p, j) => (
-                <p
-                  key={p}
-                  className={
-                    i === BLOCKS.length - 1 && j === b.paragraphs.length - 1
-                      ? "font-display text-title italic text-ink-on-paper"
-                      : "text-body-sm text-ink-on-paper-soft"
-                  }
-                >
+              {b.paragraphs.map((p) => (
+                <p key={p} className="text-body-sm text-ink-on-paper-soft">
                   {p}
                 </p>
               ))}
