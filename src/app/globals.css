@@ -212,3 +212,10 @@
     html { scroll-behavior: auto; }
   }
 }
+
+/* Акварельний фон блоку запису: чим правіше, тим розмитіше й світліше (форма на розмитих соснах). */
+@utility fog-blur-right {
+  backdrop-filter: blur(4px);
+  background: color-mix(in oklab, var(--color-paper) 25%, transparent);
+  mask-image: linear-gradient(to right, transparent 0%, transparent 25%, black 65%);
+}
