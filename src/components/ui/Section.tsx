@@ -35,7 +35,6 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
       className={[
         "relative isolate scroll-mt-header overflow-hidden px-gutter-sm py-section-sm sm:px-gutter-md lg:px-gutter lg:py-section",
         paper ? "bg-paper" : "",
-        paper && fog ? "pb-48 lg:pb-section" : "",
         forest && pines ? "pb-24 sm:pb-40 lg:pb-48" : "",
         className,
       ]
@@ -58,20 +57,19 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
       )}
       {paper && fog && (
         <>
-          {/* на телефоні картинка лежить окремою смугою знизу, на ширших екранах займає весь блок */}
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-96 lg:inset-0 lg:h-auto">
-            <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-55 mix-blend-multiply contrast-50 brightness-125" />
-            {/* дымка: верх закрито туманом (заголовок, текст, поля), дерева проступають нижче, де тексту немає */}
-            <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/75 via-35% to-paper/0 to-75% lg:via-paper/90 lg:via-34% lg:to-60%" />
-            {/* низ трохи світліший: мʼяка дымка в самому низу блока */}
-            <div className="absolute inset-0 bg-linear-to-t from-paper/45 to-paper/0 to-40%" />
-            {/* лівий край світліший: без темної плями в куті */}
-            <div className="absolute inset-0 bg-linear-to-r from-paper/70 to-paper/0 to-40% lg:from-paper/75 lg:to-35%" />
+          {/* фон за зразком: бліді дерева зліва на всю висоту, до форми справа розчиняються */}
+          <div aria-hidden="true" className="absolute inset-0 -z-10">
+            <Image
+              src="/images/hero-forest.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-left opacity-45 mix-blend-multiply max-lg:opacity-22"
+            />
+            <div className="absolute inset-0 hidden bg-linear-to-l from-paper via-paper/80 via-50% to-paper/0 lg:block" />
+            <div className="absolute inset-0 bg-linear-to-b from-paper/70 to-paper/0 to-18%" />
+            <div className="absolute inset-0 bg-linear-to-t from-paper/50 to-paper/0 to-25%" />
           </div>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 hidden bg-linear-to-l from-paper via-paper/80 via-58% to-paper/0 lg:block"
-          />
         </>
       )}
       {tone === "plain" && <Divider className="absolute inset-x-0 top-0" />}
