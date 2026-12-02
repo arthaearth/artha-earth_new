@@ -32,7 +32,7 @@ export function BookingBlock({ action }: { action: BookingAction }) {
             <div>
               <dt className="text-caption font-medium uppercase text-accent-deep">Прашна</dt>
               <dd className="mt-1 font-display text-title text-ink-on-paper">25 €</dd>
-              <dd className="text-body-sm text-ink-on-paper-soft">Одне конкретне запитання</dd>
+              <dd className="text-body-sm text-ink-on-paper-soft">Одне конкретне запитання (відповідь так/ні)</dd>
             </div>
           </dl>
           <Divider className="my-8 max-w-lead" />
