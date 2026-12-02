@@ -219,3 +219,8 @@
   background: color-mix(in oklab, var(--color-paper) 25%, transparent);
   mask-image: linear-gradient(to right, transparent 0%, transparent 25%, black 65%);
 }
+
+/* Рамка фото «Про мене»: тло м'яко розчиняється до країв і переходить у сосни. */
+@utility fade-edges {
+  mask-image: radial-gradient(closest-side, black 62%, transparent 100%);
+}
