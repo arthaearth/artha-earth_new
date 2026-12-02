@@ -9,16 +9,18 @@ import { Logo } from "../ui/Logo";
 import { NavLink } from "../ui/NavLink";
 
 export const NAV = [
-  { href: "#about", label: "Про мене" },
+  { href: "/about", label: "Про мене" },
   { href: "#services", label: "Консультації" },
   { href: "#approach", label: "Мій підхід" },
-  { href: "#contacts", label: "Контакти" },
+  { href: "/#contacts", label: "Контакти" },
 ];
 export const LANGS = ["UA", "RU"] as const;
 
-/** Верхнє меню: закріплюється й при прокручуванні отримує напівпрозорий розмитий фон. */
-export function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false);
+/** Верхнє меню: закріплюється й при прокручуванні отримує напівпрозорий розмитий фон. `solid` тримає фон завжди (світлі сторінки). */
+export function SiteHeader({ solid = false }: { solid?: boolean }) {
+  const [scrolledState, setScrolled] = useState(false);
+  // на світлих сторінках шапка одразу темна, інакше світлий текст зливається з фоном
+  const scrolled = solid || scrolledState;
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<string>(LANGS[0]);
 
@@ -64,7 +66,7 @@ export function SiteHeader() {
       ].join(" ")}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -bottom-2 -z-10 bg-linear-to-b from-canvas-deep/60 via-canvas-deep/40 via-70% to-transparent" />
-      <Logo />
+      <Logo href="/" />
       <nav aria-label="Головне меню" className="hidden gap-4 lg:flex xl:gap-6">
         {NAV.map((i) => (
           <NavLink key={i.href} href={i.href}>
@@ -74,7 +76,7 @@ export function SiteHeader() {
       </nav>
       <div className="flex items-center justify-end gap-1 md:gap-5.5">
         <LangSwitcher languages={LANGS} value={lang} onChange={setLang} className="max-xs:hidden" />
-        <Button href="#contacts" variant="outline" size="sm" className="max-md:hidden">
+        <Button href="/#contacts" variant="outline" size="sm" className="max-md:hidden">
           Записатися
         </Button>
         <Burger open={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)} className="lg:hidden" />
@@ -96,7 +98,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <LangSwitcher languages={LANGS} value={lang} onChange={setLang} className="mt-4 xs:hidden" />
-        <Button href="#contacts" withArrow onClick={close} tabIndex={open ? 0 : -1} className="mt-6 justify-between">
+        <Button href="/#contacts" withArrow onClick={close} tabIndex={open ? 0 : -1} className="mt-6 justify-between">
           Записатися на консультацію
         </Button>
       </div>
