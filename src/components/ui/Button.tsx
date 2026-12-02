@@ -50,8 +50,8 @@ function Arrow() {
 export function Button(props: ButtonProps) {
   const { variant = "solid", size = "md", withArrow, onPaper, disabled, className, children, ...rest } = props;
   const paperVariants: Record<Variant, string> = {
-    // як у «Мій підхід»: 2px рамка, що світлішає, і мʼяка зміна заливки за ті самі 150 мс
-    solid: "gap-4 border-2 border-canvas bg-canvas font-semibold text-ink hover:border-accent-deep hover:bg-ink-on-paper-soft sm:gap-7",
+    // як головна кнопка першого екрана (золото, свічення), плюс темна рамка: заливка золота на бежевому має лише ~2.4:1, рамка дає ≥ 3:1
+    solid: "gap-4 border-2 border-accent-deep bg-accent font-semibold text-ink-on-accent shadow-glow hover:shadow-glow-strong hover:brightness-110 sm:gap-7",
     outline: "border-2 border-ink-on-paper-muted font-medium text-ink-on-paper hover:border-ink-on-paper hover:bg-ink-on-paper/5",
   };
   const cls = [base, onPaper ? "focus-visible:outline-accent-deep" : "focus-visible:outline-accent-soft", onPaper ? paperVariants[variant] : variants[variant], sizes[size], size === "sm" && variant === "outline" && !onPaper ? "bg-canvas-deep/60 font-semibold text-ink" : "", className]
