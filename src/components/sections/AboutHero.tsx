@@ -9,7 +9,7 @@ export function AboutHero({ open, onToggle, children }: { open: boolean; onToggl
     <section
       id="about"
       aria-labelledby="about-title"
-      className={["relative isolate overflow-hidden bg-paper px-gutter-sm pb-section-sm pt-header md:px-gutter-md xl:px-gutter", open ? "lg:pb-12" : "lg:pb-section"].join(" ")}
+      className={["relative isolate overflow-hidden bg-paper px-gutter-sm pb-section-sm pt-header md:px-gutter-md xl:px-gutter", open ? "lg:pb-8" : "lg:pb-section"].join(" ")}
     >
       {/* акварельні сосни фоном: найвиразніші зліва, до тексту справа розчиняються в беж */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
@@ -21,12 +21,12 @@ export function AboutHero({ open, onToggle, children }: { open: boolean; onToggl
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-2/3 -z-10 hidden -translate-y-1/2 md:-right-12 md:block">
         <Spiral strokeWidth={0.9} className="size-yantra text-ink-muted opacity-7 blur-sm" />
       </div>
-      <div className={["flex flex-col gap-8 pt-section-sm lg:flex-row lg:items-center lg:gap-16 xl:gap-24", open ? "md:flex-row md:items-center md:gap-10 lg:pt-8" : "lg:pt-16"].join(" ")}>
+      <div className={["flex flex-col gap-8 pt-section-sm lg:flex-row lg:items-center lg:gap-16 xl:gap-24", open ? "md:flex-row md:items-center md:gap-10 lg:pt-0" : "lg:pt-16"].join(" ")}>
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
         <figure
           className={[
             "flex shrink-0 flex-col items-center gap-3 transition-all duration-700 ease-out motion-reduce:transition-none",
-            open ? "w-36 md:w-44 lg:w-52" : "w-full lg:w-1/2",
+            open ? "w-36 md:w-44 lg:w-44" : "w-full lg:w-1/2",
           ].join(" ")}
         >
           <div className="group relative aspect-3/4 w-full max-w-md overflow-hidden border-6 border-paper shadow-photo ring-1 ring-line/40">

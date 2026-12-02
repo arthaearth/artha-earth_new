@@ -1,5 +1,8 @@
 import { Divider } from "../ui/Divider";
 
+/** Ширина колонок у 12-колонковій сітці від lg: блок «Сьогодні» довший, тож ширший. */
+const SPANS = ["lg:col-span-3", "lg:col-span-4", "lg:col-span-5"];
+
 const BLOCKS = [
   {
     title: "Початок шляху",
@@ -18,6 +21,9 @@ const BLOCKS = [
     title: "Сьогодні",
     paragraphs: [
       "Сьогодні я застосовую ці знання не лише у власному житті, а й допомагаю іншим людям краще зрозуміти себе, розкрити свій потенціал і знайти свій шлях.",
+      "Так народився Artha & Earth — гармонія внутрішнього та зовнішнього світу. Artha — сенс, ресурси та реалізація. Earth — земля, природа та опора.",
+      "Це простір, де ведичні знання допомагають пізнати власну природу, розкрити свій потенціал та вибудувати гармонійний зв'язок між внутрішнім світом і повсякденним життям.",
+      "Не віддалятися від матеріального світу, а навчитися жити в ньому усвідомлено.",
     ],
   },
 ];
@@ -26,15 +32,22 @@ const BLOCKS = [
 export function AboutStory({ open }: { open: boolean }) {
   return (
     <div id="story-content" hidden={!open} className="pb-8 lg:pb-0">
-      <Divider className="mt-8 lg:mt-10" />
+      <Divider className="mt-8 lg:mt-6" />
       <h2 className="sr-only">Мій шлях</h2>
-      <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-4 lg:gap-10 xl:gap-12">
+      <div className="mt-8 grid gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10 xl:gap-12">
         {BLOCKS.map((b, i) => (
-          <div key={b.title} className={i === 1 ? "lg:col-span-2" : ""}>
+          <div key={b.title} className={SPANS[i]}>
             <h3 className="font-display text-title font-medium italic text-ink-on-paper">{b.title}</h3>
             <div className="mt-3 grid gap-3">
-              {b.paragraphs.map((p) => (
-                <p key={p} className="text-body-sm text-ink-on-paper-soft">
+              {b.paragraphs.map((p, j) => (
+                <p
+                  key={p}
+                  className={
+                    i === BLOCKS.length - 1 && j === b.paragraphs.length - 1
+                      ? "font-display text-title italic text-ink-on-paper"
+                      : "text-body-sm text-ink-on-paper-soft"
+                  }
+                >
                   {p}
                 </p>
               ))}
