@@ -66,7 +66,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
       {/* Контейнер role="status" є на сторінці завжди; текст підставляється після надсилання */}
       <div role="status" aria-live="polite">
         {state.status === "success" && (
-          <p className="font-display text-title font-medium italic text-ink-on-paper">{COPY.success}</p>
+          <p className="font-display text-title font-medium italic text-accent-deep">{COPY.success}</p>
         )}
       </div>
       {state.status === "success" && (
