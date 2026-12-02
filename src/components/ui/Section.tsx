@@ -65,6 +65,8 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
             <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/75 via-35% to-paper/0 to-75% lg:via-paper/90 lg:via-34% lg:to-60%" />
             {/* низ трохи світліший: мʼяка дымка в самому низу блока */}
             <div className="absolute inset-0 bg-linear-to-t from-paper/45 to-paper/0 to-40%" />
+            {/* лівий край світліший: без темної плями в куті */}
+            <div className="absolute inset-0 bg-linear-to-r from-paper/70 to-paper/0 to-40% lg:from-paper/75 lg:to-35%" />
           </div>
           <div
             aria-hidden="true"
