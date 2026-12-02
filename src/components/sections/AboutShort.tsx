@@ -10,7 +10,7 @@ export function AboutShort({ tone = "plain", pines }: { tone?: SectionTone; pine
       <div className="grid items-start gap-10 lg:grid-cols-about lg:gap-16">
         <div className="flex flex-col gap-5">
           <Text calm={calm} onPaper={paper} variant="lead" className="max-w-lead">
-            З 2015 року я вивчаю ведичні науки під керівництвом мого Вчителя Шиви Ваккья Сіддха Баби:
+            З 2007 року я вивчаю ведичні науки, а з 2018 року навчаюся під керівництвом мого Вчителя Шиви Ваккья Сіддха Баби:
             Джйотіш (ведичну астрологію), Санкхья Шастру (ведичну нумерологію), Аюрведу, Хатха-йогу,
             Васту Шастру та інші напрями традиції.
           </Text>

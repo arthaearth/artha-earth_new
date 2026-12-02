@@ -17,20 +17,20 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
       {/* велика спіраль з логотипа фоном: жирна лінія, світло-бежева, ледь помітна */}
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/2 -z-10 -translate-y-1/2 md:-right-12">
-        <Spiral strokeWidth={0.9} className="size-yantra text-paper-deep opacity-45 blur-xs" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-2/3 -z-10 -translate-y-1/2 md:-right-12">
+        <Spiral strokeWidth={0.9} className="size-yantra text-paper-deep opacity-35 blur-sm" />
       </div>
       <div className="grid items-center gap-10 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16 xl:gap-24">
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
         <figure className="flex w-full max-w-md flex-col items-center gap-5 lg:justify-self-center">
-          <div className="relative aspect-3/4 w-full border-6 border-paper shadow-photo ring-1 ring-line/40">
+          <div className="group relative aspect-3/4 w-full overflow-hidden border-6 border-paper shadow-photo ring-1 ring-line/40">
             <Image
               src="/images/about-photo.jpg"
               alt="Фото провідниці консультацій Artha & Earth"
               fill
               priority
               sizes="(min-width: 1024px) 32vw, 100vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>
           <figcaption className="text-center text-micro font-medium uppercase text-ink-on-paper-soft">
@@ -46,7 +46,7 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
             Знання, прожиті на власному досвіді.
           </Text>
           <Text variant="lead" onPaper className="mt-8">
-            Мій шлях вивчення Ведичних наук розпочався у 2015 році під керівництвом мого Вчителя — Шиви Ваккья Сіддха Баби.
+            Ведичні науки я почала вивчати у 2007 році, а з 2018 року навчаюся під керівництвом мого Вчителя — Шиви Ваккья Сіддха Баби.
           </Text>
           <Text variant="body" onPaper className="mt-4 text-ink-on-paper-soft">
             Сьогодні я застосовую ці знання не лише у власному житті, а й допомагаю іншим людям краще зрозуміти себе,
