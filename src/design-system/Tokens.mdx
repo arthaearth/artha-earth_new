@@ -19,6 +19,17 @@ import { Meta } from "@storybook/addon-docs/blocks";
   <div className="bg-canvas p-3 border border-line text-ink text-body-sm">line<br/>лише декоративні лінії</div>
 </div>
 
+### Бежева тема
+
+<div className="not-prose grid grid-cols-2 gap-3 sm:grid-cols-3">
+  <div className="bg-paper p-3 border border-line text-ink-on-paper text-body-sm">paper<br/>фон бежевого блоку</div>
+  <div className="bg-paper-deep p-3 border border-line text-ink-on-paper text-body-sm">paper-deep<br/>картки на бежевому</div>
+  <div className="bg-paper p-3 border border-line text-ink-on-paper text-body-sm">ink-on-paper<br/>заголовки</div>
+  <div className="bg-paper p-3 border border-line text-ink-on-paper-soft text-body-sm">ink-on-paper-soft<br/>основний текст</div>
+  <div className="bg-paper p-3 border border-ink-on-paper-muted text-ink-on-paper-muted text-body-sm">ink-on-paper-muted<br/>межа елементів (≥ 3:1)</div>
+  <div className="bg-paper p-3 border border-line text-accent-deep text-body-sm">accent-deep<br/>підписи на бежевому</div>
+</div>
+
 **Правило меж.** `line` — для декоративних ліній (розділювачі, рамки карток). Межа поля форми чи кнопки без заливки — `ink-muted`, видима, контраст ≥ 3:1.
 
 ## Типографія
@@ -37,7 +48,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 ## Радіуси
 
-`rounded-control` = 0 (гострі кути макета), `rounded-card` = 0 (картки), `rounded-hairline` = 1px.
+`rounded-control` = 0 (гострі кути макета), `rounded-card` = 0 (картки), `rounded-photo` = 24px (фото), `rounded-hairline` = 1px.
 
 ## Відступи й розміри
 

@@ -1,5 +1,5 @@
 import { Card } from "../ui/Card";
-import { Section } from "../ui/Section";
+import { Section, type SectionTone } from "../ui/Section";
 import { Text } from "../ui/Text";
 
 const TYPES = [
@@ -15,11 +15,12 @@ const TYPES = [
 ] as const;
 
 /** Блок 2 головної: ідея «жити в йозі» та види консультацій на вибір. */
-export function ConsultationTypes({ tone = "plain" }: { tone?: "plain" | "forest" }) {
+export function ConsultationTypes({ tone = "plain", pines }: { tone?: SectionTone; pines?: "canvas" | "paper" | false }) {
   const calm = tone === "forest";
+  const paper = tone === "paper";
   return (
-    <Section tone={tone} id="services" eyebrow="Консультації" title="Жити в йозі">
-      <Text calm={calm} variant="lead" className="max-w-3xl">
+    <Section tone={tone} pines={pines} id="services" eyebrow="Консультації" title="Жити в йозі">
+      <Text calm={calm} onPaper={paper} variant="lead" className="max-w-3xl">
         Для мене жити в йозі означає не просто практикувати йогу, а зробити її способом життя: бути
         усвідомленою у думках, словах і діях, зберігати внутрішню рівновагу й щодня наближатися до
         пізнання своєї істинної природи.
@@ -27,7 +28,7 @@ export function ConsultationTypes({ tone = "plain" }: { tone?: "plain" | "forest
       <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:mt-14">
         {TYPES.map((t) => (
           <li key={t.title} className="flex">
-            <Card calm={calm} title={t.title} meta={"meta" in t ? t.meta : undefined} className="w-full">
+            <Card calm={calm} onPaper={paper} title={t.title} meta={"meta" in t ? t.meta : undefined} className="w-full">
               {t.text}
             </Card>
           </li>

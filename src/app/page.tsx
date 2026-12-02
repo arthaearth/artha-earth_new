@@ -11,10 +11,10 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
-        <ConsultationTypes />
-        <AboutShort />
-        <ApproachShort />
-        <BookingBlock />
+        <ConsultationTypes tone="paper" />
+        <AboutShort tone="forest" pines="paper" />
+        <ApproachShort tone="paper" />
+        <BookingBlock tone="forest" pines={false} />
       </main>
     </>
   );

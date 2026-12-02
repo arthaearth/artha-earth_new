@@ -21,3 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const WithMeta: Story = { args: { title: "Прашна", meta: "25 євро", children: "Відповідь на одне запитання «так» або «ні» електронною поштою." } };
+export const OnPaper: Story = {
+  args: { onPaper: true },
+  decorators: [(Story) => <div className="bg-paper p-8"><Story /></div>],
+};

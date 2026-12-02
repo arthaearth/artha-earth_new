@@ -8,22 +8,25 @@ type Props = {
   children: ReactNode;
   className?: string;
   calm?: boolean;
+  /** Кольори для бежевого фону. */
+  onPaper?: boolean;
 };
 
 /** Картка виду консультації. Рамка декоративна, тому колір `line`. Не інтерактивна. */
-export function Card({ title, meta, children, className, calm }: Props) {
+export function Card({ title, meta, children, className, calm, onPaper }: Props) {
   return (
     <article
       className={[
-        "flex flex-col gap-4 rounded-card border border-line/40 bg-canvas-deep/50 p-6 sm:p-8",
+        "flex flex-col gap-4 rounded-card border p-6 sm:p-8",
+        onPaper ? "border-line/60 bg-paper-deep" : "border-line/40 bg-canvas-deep/50",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <Text variant="title">{title}</Text>
-      {meta && <p className="text-caption font-medium uppercase text-accent">{meta}</p>}
-      <div className={["text-body-sm text-ink-soft sm:text-body", calm ? "leading-relaxed" : ""].filter(Boolean).join(" ")}>{children}</div>
+      <Text variant="title" onPaper={onPaper}>{title}</Text>
+      {meta && <p className={["text-caption font-medium uppercase", onPaper ? "text-accent-deep" : "text-accent"].join(" ")}>{meta}</p>}
+      <div className={["text-body-sm sm:text-body", onPaper ? "text-ink-on-paper-soft" : "text-ink-soft", calm ? "leading-relaxed" : ""].filter(Boolean).join(" ")}>{children}</div>
     </article>
   );
 }

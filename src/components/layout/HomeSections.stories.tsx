@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Блоки 2–5 головної. Два варіанти: **Plain** (приклади першого екрана: курсивні заголовки, золоті лінії) і **Forest** (лісове фото, силует сосен, спокійніший інтерліньяж).",
+          "Блоки 2–5 головної. Два варіанти: **Plain** (як перший екран), **Forest** (лісове фото, силует сосен, спокійніший інтерліньяж) і **Paper** (бежевий фон зі світлою типографікою). Головна чергує тони: Paper і Forest.",
       },
     },
   },
@@ -20,7 +20,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const all = (tone: "plain" | "forest") => (
+const all = (tone: "plain" | "forest" | "paper") => (
   <>
     <ConsultationTypes tone={tone} />
     <AboutShort tone={tone} />
@@ -31,6 +31,17 @@ const all = (tone: "plain" | "forest") => (
 
 export const Plain: Story = { render: () => all("plain") };
 export const Forest: Story = { render: () => all("forest") };
+export const Paper: Story = { render: () => all("paper") };
+export const Alternating: Story = {
+  render: () => (
+    <>
+      <ConsultationTypes tone="paper" />
+      <AboutShort tone="forest" pines="paper" />
+      <ApproachShort tone="paper" />
+      <BookingBlock tone="forest" pines={false} />
+    </>
+  ),
+};
 export const Services: Story = { render: () => <ConsultationTypes /> };
 export const About: Story = { render: () => <AboutShort /> };
 export const Approach: Story = { render: () => <ApproachShort /> };

@@ -1,14 +1,15 @@
 import type { ElementType, HTMLAttributes } from "react";
 
+/** size: розмір і гарнітура; dark: кольори на темному фоні; paper: кольори на бежевому. */
 const variants = {
-  eyebrow: { tag: "p", cls: "text-eyebrow font-medium uppercase text-accent" },
-  display: { tag: "h1", cls: "font-display text-display-sm italic text-ink sm:text-display" },
-  heading: { tag: "h2", cls: "font-display text-heading-sm font-normal italic text-ink sm:text-heading" },
-  title: { tag: "h3", cls: "font-display text-title font-medium italic text-ink" },
-  lead: { tag: "p", cls: "max-w-lead text-lead-sm text-ink-soft sm:text-lead" },
-  body: { tag: "p", cls: "max-w-sub text-body-sm text-ink-muted sm:text-body" },
-  quote: { tag: "p", cls: "font-display text-quote font-medium italic text-accent" },
-  caption: { tag: "p", cls: "text-caption font-medium uppercase text-ink-soft" },
+  eyebrow: { tag: "p", size: "text-eyebrow font-medium uppercase", dark: "text-accent", paper: "text-accent-deep" },
+  display: { tag: "h1", size: "font-display text-display-sm italic sm:text-display", dark: "text-ink", paper: "text-ink-on-paper" },
+  heading: { tag: "h2", size: "font-display text-heading-sm font-normal italic sm:text-heading", dark: "text-ink", paper: "text-ink-on-paper" },
+  title: { tag: "h3", size: "font-display text-title font-medium italic", dark: "text-ink", paper: "text-ink-on-paper" },
+  lead: { tag: "p", size: "max-w-lead text-lead-sm sm:text-lead", dark: "text-ink-soft", paper: "text-ink-on-paper-soft" },
+  body: { tag: "p", size: "max-w-sub text-body-sm sm:text-body", dark: "text-ink-muted", paper: "text-ink-on-paper-soft" },
+  quote: { tag: "p", size: "font-display text-quote font-medium italic", dark: "text-accent", paper: "text-accent-deep" },
+  caption: { tag: "p", size: "text-caption font-medium uppercase", dark: "text-ink-soft", paper: "text-ink-on-paper-soft" },
 } as const;
 
 export type TextVariant = keyof typeof variants;
@@ -18,10 +19,13 @@ type Props = HTMLAttributes<HTMLElement> & {
   as?: ElementType;
   /** Спокійна подача: вільніший інтерліньяж (для лісової теми). */
   calm?: boolean;
+  /** Кольори для бежевого фону. */
+  onPaper?: boolean;
 };
 
-export function Text({ variant, as, calm, className, ...rest }: Props) {
+export function Text({ variant, as, calm, onPaper, className, ...rest }: Props) {
   const v = variants[variant];
   const Tag = (as ?? v.tag) as ElementType;
-  return <Tag className={[v.cls, calm ? "leading-relaxed" : "", className].filter(Boolean).join(" ")} {...rest} />;
+  const cls = [v.size, onPaper ? v.paper : v.dark, calm ? "leading-relaxed" : "", className].filter(Boolean).join(" ");
+  return <Tag className={cls} {...rest} />;
 }
