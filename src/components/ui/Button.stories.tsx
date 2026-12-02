@@ -31,3 +31,9 @@ export const OutlineDisabled: Story = { args: { variant: "outline", children: "�
 
 export const Small: Story = { args: { variant: "outline", size: "sm", children: "Записатися" } };
 export const AsButton: Story = { args: { href: undefined, children: "Надіслати", onClick: () => {} } as never };
+
+const onPaper = [(Story: () => React.JSX.Element) => <div className="bg-paper p-8"><Story /></div>];
+export const OnPaper: Story = { args: { onPaper: true, type: "submit", href: undefined, children: "Надіслати запит", withArrow: true } as never, decorators: onPaper };
+export const OnPaperHover: Story = { args: { onPaper: true, href: undefined, children: "Надіслати запит", withArrow: true } as never, decorators: onPaper, parameters: { pseudo: { hover: true } } };
+export const OnPaperFocus: Story = { args: { onPaper: true, href: undefined, children: "Надіслати запит", withArrow: true } as never, decorators: onPaper, parameters: { pseudo: { focusVisible: true } } };
+export const OnPaperDisabled: Story = { args: { onPaper: true, href: undefined, children: "Надсилаю…", disabled: true } as never, decorators: onPaper };

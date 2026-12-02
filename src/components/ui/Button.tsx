@@ -50,7 +50,8 @@ function Arrow() {
 export function Button(props: ButtonProps) {
   const { variant = "solid", size = "md", withArrow, onPaper, disabled, className, children, ...rest } = props;
   const paperVariants: Record<Variant, string> = {
-    solid: "gap-4 bg-canvas font-semibold text-ink hover:bg-canvas-deep sm:gap-7",
+    // як у «Мій підхід»: 2px рамка, що світлішає, і мʼяка зміна заливки за ті самі 150 мс
+    solid: "gap-4 border-2 border-canvas bg-canvas font-semibold text-ink hover:border-accent-deep hover:bg-ink-on-paper-soft sm:gap-7",
     outline: "border-2 border-ink-on-paper-muted font-medium text-ink-on-paper hover:border-ink-on-paper hover:bg-ink-on-paper/5",
   };
   const cls = [base, onPaper ? "focus-visible:outline-accent-deep" : "focus-visible:outline-accent-soft", onPaper ? paperVariants[variant] : variants[variant], sizes[size], size === "sm" && variant === "outline" && !onPaper ? "bg-canvas-deep/60 font-semibold text-ink" : "", className]
