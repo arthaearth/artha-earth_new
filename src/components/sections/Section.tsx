@@ -57,17 +57,17 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
       )}
       {paper && fog && (
         <>
-          {/* фон за зразком: бліді дерева зліва на всю висоту, до форми справа розчиняються */}
+          {/* фон за зразком: бліді сосни опущені вниз, щоб не темнити текст угорі; до форми справа розчиняються */}
           <div aria-hidden="true" className="absolute inset-0 -z-10">
             <Image
               src="/images/hero-forest.jpg"
               alt=""
               fill
               sizes="100vw"
-              className="object-cover object-left opacity-22 mix-blend-multiply lg:opacity-45"
+              className="translate-y-1/3 object-cover object-left opacity-28 mix-blend-multiply"
             />
             <div className="absolute inset-0 hidden bg-linear-to-l from-paper via-paper/80 via-50% to-paper/0 lg:block" />
-            <div className="absolute inset-0 bg-linear-to-b from-paper/70 to-paper/0 to-18%" />
+            <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/90 via-35% to-paper/0 to-70%" />
             <div className="absolute inset-0 bg-linear-to-t from-paper/50 to-paper/0 to-25%" />
           </div>
         </>
