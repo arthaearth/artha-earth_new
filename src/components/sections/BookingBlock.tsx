@@ -37,9 +37,9 @@ export function BookingBlock({ action }: { action: BookingAction }) {
           </dl>
           <Divider className="my-8 max-w-lead" />
           <p className="text-body-sm text-ink-on-paper-soft">Зручніше написати особисто?</p>
-          <div className="mt-4 flex flex-wrap gap-4">
-            <ContactLink label="Telegram" onPaper />
-            <ContactLink label="WhatsApp" onPaper />
+          <div className="mt-2 flex flex-wrap gap-x-8">
+            <ContactLink label="Telegram" icon="telegram" />
+            <ContactLink label="WhatsApp" icon="whatsapp" />
           </div>
         </div>
       }
