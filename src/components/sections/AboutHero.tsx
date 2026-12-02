@@ -17,8 +17,8 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
       {/* велика спіраль з логотипа фоном: жирна лінія, світло-бежева, ледь помітна */}
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-2/3 -z-10 -translate-y-1/2 md:-right-12">
-        <Spiral strokeWidth={0.9} className="size-yantra text-ink-muted opacity-25 blur-sm md:opacity-15" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-2/3 -z-10 hidden -translate-y-1/2 md:-right-12 md:block">
+        <Spiral strokeWidth={0.9} className="size-yantra text-ink-muted opacity-10 blur-sm" />
       </div>
       <div className="grid items-center gap-10 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16 xl:gap-24">
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
