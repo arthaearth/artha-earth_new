@@ -21,9 +21,10 @@ function buildPath() {
 
 const PATH = buildPath();
 
-export function Spiral({ className }: { className?: string }) {
+/** `strokeWidth` у одиницях viewBox 24×24: для великого фонового варіанту беремо тоншу лінію. */
+export function Spiral({ className, strokeWidth = 1.5 }: { className?: string; strokeWidth?: number }) {
   return (
-    <svg className={className} viewBox="-0.655 -1.195 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+    <svg className={className} viewBox="-0.655 -1.195 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round">
       <path d={PATH} />
     </svg>
   );

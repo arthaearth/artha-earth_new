@@ -1,16 +1,9 @@
 import Image from "next/image";
-import { Divider } from "../ui/Divider";
+import { Spiral } from "../decor/Spiral";
 import { Text } from "../ui/Text";
 
-const FACTS = [
-  "З 2015 року вивчаю ведичні науки під керівництвом Вчителя",
-  "Джйотіш, нумерологія, Аюрведа, Хатха-йога, Васту Шастра, Німітта Шастра",
-  "Консультації онлайн, 60–90 хвилин",
-];
-
-
 /** Перший екран сторінки «Про мене»: фото в світлій рамці на тлі акварельних сосен; справа заголовок, текст і короткі факти. */
-export function AboutHero() {
+export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   return (
     <section
       id="about"
@@ -23,9 +16,13 @@ export function AboutHero() {
         <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/80 via-45% to-paper/0" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
+      {/* велика спіраль з логотипа фоном: тонка лінія, ніжний коричневий */}
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/2 -z-10 -translate-y-1/2 md:-right-12">
+        <Spiral strokeWidth={0.14} className="size-yantra text-accent-deep opacity-12" />
+      </div>
       <div className="grid items-center gap-10 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16 xl:gap-24">
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
-        <figure className="flex w-full max-w-md flex-col items-center gap-5 lg:justify-self-end">
+        <figure className="flex w-full max-w-md flex-col items-center gap-5 lg:justify-self-center">
           <div className="relative aspect-3/4 w-full border-6 border-paper shadow-photo ring-1 ring-line/40">
             <Image
               src="/images/about-photo.jpg"
@@ -55,17 +52,19 @@ export function AboutHero() {
             Сьогодні я застосовую ці знання не лише у власному житті, а й допомагаю іншим людям краще зрозуміти себе,
             розкрити свій потенціал і знайти свій шлях.
           </Text>
-          <Divider className="my-8" />
-          <ul className="grid gap-4">
-            {FACTS.map((f) => (
-              <li key={f} className="flex gap-4 text-body-sm text-ink-on-paper-soft">
-                <span aria-hidden="true" className="text-accent">
-                  ✦
-                </span>
-                {f}
-              </li>
-            ))}
-          </ul>
+          {/* «Читати далі» поруч із текстом: тиха кнопка-посилання, розгортає історію нижче */}
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="story-content"
+            onClick={onToggle}
+            className="mt-6 inline-flex min-h-touch items-center gap-2 text-body-sm font-medium text-accent-deep underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
+          >
+            {open ? "Згорнути" : "Читати далі"}
+            <svg aria-hidden="true" viewBox="0 0 12 8" className={["w-3 transition-transform", open ? "rotate-180" : ""].join(" ")} fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M1 1.5l5 5 5-5" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { AboutHero } from "@/components/sections/AboutHero";
-import { AboutStory } from "@/components/sections/AboutStory";
+import { AboutContent } from "@/components/sections/AboutContent";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 
 export const metadata: Metadata = {
@@ -14,8 +13,7 @@ export default function About() {
     <>
       <SiteHeader solid />
       <main>
-        <AboutHero />
-        <AboutStory />
+        <AboutContent />
       </main>
     </>
   );
