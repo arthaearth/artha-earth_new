@@ -2,17 +2,18 @@ import { Section } from "../ui/Section";
 import { Text } from "../ui/Text";
 
 /** Блок 3 головної: «Про мене» коротко. Фото додамо пізніше, поки місце під нього. */
-export function AboutShort() {
+export function AboutShort({ tone = "plain" }: { tone?: "plain" | "forest" }) {
+  const calm = tone === "forest";
   return (
-    <Section id="about" eyebrow="Про мене" title="Шлях у ведичних науках">
+    <Section tone={tone} id="about" eyebrow="Про мене" title="Шлях у ведичних науках">
       <div className="grid items-start gap-10 lg:grid-cols-about lg:gap-16">
         <div className="flex flex-col gap-5">
-          <Text variant="lead">
+          <Text calm={calm} variant="lead">
             З 2015 року я вивчаю ведичні науки під керівництвом мого Вчителя Шиви Ваккья Сіддха Баби:
             Джйотіш (ведичну астрологію), Санкхья Шастру (ведичну нумерологію), Аюрведу, Хатха-йогу,
             Васту Шастру та інші напрями традиції.
           </Text>
-          <Text variant="body" className="text-ink-soft">
+          <Text calm={calm} variant="body" className="text-ink-soft">
             Понад 15 років я працювала на керівній посаді у великій корпорації й будувала кар&rsquo;єру. Із
             часом зрозуміла: матеріальний успіх не завжди означає внутрішню гармонію. Ведичні науки
             стали для мене шляхом самопізнання, а сьогодні я допомагаю іншим краще зрозуміти себе,

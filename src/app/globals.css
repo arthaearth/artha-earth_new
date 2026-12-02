@@ -43,12 +43,12 @@
   --text-display-sm: 3.25rem;
   --text-display-sm--line-height: 1.25;
   --text-display-sm--letter-spacing: -0.058em;
-  --text-heading: 2.75rem;
+  --text-heading: 3.5rem;
   --text-heading--line-height: 1.2;
-  --text-heading--letter-spacing: -0.03em;
-  --text-heading-sm: 2rem;
+  --text-heading--letter-spacing: -0.05em;
+  --text-heading-sm: 2.5rem;
   --text-heading-sm--line-height: 1.2;
-  --text-heading-sm--letter-spacing: -0.02em;
+  --text-heading-sm--letter-spacing: -0.045em;
   --text-title: 1.75rem;
   --text-title--line-height: 1.2;
   --text-title--letter-spacing: 0em;

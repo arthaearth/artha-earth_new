@@ -9,10 +9,11 @@ const FACTS = [
 ] as const;
 
 /** Блок 4 головної: коротко про підхід і формат консультації. */
-export function ApproachShort() {
+export function ApproachShort({ tone = "plain" }: { tone?: "plain" | "forest" }) {
+  const calm = tone === "forest";
   return (
-    <Section id="approach" eyebrow="Мій підхід" title="Знання як внутрішнє світло">
-      <Text variant="lead" className="max-w-3xl">
+    <Section tone={tone} id="approach" eyebrow="Мій підхід" title="Знання як внутрішнє світло">
+      <Text calm={calm} variant="lead" className="max-w-3xl">
         Моя робота починається з людини, а не з її карти народження. Рішення варто спирати на
         розуміння й спокій, а не на страх: розуміння обставин і причин уже перший крок до
         покращення ситуації.

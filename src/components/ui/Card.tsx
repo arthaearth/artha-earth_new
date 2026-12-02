@@ -7,10 +7,11 @@ type Props = {
   meta?: string;
   children: ReactNode;
   className?: string;
+  calm?: boolean;
 };
 
 /** Картка виду консультації. Рамка декоративна, тому колір `line`. Не інтерактивна. */
-export function Card({ title, meta, children, className }: Props) {
+export function Card({ title, meta, children, className, calm }: Props) {
   return (
     <article
       className={[
@@ -22,7 +23,7 @@ export function Card({ title, meta, children, className }: Props) {
     >
       <Text variant="title">{title}</Text>
       {meta && <p className="text-caption font-medium uppercase text-accent">{meta}</p>}
-      <div className="text-body-sm text-ink-soft sm:text-body">{children}</div>
+      <div className={["text-body-sm text-ink-soft sm:text-body", calm ? "leading-relaxed" : ""].filter(Boolean).join(" ")}>{children}</div>
     </article>
   );
 }
