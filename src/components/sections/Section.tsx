@@ -64,9 +64,9 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
               alt=""
               fill
               sizes="100vw"
-              className="translate-y-1/3 object-cover object-left opacity-28 mix-blend-multiply"
+              className="translate-y-1/3 object-cover object-left opacity-28 mix-blend-multiply lg:opacity-34"
             />
-            <div className="absolute inset-0 hidden bg-linear-to-l from-paper via-paper/80 via-50% to-paper/0 lg:block" />
+            <div className="absolute inset-0 hidden bg-linear-to-l from-paper/70 via-paper/55 via-50% to-paper/0 lg:block" />
             <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/90 via-35% to-paper/0 to-70%" />
             <div className="absolute inset-0 bg-linear-to-t from-paper/50 to-paper/0 to-25%" />
           </div>
