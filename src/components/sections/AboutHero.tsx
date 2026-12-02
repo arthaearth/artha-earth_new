@@ -9,7 +9,7 @@ const FACTS = [
 ];
 
 
-/** Перший екран сторінки «Про мене»: фото в рамці з розмитим лісом, що розчиняється зверху й знизу, на тлі акварельних сосен; справа заголовок, текст і короткі факти. */
+/** Перший екран сторінки «Про мене»: фото в світлій рамці на тлі акварельних сосен; справа заголовок, текст і короткі факти. */
 export function AboutHero() {
   return (
     <section
@@ -17,34 +17,29 @@ export function AboutHero() {
       aria-labelledby="about-title"
       className="relative isolate overflow-hidden bg-paper px-gutter-sm pb-section-sm pt-header md:px-gutter-md lg:pb-section xl:px-gutter"
     >
-      {/* акварельні сосни по всьому екрану: розмиті, світлі, зверху розчиняються в беж */}
+      {/* акварельні сосни фоном: найвиразніші зліва, до тексту справа розчиняються в беж */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-bottom opacity-25 mix-blend-multiply saturate-85 blur-xs" />
-        <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/85 via-30% to-paper/0 to-75%" />
-        <div className="absolute inset-0 bg-linear-to-t from-paper/50 to-paper/0 to-40%" />
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-left-bottom opacity-30 mix-blend-multiply saturate-85" />
+        <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/80 via-45% to-paper/0" />
+        <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
       <div className="grid items-center gap-10 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16 xl:gap-24">
-        {/* рамка: розмитий ліс, верх і низ розчиняються в беж; у центрі фото, унизу підпис */}
-        <div className="relative flex aspect-portrait w-full max-w-lg items-center justify-center lg:justify-self-end">
-          <div aria-hidden="true" className="fade-y absolute inset-0 overflow-hidden bg-paper-deep">
-            <Image src="/images/hero-forest.jpg" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-35 mix-blend-multiply blur-xs" />
-            {/* зелено-коричнева заливка: найкрасивіша в середині, до країв розчиняється */}
-            <div className="absolute inset-0 bg-linear-to-b from-ink-muted/30 via-accent-deep/45 to-ink-muted/30" />
-          </div>
-          <div className="relative aspect-3/4 w-2/3">
+        {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
+        <figure className="flex w-full max-w-md flex-col items-center gap-5 lg:justify-self-end">
+          <div className="relative aspect-3/4 w-full border-6 border-paper shadow-photo ring-1 ring-line/40">
             <Image
               src="/images/about-photo.jpg"
               alt="Фото провідниці консультацій Artha & Earth"
               fill
               priority
-              sizes="(min-width: 1024px) 26vw, 66vw"
+              sizes="(min-width: 1024px) 32vw, 100vw"
               className="object-cover"
             />
           </div>
-          <p className="absolute inset-x-4 bottom-5 text-center text-micro font-medium uppercase text-ink-on-paper">
+          <figcaption className="text-center text-micro font-medium uppercase text-ink-on-paper-soft">
             Паломництво · Бадрінатх · Індія · червень 2025
-          </p>
-        </div>
+          </figcaption>
+        </figure>
 
         <div className="max-w-lead">
           <Text variant="eyebrow" onPaper>

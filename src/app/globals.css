@@ -152,6 +152,7 @@
   --shadow-glow: 0 2px 4px color-mix(in srgb, var(--color-accent) 55%, transparent);
   --shadow-glow-strong: 0 2px 10px color-mix(in srgb, var(--color-accent) 80%, transparent);
   --shadow-line: 0 0 4px color-mix(in srgb, var(--color-line-glow) 30%, transparent);
+  --shadow-photo: 0 10px 30px color-mix(in srgb, var(--color-ink-on-paper) 18%, transparent); /* фото на бежевому */
   --shadow-menu: 0 24px 40px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent);
   --drop-shadow-yantra: 0 0 6px color-mix(in srgb, var(--color-line-glow) 35%, transparent);
 
@@ -218,9 +219,4 @@
   backdrop-filter: blur(4px);
   background: color-mix(in oklab, var(--color-paper) 25%, transparent);
   mask-image: linear-gradient(to right, transparent 0%, transparent 25%, black 65%);
-}
-
-/* Рамка фото «Про мене»: верх і низ розчиняються в беж, як туман. */
-@utility fade-y {
-  mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%);
 }
