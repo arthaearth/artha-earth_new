@@ -29,7 +29,7 @@ export function Textarea({ label, hint, error, onPaper, className, id, ...rest }
         aria-invalid={error ? "true" : undefined}
         aria-describedby={noteId}
         className={[
-          "min-h-32 resize-y text-body-sm transition-colors disabled:cursor-not-allowed disabled:opacity-45",
+          "min-h-32 scroll-mt-32 resize-y text-body-sm transition-colors disabled:cursor-not-allowed disabled:opacity-45",
           border,
           onPaper
             ? "rounded-none border-0 border-b bg-transparent px-0 py-3 text-ink-on-paper placeholder:text-ink-on-paper-muted hover:border-ink-on-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"

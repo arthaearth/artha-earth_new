@@ -2,7 +2,7 @@ import type { ElementType, HTMLAttributes } from "react";
 
 /** size: розмір і гарнітура; dark: кольори на темному фоні; paper: кольори на бежевому. */
 const variants = {
-  eyebrow: { tag: "p", size: "text-eyebrow font-medium uppercase", dark: "text-accent", paper: "text-accent-deep" },
+  eyebrow: { tag: "p", size: "text-eyebrow font-medium uppercase", dark: "text-accent-bright", paper: "text-accent-deep" },
   display: { tag: "h1", size: "font-display text-display-sm italic sm:text-display", dark: "text-ink", paper: "text-ink-on-paper" },
   heading: { tag: "h2", size: "font-display text-heading-sm font-normal italic sm:text-heading", dark: "text-ink", paper: "text-ink-on-paper" },
   title: { tag: "h3", size: "font-display text-title font-medium italic", dark: "text-ink", paper: "text-ink-on-paper" },

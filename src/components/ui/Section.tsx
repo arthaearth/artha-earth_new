@@ -56,7 +56,14 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
         </>
       )}
       {paper && fog && (
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-10 mix-blend-multiply" />
+        <>
+          <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-50 mix-blend-multiply" />
+          {/* ліс проявляється зліва під текстом, а під формою фон лишається світлим */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-linear-to-b from-paper/0 via-paper/65 via-25% to-paper/80 lg:bg-linear-to-l lg:from-paper lg:via-paper/85 lg:via-50% lg:to-paper/0"
+          />
+        </>
       )}
       {tone === "plain" && <Divider className="absolute inset-x-0 top-0" />}
       {(() => {

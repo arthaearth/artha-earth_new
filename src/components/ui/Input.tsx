@@ -28,7 +28,7 @@ export function Input({ label, hint, error, onPaper, className, id, ...rest }: P
         aria-invalid={error ? "true" : undefined}
         aria-describedby={noteId}
         className={[
-          "min-h-control transition-colors text-body-sm disabled:cursor-not-allowed disabled:opacity-45",
+          "min-h-control scroll-mt-32 transition-colors text-body-sm disabled:cursor-not-allowed disabled:opacity-45",
           border,
           onPaper
             ? "rounded-none border-0 border-b bg-transparent px-0 text-ink-on-paper placeholder:text-ink-on-paper-muted hover:border-ink-on-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"

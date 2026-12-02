@@ -19,7 +19,7 @@ export function ErrorSummary({ title, errors, ref, onPaper }: Props) {
       role="group"
       aria-labelledby="error-summary-title"
       className={[
-        "mb-8 border-l-4 p-5 focus-visible:outline-2 focus-visible:outline-offset-2",
+        "mb-8 scroll-mt-32 border-l-4 p-5 focus-visible:outline-2 focus-visible:outline-offset-2",
         onPaper
           ? "border-danger-on-paper bg-paper-deep text-ink-on-paper focus-visible:outline-accent-deep"
           : "border-danger bg-canvas-deep text-ink focus-visible:outline-accent-soft",
