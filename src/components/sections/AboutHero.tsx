@@ -12,7 +12,7 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
     >
       {/* акварельні сосни фоном: найвиразніші зліва, до тексту справа розчиняються в беж */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-left-bottom opacity-25 md:opacity-40 mix-blend-multiply sepia saturate-300 brightness-150" />
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-left-bottom opacity-20 lg:opacity-40 mix-blend-multiply sepia saturate-300 brightness-150" />
         <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/75 via-45% to-paper/0" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
@@ -33,7 +33,7 @@ export function AboutHero({ open, onToggle }: { open: boolean; onToggle: () => v
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>
-          <figcaption className="text-center text-micro font-medium uppercase text-ink-on-paper-soft">
+          <figcaption className="text-center text-micro font-medium uppercase text-ink-on-paper">
             Паломництво · Бадрінатх · Індія · червень 2026
           </figcaption>
         </figure>
