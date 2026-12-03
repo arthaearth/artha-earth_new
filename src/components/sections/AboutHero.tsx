@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { SectionEdge } from "../decor/SectionEdge";
 import { Spiral } from "../decor/Spiral";
 import { Text } from "../ui/Text";
-import { INTRO, LEAD } from "./aboutText";
+import { INTRO, LEAD, PERSON } from "./aboutText";
 
 /** Сторінка «Про мене» на одному екрані: фото й текст, а після «Читати далі» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
 export function AboutHero({ open, onToggle, embedded = false, children }: { open: boolean; onToggle: () => void; embedded?: boolean; children?: ReactNode }) {
@@ -49,9 +49,11 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
 
         <div className={["min-w-0 flex-1", open ? "" : "max-w-lead"].join(" ")}>
           <Text variant="eyebrow" onPaper>
-            Про мене
+            {PERSON.eyebrow}
           </Text>
-          <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="mt-3">
+          <p className="mt-2 font-display text-heading-sm font-medium text-ink-on-paper">{PERSON.name}</p>
+          <p className="text-body-sm text-ink-on-paper-soft">{PERSON.role}</p>
+          <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="mt-6">
             Знання, прожиті на власному досвіді.
           </Text>
           <Text variant="lead" onPaper className={["max-w-lead", open ? "mt-4" : "mt-8"].join(" ")}>

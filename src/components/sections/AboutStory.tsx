@@ -1,8 +1,6 @@
 import { Divider } from "../ui/Divider";
-import { BLOCKS } from "./aboutText";
-
-/** Ширина колонок у 12-колонковій сітці від lg: три рівні. */
-const SPANS = ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
+import { Text } from "../ui/Text";
+import { BLOCKS, MILESTONES, QUOTE, SUMMARIES } from "./aboutText";
 
 /** Виділяє фрагменти між ** жирним: «**Artha** — …». */
 function withEmphasis(text: string) {
@@ -17,23 +15,45 @@ function withEmphasis(text: string) {
   );
 }
 
-/** Історія з плану: за замовчуванням згорнута, відкривається кнопкою «Читати далі». Лежить усередині першого екрану. */
+/** Історія: віхи, ключова цитата і три блоки з коротким описом; повний текст розкривається в кожному. Лежить усередині першого екрану. */
 export function AboutStory({ open }: { open: boolean }) {
   return (
     <div id="story-content" hidden={!open} className="pb-8 lg:pb-0">
       <Divider className="mt-8 lg:mt-6" />
-      <h2 className="sr-only">Мій шлях</h2>
-      <div className="mt-8 grid gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10 xl:gap-12">
-        {BLOCKS.map((b, i) => (
-          <div key={b.title} className={SPANS[i]}>
+      <h2 className="mt-8 font-display text-title font-medium italic text-ink-on-paper">Мій шлях</h2>
+      <dl className="mt-5 grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
+        {MILESTONES.map((m) => (
+          <div key={m.year}>
+            <dt className="font-display text-heading-sm text-accent-deep">{m.year}</dt>
+            <dd className="mt-1 text-body-sm text-ink-on-paper-soft">{m.text}</dd>
+          </div>
+        ))}
+      </dl>
+      <Divider className="my-8" />
+      <Text variant="quote" onPaper className="mx-auto max-w-lead text-center">
+        {QUOTE}
+      </Text>
+      <Divider className="my-8" />
+      <div className="grid gap-8 lg:grid-cols-3 lg:gap-10 xl:gap-12">
+        {BLOCKS.map((b) => (
+          <div key={b.title}>
             <h3 className="font-display text-title font-medium italic text-ink-on-paper">{b.title}</h3>
-            <div className="mt-3 grid gap-3">
-              {b.paragraphs.map((p) => (
-                <p key={p} className="text-body-sm text-ink-on-paper-soft">
-                  {withEmphasis(p)}
-                </p>
-              ))}
-            </div>
+            <p className="mt-2 text-body-sm text-ink-on-paper-soft">{SUMMARIES[b.title]}</p>
+            <details className="group mt-3">
+              <summary className="inline-flex min-h-touch cursor-pointer list-none items-center gap-2 text-body-sm font-medium text-accent-deep underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep">
+                Читати повністю
+                <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
+              </summary>
+              <div className="mt-2 grid gap-3">
+                {b.paragraphs
+                  .filter((p) => p !== QUOTE)
+                  .map((p) => (
+                    <p key={p} className="text-body-sm text-ink-on-paper-soft">
+                      {withEmphasis(p)}
+                    </p>
+                  ))}
+              </div>
+            </details>
           </div>
         ))}
       </div>
