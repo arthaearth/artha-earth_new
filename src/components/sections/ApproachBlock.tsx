@@ -23,10 +23,10 @@ export function ApproachBlock() {
       <div className="pt-section-sm text-center lg:pt-16">
         <Text variant="eyebrow">Мій підхід</Text>
         <Text variant="heading" as="h2" id="approach-title" className="mt-3">Знання як внутрішнє світло</Text>
+        <Text variant="quote" className="mx-auto mt-6 max-w-lead">{I.light}</Text>
         <Divider className="mx-auto mt-6 max-w-40" />
         <Text variant="lead" className="mx-auto mt-6 max-w-lead">{A.lead}</Text>
         <Text variant="body" className="mx-auto mt-4 max-w-lead text-ink-soft">{A.whole}</Text>
-        <Text variant="quote" className="mx-auto mt-6 max-w-lead">{I.light}</Text>
       </div>
       <ol className="mx-auto mt-12 grid max-w-6xl gap-6 lg:mt-16 lg:grid-cols-3 lg:gap-8">
         {steps.map((s) => (
@@ -44,7 +44,6 @@ export function ApproachBlock() {
         <Divider className="mx-auto max-w-40" />
         <Text variant="body" className="mx-auto mt-6 max-w-lead text-ink-soft">{A.closing}</Text>
         <Text variant="quote" className="mx-auto mt-4 max-w-lead">{I.remember}</Text>
-        <Text variant="quote" className="mx-auto mt-2 max-w-lead">{I.quality}</Text>
       </div>
       <SectionEdge to="paper" />
     </section>
