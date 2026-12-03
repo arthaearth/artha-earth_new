@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { SectionEdge } from "../decor/SectionEdge";
-import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 import { APPROACH as A, IDEAS as I } from "./approachText";
 
@@ -20,14 +19,15 @@ export function ApproachBlock() {
         <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
-      <div className="pt-section-sm text-center lg:pt-16">
-        <Text variant="eyebrow">Мій підхід</Text>
-        <Text variant="heading" as="h2" id="approach-title" className="mt-3">Знання як внутрішнє світло</Text>
-        <Text variant="quote" className="mx-auto mt-6 max-w-lead">{I.light}</Text>
-        <Divider className="mx-auto mt-6 max-w-40" />
-        <Text variant="lead" className="mx-auto mt-8 max-w-6xl">{A.lead}</Text>
+      <div className="mx-auto grid w-full max-w-6xl items-end gap-6 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16">
+        <div>
+          <Text variant="eyebrow">Мій підхід</Text>
+          <Text variant="heading" as="h2" id="approach-title" className="mt-3">Знання як внутрішнє світло</Text>
+          <Text variant="quote" className="mt-5 max-w-lead">{I.light}</Text>
+        </div>
+        <Text variant="lead">{A.lead}</Text>
       </div>
-      <ol className="mx-auto mt-12 grid max-w-6xl gap-6 lg:mt-16 lg:grid-cols-3 lg:gap-8">
+      <ol className="mx-auto mt-10 grid w-full max-w-6xl gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
         {steps.map((s) => (
           <li key={s.n} className="flex">
             <article className="card-emboss relative flex w-full flex-col rounded-card p-6 shadow-card-emboss md:p-8">
@@ -39,10 +39,7 @@ export function ApproachBlock() {
           </li>
         ))}
       </ol>
-      <div className="mt-12 text-center lg:mt-16">
-        <Divider className="mx-auto max-w-40" />
-        <Text variant="lead" className="mx-auto mt-6 max-w-6xl">{A.closing}</Text>
-      </div>
+      <Text variant="lead" className="mx-auto mt-10 w-full max-w-6xl lg:mt-12">{A.closing}</Text>
       <SectionEdge to="paper" />
     </section>
   );
