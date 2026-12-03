@@ -78,6 +78,10 @@ export function Hero() {
 
       <footer className="relative z-10 grid items-center gap-2 px-gutter-sm pb-4.5 pt-3.5 md:gap-6 md:px-gutter-md lg:h-strip lg:grid-cols-bar xl:px-gutter lg:py-0">
         <Divider className="absolute inset-x-0 top-0" />
+        {/* тиха підказка, що сторінка гортається: без тексту, не клікабельна */}
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="pointer-events-none absolute inset-x-0 bottom-full mx-auto mb-4 hidden size-6 animate-scroll-cue text-accent motion-reduce:animate-none md:block">
+          <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
         <span className="whitespace-nowrap text-caption-fluid font-medium uppercase text-ink-soft md:text-caption">
           Понад 10 років вивчення ведичних наук
         </span>
