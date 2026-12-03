@@ -25,7 +25,7 @@ export function ApproachBlock() {
         <Text variant="heading" as="h2" id="approach-title" className="mt-3">Знання як внутрішнє світло</Text>
         <Text variant="quote" className="mx-auto mt-6 max-w-lead">{I.light}</Text>
         <Divider className="mx-auto mt-6 max-w-40" />
-        <Text variant="lead" className="mx-auto mt-8 max-w-lead">{A.lead}</Text>
+        <Text variant="lead" className="mx-auto mt-8 max-w-6xl">{A.lead}</Text>
       </div>
       <ol className="mx-auto mt-12 grid max-w-6xl gap-6 lg:mt-16 lg:grid-cols-3 lg:gap-8">
         {steps.map((s) => (
@@ -41,7 +41,7 @@ export function ApproachBlock() {
       </ol>
       <div className="mt-12 text-center lg:mt-16">
         <Divider className="mx-auto max-w-40" />
-        <Text variant="lead" className="mx-auto mt-6 max-w-lead">{A.closing}</Text>
+        <Text variant="lead" className="mx-auto mt-6 max-w-6xl">{A.closing}</Text>
       </div>
       <SectionEdge to="paper" />
     </section>
