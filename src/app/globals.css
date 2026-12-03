@@ -206,15 +206,11 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
   body {
     background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
   }
 }
 

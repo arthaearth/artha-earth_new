@@ -81,7 +81,7 @@ export function Hero() {
         <span className="whitespace-nowrap text-caption-fluid font-medium uppercase text-ink-soft md:text-caption">
           Понад 10 років вивчення ведичних наук
         </span>
-        <ul className="flex flex-nowrap gap-list whitespace-nowrap text-caption-fluid font-medium uppercase text-ink-soft md:text-caption">
+        <ul className="lg:col-start-2 flex flex-nowrap gap-list whitespace-nowrap text-caption-fluid font-medium uppercase text-ink-soft md:text-caption">
           {DIRECTIONS.map((d, i) => (
             <li key={d} className="flex gap-list">
               {i > 0 && <span aria-hidden="true" className="font-bold text-ink-muted">·</span>}
@@ -89,9 +89,6 @@ export function Hero() {
             </li>
           ))}
         </ul>
-        <a href="#contacts" className="hidden min-h-touch items-center justify-self-end text-caption font-medium tracking-eyebrow text-accent hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft lg:flex">
-          Гортати вниз <span aria-hidden="true" className="ml-1.5">↓</span>
-        </a>
       </footer>
     </section>
   );
