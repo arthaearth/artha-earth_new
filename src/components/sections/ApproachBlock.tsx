@@ -3,14 +3,14 @@ import { LineIcon, type LineIconName } from "../decor/LineIcon";
 import { SectionEdge } from "../decor/SectionEdge";
 import { Spiral } from "../decor/Spiral";
 import { Text } from "../ui/Text";
-import { APPROACH as A, WORK as W } from "./approachText";
+import { APPROACH as A, IDEAS as I } from "./approachText";
 
 const SECTION = "relative isolate flex min-h-view flex-col justify-center overflow-hidden px-gutter-sm pb-24 md:px-gutter-md lg:pb-section xl:px-gutter scroll-mt-header-compact";
 
 /** Блок «Мій підхід»: темний ліс, по центру слова про людину, три кроки з нумерацією і цитата-підсумок. */
 export function ApproachBlock() {
   const steps: { n: string; title: string; text: string; icon: LineIconName }[] = [
-    { n: "01", title: "Запит", text: W.paragraphs[0], icon: "target" },
+    { n: "01", title: "Запит", text: A.person, icon: "target" },
     { n: "02", title: "Дослідження", text: A.explore, icon: "leaf" },
     { n: "03", title: "Розуміння", text: A.result, icon: "eye" },
   ];
@@ -23,8 +23,11 @@ export function ApproachBlock() {
       </div>
       <div className="pt-section-sm text-center lg:pt-16">
         <Text variant="eyebrow">Мій підхід</Text>
-        <Text variant="heading" as="h2" id="approach-title" className="mx-auto mt-4 max-w-lead">{W.title}</Text>
-        <div aria-hidden="true" className="mx-auto mt-8 flex max-w-xs items-center gap-4 text-line">
+        <Text variant="heading" as="h2" id="approach-title" className="mx-auto mt-4">Знання як внутрішнє світло</Text>
+        <Text variant="lead" className="mx-auto mt-6 max-w-lead">{A.lead}</Text>
+        <Text variant="body" className="mx-auto mt-4 max-w-lead text-ink-soft">{A.whole}</Text>
+        <Text variant="quote" className="mx-auto mt-6 max-w-lead">{I.light}</Text>
+        <div aria-hidden="true" className="mx-auto mt-10 flex max-w-xs items-center gap-4 text-line">
           <span className="h-px flex-1 bg-linear-to-r from-transparent to-line" />
           <Spiral className="size-6" strokeWidth={1} />
           <span className="h-px flex-1 bg-linear-to-l from-transparent to-line" />
@@ -50,7 +53,8 @@ export function ApproachBlock() {
           <span className="font-display text-title text-accent">“</span>
           <span className="h-px flex-1 bg-linear-to-l from-transparent to-line" />
         </div>
-        <Text variant="quote" className="mx-auto mt-6 max-w-lead">{A.closing}</Text>
+        <Text variant="body" className="mx-auto mt-6 max-w-lead text-ink-soft">{A.closing}</Text>
+        <Text variant="quote" className="mx-auto mt-4 max-w-lead">{I.remember}</Text>
       </div>
       <SectionEdge to="paper" />
     </section>
