@@ -22,7 +22,7 @@ type Props = {
   /** Двоколонкова розкладка: заголовок і `intro` ліворуч, вміст праворуч (від 1100 px). */
   split?: boolean;
   intro?: ReactNode;
-  /** Верхній край секції (SectionEdge). */
+  /** Край секції: перехід у наступну (SectionEdge). */
   edge?: ReactNode;
 };
 

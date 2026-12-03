@@ -61,7 +61,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
         embedded ? "scroll-mt-header" : "pt-header",
       ].join(" ")}
     >
-      {embedded && <SectionEdge tone="canvas" variant="emblem" />}
+      {embedded && <SectionEdge to="paper" />}
       <GoldIconDefs />
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60" />

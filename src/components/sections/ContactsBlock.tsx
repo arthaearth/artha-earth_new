@@ -1,5 +1,4 @@
 import { ContactLink } from "../ui/ContactLink";
-import { SectionEdge } from "../decor/SectionEdge";
 import { Logo } from "../ui/Logo";
 import { Text } from "../ui/Text";
 
@@ -11,7 +10,6 @@ export function ContactsBlock() {
       aria-labelledby="contacts-title"
       className="relative isolate scroll-mt-header overflow-hidden bg-canvas px-gutter-sm py-section-sm text-center md:px-gutter-md lg:py-section-sm xl:px-gutter"
     >
-      <SectionEdge tone="canvas" variant="emblem" />
       <Text variant="eyebrow">Контакти</Text>
       <Text variant="heading" as="h2" id="contacts-title" className="mt-3">
         Зручніше написати особисто?

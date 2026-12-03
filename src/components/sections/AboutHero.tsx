@@ -19,7 +19,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
         <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/75 via-45% to-paper/0" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
-      {embedded && <SectionEdge tone="paper" variant="emblem" />}
+      {embedded && <SectionEdge to="canvas" />}
       {/* велика спіраль з логотипа фоном: жирна лінія, світло-бежева, ледь помітна */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-2/3 -z-10 hidden -translate-y-1/2 md:-right-12 md:block">
         <Spiral strokeWidth={0.9} className="size-yantra text-ink-muted opacity-7 blur-sm" />

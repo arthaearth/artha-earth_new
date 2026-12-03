@@ -1,16 +1,13 @@
-import { Divider } from "../ui/Divider";
-import { Spiral } from "./Spiral";
+const FILL = { paper: "text-paper", canvas: "text-canvas" } as const;
 
-/** Верхній край секції: золота лінія, як на першому екрані. emblem: з маленькою спіраллю з логотипа посередині. */
-export function SectionEdge({ variant = "emblem" }: { tone?: "paper" | "canvas"; variant?: "line" | "emblem" }) {
+const CREST = "M0 26C220 2 470 4 720 20S1210 38 1440 12";
+
+/** Перехід між секціями: хвиляста золота межа наприкінці секції, залита кольором наступної (`to`). */
+export function SectionEdge({ to }: { to: keyof typeof FILL }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10">
-      <Divider />
-      {variant === "emblem" && (
-        <span className="absolute left-1/2 top-4 flex -translate-x-1/2">
-          <Spiral strokeWidth={1.4} className="size-6 text-line" />
-        </span>
-      )}
-    </div>
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 1440 40" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 w-full md:h-10">
+      <path d={`${CREST}V40H0Z`} className={FILL[to]} fill="currentColor" />
+      <path d={CREST} fill="none" className="text-line" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+    </svg>
   );
 }
