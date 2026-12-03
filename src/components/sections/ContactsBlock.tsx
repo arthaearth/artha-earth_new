@@ -12,7 +12,7 @@ export function ContactsBlock() {
     >
       <Divider className="absolute inset-x-0 top-0" />
       <Text variant="eyebrow">Контакти</Text>
-      <Text variant="title" as="h2" id="contacts-title" className="mt-3">
+      <Text variant="heading" as="h2" id="contacts-title" className="mt-3">
         Зручніше написати особисто?
       </Text>
       <div className="mt-8 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-4">

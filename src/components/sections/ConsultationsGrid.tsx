@@ -73,7 +73,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
           Простір для вашого запиту
           <span aria-hidden="true" className="h-px w-10 bg-line/60" />
         </Text>
-        <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-4">
+        <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3">
           Напрями консультацій
         </Text>
         <Divider className="mx-auto mt-6 max-w-40" />
@@ -99,7 +99,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                 <span aria-hidden="true" className="medallion flex size-16 items-center justify-center rounded-full shadow-medallion">
                   <GoldIcon name={d.icon} className="size-9" />
                 </span>
-                <Text variant="title" as="h2" className="mt-6">
+                <Text variant="title" as="h3" className="mt-6">
                   {d.title}
                 </Text>
                 <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line" />
