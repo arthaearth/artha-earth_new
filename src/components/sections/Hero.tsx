@@ -63,7 +63,7 @@ export function Hero() {
         <Text variant="eyebrow">Давні ведичні знання для сучасного життя</Text>
         <Text variant="display" className="mb-6 mt-5">«Сила в спокої»</Text>
         <Text variant="lead" className="max-w-lead">
-          Пізнайте свою природу. Відкрийте власні ресурси. Знайдіть внутрішню опору та ясність у
+          Пізнайте свою природу. Відкрийте власні ресурси. Знайдіть ясність у
           прийнятті важливих життєвих рішень.
         </Text>
         <Text variant="body" className="mt-2.5 max-w-sub">
