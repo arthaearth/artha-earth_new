@@ -41,8 +41,7 @@ export function ApproachBlock() {
       </ol>
       <div className="mt-12 text-center lg:mt-16">
         <Divider className="mx-auto max-w-40" />
-        <Text variant="body" className="mx-auto mt-6 max-w-lead text-ink-soft">{A.closing}</Text>
-        <Text variant="quote" className="mx-auto mt-4 max-w-lead">{I.remember}</Text>
+        <Text variant="lead" className="mx-auto mt-6 max-w-lead">{A.closing}</Text>
       </div>
       <SectionEdge to="paper" />
     </section>
