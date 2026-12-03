@@ -1,8 +1,8 @@
 import { Divider } from "../ui/Divider";
 import { BLOCKS } from "./aboutText";
 
-/** Ширина колонок у 12-колонковій сітці від lg: дві рівні. */
-const SPANS = ["lg:col-span-6", "lg:col-span-6"];
+/** Ширина колонок у 12-колонковій сітці від lg: три рівні. */
+const SPANS = ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
 
 /** Історія з плану: за замовчуванням згорнута, відкривається кнопкою «Читати далі». Лежить усередині першого екрану. */
 export function AboutStory({ open }: { open: boolean }) {
