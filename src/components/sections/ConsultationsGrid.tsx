@@ -67,6 +67,8 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
         <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60" />
         <div className="absolute inset-0 bg-linear-to-b from-canvas-deep/80 via-canvas/70 to-canvas" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas-deep/70 via-canvas/30 to-canvas/0" />
+        {/* верх блоку збігається з кольором хвилі над ним, без темної смуги */}
+        <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-canvas to-canvas/0" />
       </div>
 
       <div className="pt-section-sm text-center lg:pt-16">
