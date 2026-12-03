@@ -68,11 +68,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
       </div>
 
       <div className="pt-section-sm text-center lg:pt-16">
-        <Text variant="eyebrow" className="inline-flex items-center gap-4 text-caption">
-          <span aria-hidden="true" className="h-px w-10 bg-line/60" />
-          Простір для вашого запиту
-          <span aria-hidden="true" className="h-px w-10 bg-line/60" />
-        </Text>
+        <Text variant="eyebrow">Простір для вашого запиту</Text>
         <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3">
           Напрями консультацій
         </Text>
