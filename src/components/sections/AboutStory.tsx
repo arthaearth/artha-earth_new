@@ -4,6 +4,19 @@ import { BLOCKS } from "./aboutText";
 /** Ширина колонок у 12-колонковій сітці від lg: три рівні. */
 const SPANS = ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
 
+/** Виділяє фрагменти між ** жирним: «**Artha** — …». */
+function withEmphasis(text: string) {
+  return text.split(/\*\*(.+?)\*\*/).map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-semibold text-ink-on-paper">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 /** Історія з плану: за замовчуванням згорнута, відкривається кнопкою «Читати далі». Лежить усередині першого екрану. */
 export function AboutStory({ open }: { open: boolean }) {
   return (
@@ -17,7 +30,7 @@ export function AboutStory({ open }: { open: boolean }) {
             <div className="mt-3 grid gap-3">
               {b.paragraphs.map((p) => (
                 <p key={p} className="text-body-sm text-ink-on-paper-soft">
-                  {p}
+                  {withEmphasis(p)}
                 </p>
               ))}
             </div>
