@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SectionEdge } from "../decor/SectionEdge";
 import { Text } from "../ui/Text";
 
@@ -15,12 +16,18 @@ export function ProcessBlock() {
     <section
       id="process"
       aria-labelledby="process-title"
-      className="relative isolate flex min-h-view scroll-mt-header-compact flex-col justify-center overflow-hidden bg-paper px-gutter-sm pb-24 md:px-gutter-md lg:pb-section xl:px-gutter"
+      className="relative isolate scroll-mt-header-compact overflow-hidden bg-paper px-gutter-sm pb-16 pt-12 md:px-gutter-md lg:pb-20 lg:pt-16 xl:px-gutter"
     >
-      <div className="pt-section-sm lg:pt-16">
+      {/* акварельні сосни на беж, як у «Про мене»: розчиняються до тексту */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-left-bottom opacity-20 mix-blend-multiply sepia saturate-300 brightness-150 lg:opacity-40" />
+        <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/75 via-45% to-paper/0" />
+        <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
+      </div>
+      <div>
         <Text variant="eyebrow" onPaper>Консультація</Text>
         <Text variant="heading" as="h2" onPaper id="process-title" className="mt-3">Як проходить консультація</Text>
-        <ol className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <ol className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {STEPS.map((s) => (
             <li key={s.n} className="border-t border-line pt-5">
               <span className="block font-display text-heading-sm italic text-accent-deep">{s.n}</span>
