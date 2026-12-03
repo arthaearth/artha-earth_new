@@ -3,6 +3,12 @@ import type { ReactNode } from "react";
 import { Spiral } from "../decor/Spiral";
 import { Text } from "../ui/Text";
 
+const PATH = [
+  "Понад 15 років я працювала на керівній посаді у великій корпорації, і всі ці роки ведичні знання були частиною мого життя. Я застосовувала їх у професійній діяльності та на власному досвіді переконувалася в тому, як вони працюють.",
+  "А коли почала допомагати іншим людям, зрозуміла, що справжня радість полягає не лише у професійних чи особистих досягненнях, а й у можливості змінити чиєсь життя на краще.",
+  "Саме тоді я вперше відчула, що займаюся тим, заради чого прийшла в цей світ.",
+];
+
 /** Сторінка «Про мене» на одному екрані: фото й текст, а після «Читати далі» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
 export function AboutHero({ open, onToggle, children }: { open: boolean; onToggle: () => void; children?: ReactNode }) {
   return (
@@ -54,10 +60,13 @@ export function AboutHero({ open, onToggle, children }: { open: boolean; onToggl
           <Text variant="lead" onPaper className={["max-w-lead", open ? "mt-4" : "mt-8"].join(" ")}>
             Ведичні науки я почала вивчати у 2007 році, а з 2018 року навчаюся під керівництвом мого Вчителя — Шиви Вакья Сіддха Баби.
           </Text>
-          <Text variant="body" onPaper className={["mt-4 text-ink-on-paper-soft", open ? "hidden" : ""].join(" ")}>
-            Сьогодні я застосовую ці знання не лише у власному житті, а й допомагаю іншим людям краще зрозуміти себе,
-            розкрити свій потенціал і знайти свій шлях.
-          </Text>
+          <div className="mt-4 grid gap-3">
+            {PATH.map((t) => (
+              <Text key={t} variant="body" onPaper className="text-ink-on-paper-soft">
+                {t}
+              </Text>
+            ))}
+          </div>
           {/* «Читати далі» поруч із текстом: тиха кнопка-посилання, розгортає історію нижче */}
           <button
             type="button"
