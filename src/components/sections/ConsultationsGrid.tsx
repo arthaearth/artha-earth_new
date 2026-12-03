@@ -115,7 +115,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                   >
                     {expanded ? "Згорнути" : "Дізнатися більше"}
                   </Button>
-                  <Button size="sm" href={`/?direction=${encodeURIComponent(d.title)}#contacts`} withArrow className="w-full">
+                  <Button size="sm" href={`/?direction=${encodeURIComponent(d.title)}#booking`} withArrow className="w-full">
                     Обрати напрям
                   </Button>
                 </div>

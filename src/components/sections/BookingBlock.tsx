@@ -1,15 +1,14 @@
 import type { BookingAction } from "@/lib/booking";
 import { BookingForm } from "../forms/BookingForm";
 import { Section } from "./Section";
-import { ContactLink } from "../ui/ContactLink";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 
-/** Блок 5 головної: «Записатися на консультацію». Бежевий фон, зліва заголовок і текст, справа форма. Контакти будуть окремим блоком. */
+/** Блок 5 головної: «Записатися на консультацію». Бежевий фон, зліва заголовок і текст, справа форма. Контакти окремим блоком нижче. */
 export function BookingBlock({ action }: { action: BookingAction }) {
   return (
     <Section
-      id="contacts"
+      id="booking"
       tone="paper"
       fog
       split
@@ -35,18 +34,6 @@ export function BookingBlock({ action }: { action: BookingAction }) {
               <dd className="text-body-sm text-ink-on-paper-soft">Одне конкретне запитання (відповідь так/ні)</dd>
             </div>
           </dl>
-          <Divider className="my-8 max-w-lead" />
-          <p className="text-body-sm text-ink-on-paper-soft">Зручніше написати особисто?</p>
-          <div className="mt-2 flex flex-wrap gap-x-8">
-            <ContactLink label="Telegram" icon="telegram" href="https://t.me/+380504211569" target="_blank" rel="noopener noreferrer" />
-            <ContactLink label="WhatsApp" icon="whatsapp" href="https://wa.me/380504211569" target="_blank" rel="noopener noreferrer" />
-          </div>
-          <p className="mt-2 text-body-sm text-ink-on-paper-soft">
-            Телефон:{" "}
-            <a href="tel:+380504211569" className="text-ink-on-paper underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep">
-              +38 050 421 15 69
-            </a>
-          </p>
         </div>
       }
     >

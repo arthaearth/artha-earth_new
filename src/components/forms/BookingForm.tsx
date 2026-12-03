@@ -48,7 +48,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
     if (focusFirst) document.getElementById(ID.direction)?.focus();
   }, [focusFirst]);
 
-  // перехід зі сторінки «Консультації» (/?direction=…#contacts): підставляємо вибраний напрям
+  // перехід зі сторінки «Консультації» (/?direction=…#booking): підставляємо вибраний напрям
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("direction");
     const select = document.getElementById(ID.direction) as HTMLSelectElement | null;

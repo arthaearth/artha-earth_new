@@ -4,7 +4,7 @@ import { Button } from "./Button";
 const meta = {
   title: "Components/Button",
   component: Button,
-  args: { children: "Записатися на консультацію", href: "#contacts" },
+  args: { children: "Записатися на консультацію", href: "#booking" },
   parameters: {
     docs: {
       description: {
