@@ -73,7 +73,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
           Напрями консультацій
         </Text>
         <Divider className="mt-6 max-w-40" />
-        <Text variant="lead" className="mt-6 max-w-lead">
+        <Text variant="lead" className="mt-6">
           Кожна консультація — це простір для уважного розгляду вашого запиту. Ви можете обрати напрям залежно від теми,
           яка зараз для вас найважливіша.
         </Text>

@@ -22,7 +22,7 @@ export function ApproachBlock() {
       <div className="w-full pt-section-sm lg:pt-16">
         <Text variant="eyebrow">Мій підхід</Text>
         <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">Знання як внутрішнє світло</Text>
-        <div className="mt-6 grid items-start gap-6 lg:grid-cols-2 lg:gap-16">
+        <div className="mt-6 space-y-6">
           <p className="font-display text-title font-medium italic text-accent">{I.light}</p>
           <Text variant="lead">{A.lead}</Text>
         </div>
