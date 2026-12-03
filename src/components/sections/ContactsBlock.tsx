@@ -8,7 +8,7 @@ export function ContactsBlock() {
     <section
       id="contacts"
       aria-labelledby="contacts-title"
-      className="relative isolate scroll-mt-header overflow-hidden flex min-h-view flex-col items-center justify-center bg-canvas px-gutter-sm py-section-sm text-center md:px-gutter-md lg:py-section-sm xl:px-gutter"
+      className="relative isolate scroll-mt-header overflow-hidden bg-canvas px-gutter-sm py-section-sm text-center md:px-gutter-md lg:py-section-sm xl:px-gutter"
     >
       <Divider className="absolute inset-x-0 top-0" />
       <Text variant="eyebrow">Контакти</Text>
