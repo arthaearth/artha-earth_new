@@ -19,13 +19,13 @@ export function ApproachBlock() {
         <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
-      <div className="mx-auto grid w-full max-w-6xl items-end gap-6 pt-section-sm lg:grid-cols-2 lg:gap-16 lg:pt-16">
-        <div>
-          <Text variant="eyebrow">Мій підхід</Text>
-          <Text variant="heading" as="h2" id="approach-title" className="mt-3">Знання як внутрішнє світло</Text>
-          <Text variant="quote" className="mt-5 max-w-lead">{I.light}</Text>
+      <div className="mx-auto w-full max-w-6xl pt-section-sm lg:pt-16">
+        <Text variant="eyebrow">Мій підхід</Text>
+        <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">Знання як внутрішнє світло</Text>
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-2 lg:gap-16">
+          <p className="font-display text-title font-medium italic text-accent">{I.light}</p>
+          <Text variant="lead">{A.lead}</Text>
         </div>
-        <Text variant="lead">{A.lead}</Text>
       </div>
       <ol className="mx-auto mt-10 grid w-full max-w-6xl gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
         {steps.map((s) => (
