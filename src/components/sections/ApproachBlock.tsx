@@ -25,10 +25,7 @@ export function ApproachBlock() {
         <Text variant="heading" as="h2" id="approach-title" className="mt-3">Знання як внутрішнє світло</Text>
         <Text variant="quote" className="mx-auto mt-6 max-w-lead">{I.light}</Text>
         <Divider className="mx-auto mt-6 max-w-40" />
-        <div className="mx-auto mt-8 grid max-w-6xl items-center gap-6 lg:grid-cols-2 lg:gap-0">
-          <Text variant="lead" className="lg:pr-12 lg:text-right">{A.lead}</Text>
-          <Text variant="body" className="text-ink-soft lg:border-l lg:border-line/60 lg:pl-12 lg:text-left">{A.whole}</Text>
-        </div>
+        <Text variant="lead" className="mx-auto mt-8 max-w-lead">{A.lead}</Text>
       </div>
       <ol className="mx-auto mt-12 grid max-w-6xl gap-6 lg:mt-16 lg:grid-cols-3 lg:gap-8">
         {steps.map((s) => (
@@ -42,9 +39,10 @@ export function ApproachBlock() {
           </li>
         ))}
       </ol>
-      <div className="mx-auto mt-12 grid max-w-6xl items-center gap-6 text-center lg:mt-16 lg:grid-cols-2 lg:gap-0">
-        <Text variant="body" className="text-ink-soft lg:pr-12 lg:text-right">{A.closing}</Text>
-        <Text variant="quote" className="lg:border-l lg:border-line/60 lg:pl-12 lg:text-left">{I.remember}</Text>
+      <div className="mt-12 text-center lg:mt-16">
+        <Divider className="mx-auto max-w-40" />
+        <Text variant="body" className="mx-auto mt-6 max-w-lead text-ink-soft">{A.closing}</Text>
+        <Text variant="quote" className="mx-auto mt-4 max-w-lead">{I.remember}</Text>
       </div>
       <SectionEdge to="paper" />
     </section>
