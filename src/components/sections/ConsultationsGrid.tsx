@@ -43,14 +43,15 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
 ];
 
 /** Сторінка «Консультації»: п'ять напрямів обʼємними картками, у кожної «Дізнатися більше» та «Обрати напрям» (веде до форми запису). */
-export function ConsultationsGrid() {
+export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <section
       id="services"
       aria-labelledby="services-title"
       className={[
-        "relative isolate overflow-hidden bg-canvas px-gutter-sm pb-section-sm pt-header md:px-gutter-md lg:pb-section xl:px-gutter",
+        "relative isolate overflow-hidden bg-canvas px-gutter-sm pb-section-sm md:px-gutter-md lg:pb-section xl:px-gutter",
+        embedded ? "scroll-mt-header" : "pt-header",
       ].join(" ")}
     >
       <GoldIconDefs />
@@ -66,7 +67,7 @@ export function ConsultationsGrid() {
           Простір для вашого запиту
           <span aria-hidden="true" className="h-px w-10 bg-line/60" />
         </Text>
-        <Text variant="display" as="h1" id="services-title" className="mt-4">
+        <Text variant="display" as={embedded ? "h2" : "h1"} id="services-title" className="mt-4">
           Напрями консультацій
         </Text>
         <Divider className="mx-auto mt-6 max-w-40" />

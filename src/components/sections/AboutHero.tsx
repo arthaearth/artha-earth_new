@@ -5,12 +5,12 @@ import { Text } from "../ui/Text";
 import { INTRO, LEAD } from "./aboutText";
 
 /** Сторінка «Про мене» на одному екрані: фото й текст, а після «Читати далі» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
-export function AboutHero({ open, onToggle, children }: { open: boolean; onToggle: () => void; children?: ReactNode }) {
+export function AboutHero({ open, onToggle, embedded = false, children }: { open: boolean; onToggle: () => void; embedded?: boolean; children?: ReactNode }) {
   return (
     <section
       id="about"
       aria-labelledby="about-title"
-      className={["relative isolate overflow-hidden bg-paper px-gutter-sm pb-section-sm pt-header md:px-gutter-md xl:px-gutter", open ? "lg:pb-8" : "lg:pb-section"].join(" ")}
+      className={["relative isolate overflow-hidden bg-paper px-gutter-sm pb-section-sm md:px-gutter-md xl:px-gutter", embedded ? "scroll-mt-header" : "pt-header", open ? "lg:pb-8" : "lg:pb-section"].join(" ")}
     >
       {/* акварельні сосни фоном: найвиразніші зліва, до тексту справа розчиняються в беж */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
@@ -49,7 +49,7 @@ export function AboutHero({ open, onToggle, children }: { open: boolean; onToggl
           <Text variant="eyebrow" onPaper>
             Про мене
           </Text>
-          <Text variant="heading" as="h1" onPaper id="about-title" className="mt-3">
+          <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="mt-3">
             Знання, прожиті на власному досвіді.
           </Text>
           <Text variant="lead" onPaper className={["max-w-lead", open ? "mt-4" : "mt-8"].join(" ")}>
