@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
 import { DIRECTIONS } from "../../lib/booking";
 import { SectionEdge } from "../decor/SectionEdge";
 import { GoldIcon, GoldIconDefs, type GoldIconName } from "../decor/GoldIcon";
@@ -10,48 +7,47 @@ import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 
 /** Назви збігаються зі списком напрямів форми (DIRECTIONS), щоб «Обрати напрям» підставляв його у форму. */
-const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: string; more: string }[] = [
+const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: string; format: string; price: string }[] = [
   {
     title: DIRECTIONS[0],
     icon: "compass",
     text: "Коли потрібно розібратися в ситуації, побачити можливі варіанти розвитку подій, краще зрозуміти причини того, що відбувається, та прийняти більш усвідомлене рішення.",
-    more: "Онлайн · 60–90 хвилин · 100 €",
+    format: "Онлайн · 60–90 хвилин", price: "100 €",
   },
   {
     title: DIRECTIONS[1],
     icon: "moon",
     text: "Для питань про взаємини, емоційні труднощі, непорозуміння, важливі вибори у партнерстві або бажання глибше побачити динаміку стосунків.",
-    more: "Онлайн · 60–90 хвилин · 100 €",
+    format: "Онлайн · 60–90 хвилин", price: "100 €",
   },
   {
     title: DIRECTIONS[2],
     icon: "home",
     text: "Для запитів про простір дому чи квартири, його вплив на самопочуття, сон, стосунки та загальну гармонію життя.",
-    more: "Онлайн за планом дому чи квартири · 150 €",
+    format: "Онлайн за планом дому чи квартири", price: "150 €",
   },
   {
     title: DIRECTIONS[3],
     icon: "leaf",
     text: "Для м'яких рекомендацій щодо способу життя, режиму та харчування відповідно до вашої природи й поточного стану.",
-    more: "Онлайн · 60–90 хвилин · 50 €",
+    format: "Онлайн · 60–90 хвилин", price: "50 €",
   },
   {
     title: DIRECTIONS[4],
     icon: "sun",
     text: "Формат для одного короткого запиту, коли потрібна швидка відповідь або орієнтир щодо конкретного питання.",
-    more: "Відповідь «так» або «ні» · 25 €",
+    format: "Відповідь «так» або «ні»", price: "25 €",
   },
   {
     title: DIRECTIONS[5],
     icon: "pen",
     text: "Відповідь на одне конкретне запитання з коротким письмовим коментарем, до якого можна повернутися згодом.",
-    more: "Письмова відповідь із коротким коментарем · 40 €",
+    format: "Письмова відповідь із коротким коментарем", price: "40 €",
   },
 ];
 
 /** Сторінка «Консультації»: шість напрямів обʼємними картками, у кожної «Дізнатися більше» та «Обрати напрям» (веде до форми запису). */
 export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) {
-  const [open, setOpen] = useState<string | null>(null);
   return (
     <section
       id="services"
@@ -85,7 +81,6 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
 
       <ul className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8">
         {CARDS.map((d, i) => {
-          const expanded = open === d.title;
           return (
             <li key={d.title} className={["flex md:col-span-1 lg:col-span-2"].join(" ")}>
               <article
@@ -104,23 +99,12 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                 </Text>
                 <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line" />
                 <p className="mt-5 text-body-sm text-ink-soft md:text-body">{d.text}</p>
-                {expanded && (
-                  <p id={`more-${i}`} className="mt-4 text-caption font-medium uppercase text-accent-bright">
-                    {d.more}
-                  </p>
-                )}
-                <div className="mt-auto flex flex-col gap-3 pt-8">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="w-full"
-                    type="button"
-                    aria-expanded={expanded}
-                    aria-controls={`more-${i}`}
-                    onClick={() => setOpen(expanded ? null : d.title)}
-                  >
-                    {expanded ? "Згорнути" : "Дізнатися більше"}
-                  </Button>
+                <div className="mt-auto pt-6">
+                  <Divider />
+                  <p className="mt-4 font-display text-heading-sm text-accent">{d.price}</p>
+                  <p className="mt-1 text-caption font-medium uppercase text-accent-bright">{d.format}</p>
+                </div>
+                <div className="pt-6">
                   <Button size="sm" href={`/?direction=${encodeURIComponent(d.title)}#booking`} withArrow className="w-full">
                     Обрати напрям
                   </Button>
