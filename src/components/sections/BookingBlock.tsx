@@ -1,5 +1,6 @@
 import type { BookingAction } from "@/lib/booking";
 import { BookingForm } from "../forms/BookingForm";
+import { SectionEdge } from "../decor/SectionEdge";
 import { Section } from "./Section";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
@@ -18,7 +19,7 @@ export function BookingBlock({ action }: { action: BookingAction }) {
     <Section
       id="booking"
       tone="paper"
-      className="min-h-view"
+      className="min-h-view" edge={<SectionEdge tone="paper" variant="emblem" />}
       fog
       split
       eyebrow="Записатися на консультацію"

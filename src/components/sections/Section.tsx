@@ -22,10 +22,12 @@ type Props = {
   /** Двоколонкова розкладка: заголовок і `intro` ліворуч, вміст праворуч (від 1100 px). */
   split?: boolean;
   intro?: ReactNode;
+  /** Верхній край секції (SectionEdge). */
+  edge?: ReactNode;
 };
 
 /** Блок сторінки: eyebrow, заголовок і вміст з бічними полями макета. Тон змінює фон і кольори тексту. */
-export function Section({ id, eyebrow, title, children, className, tone = "plain", pines = "canvas", fog, split, intro }: Props) {
+export function Section({ id, eyebrow, title, children, className, tone = "plain", pines = "canvas", fog, split, intro, edge }: Props) {
   const forest = tone === "forest";
   const paper = tone === "paper";
   return (
@@ -74,6 +76,7 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
         </>
       )}
       {tone === "plain" && <Divider className="absolute inset-x-0 top-0" />}
+      {edge}
       {(() => {
         const head = (
           <>

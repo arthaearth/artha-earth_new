@@ -1,5 +1,6 @@
 import { ContactLink } from "../ui/ContactLink";
-import { Divider } from "../ui/Divider";
+import { SectionEdge } from "../decor/SectionEdge";
+import { Logo } from "../ui/Logo";
 import { Text } from "../ui/Text";
 
 /** Контакти: невеликий темний блок наприкінці головної. Зручніше написати особисто, ніж заповнювати форму. */
@@ -10,7 +11,7 @@ export function ContactsBlock() {
       aria-labelledby="contacts-title"
       className="relative isolate scroll-mt-header overflow-hidden bg-canvas px-gutter-sm py-section-sm text-center md:px-gutter-md lg:py-section-sm xl:px-gutter"
     >
-      <Divider className="absolute inset-x-0 top-0" />
+      <SectionEdge tone="canvas" variant="emblem" />
       <Text variant="eyebrow">Контакти</Text>
       <Text variant="heading" as="h2" id="contacts-title" className="mt-3">
         Зручніше написати особисто?
@@ -20,6 +21,7 @@ export function ContactsBlock() {
         <ContactLink primary label="Пошта" href="mailto:lazovskayaolha@gmail.com" />
         <ContactLink primary label="WhatsApp" href="https://wa.me/380504211569" target="_blank" rel="noopener noreferrer" />
       </div>
+      <Logo href="#top" className="mx-auto mt-12" />
     </section>
   );
 }
