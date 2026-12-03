@@ -19,7 +19,7 @@ export function BookingBlock({ action }: { action: BookingAction }) {
     <Section
       id="booking"
       tone="paper"
-      className="min-h-view" edge={<SectionEdge to="canvas" />}
+      className="min-h-view pb-24 lg:pb-section" edge={<SectionEdge to="canvas" />}
       fog
       split
       eyebrow="Записатися на консультацію"

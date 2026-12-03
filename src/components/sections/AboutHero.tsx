@@ -11,7 +11,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
     <section
       id="about"
       aria-labelledby="about-title"
-      className={["relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-paper px-gutter-sm pb-section-sm md:px-gutter-md xl:px-gutter", embedded ? "scroll-mt-header-compact" : "pt-header", open ? "lg:pb-8" : "lg:pb-section"].join(" ")}
+      className={["relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-paper px-gutter-sm pb-24 md:px-gutter-md xl:px-gutter", embedded ? "scroll-mt-header-compact" : "pt-header", open ? "lg:pb-28" : "lg:pb-section"].join(" ")}
     >
       {/* акварельні сосни фоном: найвиразніші зліва, до тексту справа розчиняються в беж */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
@@ -24,7 +24,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-2/3 -z-10 hidden -translate-y-1/2 md:-right-12 md:block">
         <Spiral strokeWidth={0.9} className="size-yantra text-ink-muted opacity-7 blur-sm" />
       </div>
-      <div className={["flex flex-col gap-8 pt-section-sm lg:flex-row lg:items-center lg:gap-16 xl:gap-24", open ? "md:flex-row md:items-center md:gap-10 lg:pt-0" : "lg:pt-16"].join(" ")}>
+      <div className={["flex flex-col gap-8 pt-section-sm lg:flex-row lg:items-center lg:gap-16 xl:gap-24", open ? "md:flex-row md:items-center md:gap-10 lg:pt-16" : "lg:pt-16"].join(" ")}>
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
         <figure
           className={[
