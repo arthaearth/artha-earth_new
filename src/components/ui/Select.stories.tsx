@@ -4,7 +4,7 @@ import { Select } from "./Select";
 const meta = {
   title: "Components/Select",
   component: Select,
-  args: { label: "Напрямок", options: ["Рішення", "Стосунки", "Дім (Васту)", "Харчування (Аюрведа)", "Коротке запитання так/ні (Прашна)"], placeholder: "Оберіть напрямок консультації" },
+  args: { label: "Напрямок", options: ["Рішення", "Стосунки", "Дім (Васту)", "Харчування (Аюрведа)", "Коротке запитання так/ні (Прашна)", "Відповідь із письмовим коментарем (Прашна)"], placeholder: "Оберіть напрямок консультації" },
   decorators: [(Story) => <div className="w-80"><Story /></div>],
   parameters: {
     docs: {

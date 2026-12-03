@@ -188,6 +188,8 @@
 }
 
 /* Іменовані утиліти замість значень у квадратних дужках у компонентах. */
+/* Секція на висоту екрана під шапкою: після переходу з меню видно лише її. */
+@utility min-h-view { min-height: calc(100svh - var(--spacing-header)); }
 @utility grid-cols-bar { grid-template-columns: 1fr auto 1fr; }
 @utility grid-cols-bar-sm { grid-template-columns: auto 1fr; }
 @utility grid-cols-about { grid-template-columns: 2fr 1fr; }

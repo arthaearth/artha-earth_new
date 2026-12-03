@@ -4,12 +4,20 @@ import { Section } from "./Section";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 
+const PRICES = [
+  { name: "Рішення · Стосунки", price: "100 €", note: "Онлайн · 60–90 хвилин" },
+  { name: "Дім (Васту)", price: "150 €", note: "Онлайн за планом дому чи квартири" },
+  { name: "Харчування (Аюрведа)", price: "50 €", note: "Онлайн · 60–90 хвилин" },
+  { name: "Прашна", price: "25 €", note: "Відповідь «так» або «ні»" },
+];
+
 /** Блок 5 головної: «Записатися на консультацію». Бежевий фон, зліва заголовок і текст, справа форма. Контакти окремим блоком нижче. */
 export function BookingBlock({ action }: { action: BookingAction }) {
   return (
     <Section
       id="booking"
       tone="paper"
+      className="min-h-view"
       fog
       split
       eyebrow="Записатися на консультацію"
@@ -22,18 +30,17 @@ export function BookingBlock({ action }: { action: BookingAction }) {
             Розкажіть, що вас хвилює або в чому ви прагнете знайти ясність.
           </Text>
           <Divider className="my-8 max-w-lead" />
-          <dl className="grid max-w-lead gap-6">
-            <div>
-              <dt className="text-caption font-medium uppercase text-accent-deep">Індивідуальна консультація</dt>
-              <dd className="mt-1 font-display text-title text-ink-on-paper">100 €</dd>
-              <dd className="text-body-sm text-ink-on-paper-soft">Онлайн · 60–90 хвилин</dd>
-            </div>
-            <div>
-              <dt className="text-caption font-medium uppercase text-accent-deep">Прашна</dt>
-              <dd className="mt-1 font-display text-title text-ink-on-paper">25 €</dd>
-              <dd className="text-body-sm text-ink-on-paper-soft">Одне конкретне запитання (відповідь так/ні)</dd>
-            </div>
+          <dl className="grid max-w-lead grid-cols-2 gap-x-8 gap-y-6">
+            {PRICES.map((p) => (
+              <div key={p.name}>
+                <dt className="text-caption font-medium uppercase text-accent-deep">{p.name}</dt>
+                <dd className="mt-1 font-display text-title text-ink-on-paper">{p.price}</dd>
+                <dd className="text-body-sm text-ink-on-paper-soft">{p.note}</dd>
+              </div>
+            ))}
           </dl>
+          <Divider className="my-8 max-w-lead" />
+          <p className="max-w-lead text-body-sm text-ink-on-paper-soft">Кожна відповідь проходить у свій час.</p>
         </div>
       }
     >

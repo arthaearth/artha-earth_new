@@ -26,13 +26,13 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
     title: DIRECTIONS[2],
     icon: "home",
     text: "Для запитів про простір дому чи квартири, його вплив на самопочуття, сон, стосунки та загальну гармонію життя.",
-    more: "Онлайн за планом дому чи квартири · 100 €",
+    more: "Онлайн за планом дому чи квартири · 150 €",
   },
   {
     title: DIRECTIONS[3],
     icon: "leaf",
     text: "Для м'яких рекомендацій щодо способу життя, режиму та харчування відповідно до вашої природи й поточного стану.",
-    more: "Онлайн · 60–90 хвилин · 100 €",
+    more: "Онлайн · 60–90 хвилин · 50 €",
   },
   {
     title: DIRECTIONS[4],
@@ -40,9 +40,15 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
     text: "Формат для одного короткого запиту, коли потрібна швидка відповідь або орієнтир щодо конкретного питання.",
     more: "Відповідь «так» або «ні» · 25 €",
   },
+  {
+    title: DIRECTIONS[5],
+    icon: "pen",
+    text: "Відповідь на одне конкретне запитання з коротким письмовим коментарем, до якого можна повернутися згодом.",
+    more: "Письмова відповідь із коротким коментарем",
+  },
 ];
 
-/** Сторінка «Консультації»: п'ять напрямів обʼємними картками, у кожної «Дізнатися більше» та «Обрати напрям» (веде до форми запису). */
+/** Сторінка «Консультації»: шість напрямів обʼємними картками, у кожної «Дізнатися більше» та «Обрати напрям» (веде до форми запису). */
 export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
@@ -50,7 +56,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
       id="services"
       aria-labelledby="services-title"
       className={[
-        "relative isolate overflow-hidden bg-canvas px-gutter-sm pb-section-sm md:px-gutter-md lg:pb-section xl:px-gutter",
+        "relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-canvas px-gutter-sm pb-section-sm md:px-gutter-md lg:pb-section xl:px-gutter",
         embedded ? "scroll-mt-header" : "pt-header",
       ].join(" ")}
     >
@@ -67,7 +73,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
           Простір для вашого запиту
           <span aria-hidden="true" className="h-px w-10 bg-line/60" />
         </Text>
-        <Text variant="display" as={embedded ? "h2" : "h1"} id="services-title" className="mt-4">
+        <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-4">
           Напрями консультацій
         </Text>
         <Divider className="mx-auto mt-6 max-w-40" />
@@ -81,7 +87,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
         {CARDS.map((d, i) => {
           const expanded = open === d.title;
           return (
-            <li key={d.title} className={["flex md:col-span-1 lg:col-span-2", i === 3 ? "lg:col-start-2" : ""].join(" ")}>
+            <li key={d.title} className={["flex md:col-span-1 lg:col-span-2"].join(" ")}>
               <article
                 className={[
                   "card-emboss relative flex w-full flex-col rounded-card p-6 shadow-card-emboss transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8",
