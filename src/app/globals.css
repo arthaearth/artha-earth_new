@@ -155,7 +155,10 @@
   --shadow-line: 0 0 4px color-mix(in srgb, var(--color-line-glow) 30%, transparent);
   --shadow-photo: 0 10px 30px color-mix(in srgb, var(--color-ink-on-paper) 18%, transparent); /* фото на бежевому */
   --shadow-menu: 0 24px 40px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent);
+  --shadow-card-emboss: inset 0 1px 0 color-mix(in srgb, var(--color-line-glow) 38%, transparent), inset 0 -2px 6px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent), 0 24px 44px color-mix(in srgb, var(--color-canvas-deep) 75%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-canvas-deep) 60%, transparent);
+  --shadow-medallion: inset 0 2px 3px color-mix(in srgb, var(--color-line-glow) 45%, transparent), inset 0 -3px 6px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent), 0 6px 14px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent);
   --drop-shadow-yantra: 0 0 6px color-mix(in srgb, var(--color-line-glow) 35%, transparent);
+  --drop-shadow-gold-icon: 0 0 6px color-mix(in srgb, var(--color-line-glow) 40%, transparent);
 
   /* ---- Рух ---- */
   --animate-orbit-cw: orbit-cw 127.6s linear infinite;
@@ -220,4 +223,14 @@
   backdrop-filter: blur(4px);
   background: color-mix(in oklab, var(--color-paper) 25%, transparent);
   mask-image: linear-gradient(to right, transparent 0%, transparent 25%, black 65%);
+}
+
+/* Картки напрямів консультацій: три варіанти обʼємності. Рамка декоративна, тому line. */
+@utility card-emboss {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--color-canvas) 88%, var(--color-light) 6%), var(--color-canvas-deep));
+  border: 1px solid color-mix(in srgb, var(--color-line) 42%, transparent);
+}
+@utility medallion {
+  background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--color-canvas) 70%, var(--color-line-glow) 30%), var(--color-canvas-deep) 72%);
+  border: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent);
 }

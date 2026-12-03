@@ -29,7 +29,7 @@
 - `src/components/ui/`: компоненти системи. Кнопка (`Button`), `NavLink`, `LangSwitcher`, `Burger`, `Logo`, `Divider`, `Text`, `Card`, `ContactLink`, поля форми (`Input`, `Textarea`, `Select`, `Checkbox`) із підписом `FieldError` і зведенням `ErrorSummary`. Кожен інтерактивний компонент має стани default, hover, focus-visible і disabled та історію в Storybook (`*.stories.tsx`, `title` латиницею: `Components/Button`).
 - Поле форми (`Input`, `Textarea`): має стан помилки. Проп `error` дає `aria-invalid="true"` і `aria-describedby` на текст помилки (перед ним прихований префікс «Помилка:»), а підказку ховає. Проп `onPaper` дає підкреслене поле для бежевого фону.
 - `src/components/forms/`: форма заявки (`BookingForm`). `src/components/decor/`: янтра, спіраль, золотий пил, сосни.
-- `src/components/sections/`: секції сторінки (`SiteHeader`, `Hero`, `BookingBlock`, обгортка `Section`; блоки `ConsultationTypes`, `AboutShort`, `ApproachShort` лежать готові, але не підключені). Секціям історії в Storybook не потрібні.
+- `src/components/sections/`: секції сторінки (`SiteHeader`, `Hero`, `BookingBlock`, `AboutHero`/`AboutStory` (тексти в `aboutText.ts`), `ConsultationsGrid` (сторінка `/consultations`: обʼємні картки напрямів, «Обрати напрям» веде на `/?direction=…#contacts`, форма підставляє напрям), обгортка `Section`; блоки `ConsultationTypes`, `AboutShort`, `ApproachShort` лежать готові, але не підключені). Секціям історії в Storybook не потрібні.
 - Змінили компонент системи: оновіть його історію й сторінку «Токени» в Storybook.
 
 ## Форма заявки

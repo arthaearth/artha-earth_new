@@ -48,6 +48,15 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
     if (focusFirst) document.getElementById(ID.direction)?.focus();
   }, [focusFirst]);
 
+  // перехід зі сторінки «Консультації» (/?direction=…#contacts): підставляємо вибраний напрям
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("direction");
+    const select = document.getElementById(ID.direction) as HTMLSelectElement | null;
+    if (!wanted || !select || select.value !== "" || !(DIRECTIONS as readonly string[]).includes(wanted)) return;
+    select.value = wanted;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  }, []);
+
   // після кожного результату знімаємо блокування повторної відправки; якщо є помилки, фокус на зведення
   useEffect(() => {
     sending.current = false;
