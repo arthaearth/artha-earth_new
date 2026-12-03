@@ -11,7 +11,7 @@ import { NavLink } from "../ui/NavLink";
 export const NAV = [
   { href: "/#about", label: "Про мене" },
   { href: "/#services", label: "Консультації" },
-  { href: "#approach", label: "Мій підхід" },
+  { href: "/#approach", label: "Мій підхід" },
   { href: "/#contacts", label: "Контакти" },
 ];
 export const LANGS = ["UA", "RU"] as const;
