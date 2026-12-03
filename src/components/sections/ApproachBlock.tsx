@@ -19,7 +19,7 @@ export function ApproachBlock() {
         <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
-      <div className="mx-auto w-full max-w-6xl pt-section-sm lg:pt-16">
+      <div className="w-full pt-section-sm lg:pt-16">
         <Text variant="eyebrow">Мій підхід</Text>
         <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">Знання як внутрішнє світло</Text>
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-2 lg:gap-16">
@@ -27,7 +27,7 @@ export function ApproachBlock() {
           <Text variant="lead">{A.lead}</Text>
         </div>
       </div>
-      <ol className="mx-auto mt-10 grid w-full max-w-6xl gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
+      <ol className="mt-10 grid w-full gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
         {steps.map((s) => (
           <li key={s.n} className="flex">
             <article className="card-emboss relative flex w-full flex-col rounded-card p-6 shadow-card-emboss md:p-8">
@@ -39,7 +39,7 @@ export function ApproachBlock() {
           </li>
         ))}
       </ol>
-      <Text variant="lead" className="mx-auto mt-10 w-full max-w-6xl lg:mt-12">{A.closing}</Text>
+      <Text variant="lead" className="mt-10 w-full lg:mt-12">{A.closing}</Text>
       <SectionEdge to="paper" />
     </section>
   );

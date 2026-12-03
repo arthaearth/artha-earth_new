@@ -67,19 +67,19 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
         <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-canvas to-canvas/0" />
       </div>
 
-      <div className="pt-section-sm text-center lg:pt-16">
+      <div className="pt-section-sm lg:pt-16">
         <Text variant="eyebrow">Простір для вашого запиту</Text>
         <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3">
           Напрями консультацій
         </Text>
-        <Divider className="mx-auto mt-6 max-w-40" />
-        <Text variant="lead" className="mx-auto mt-6 max-w-lead">
+        <Divider className="mt-6 max-w-40" />
+        <Text variant="lead" className="mt-6 max-w-lead">
           Кожна консультація — це простір для уважного розгляду вашого запиту. Ви можете обрати напрям залежно від теми,
           яка зараз для вас найважливіша.
         </Text>
       </div>
 
-      <ul className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8">
+      <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8">
         {CARDS.map((d, i) => {
           return (
             <li key={d.title} className={["flex md:col-span-1 lg:col-span-2"].join(" ")}>
