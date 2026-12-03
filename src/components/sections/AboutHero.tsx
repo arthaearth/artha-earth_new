@@ -52,7 +52,6 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
             {PERSON.eyebrow}
           </Text>
           <p className="mt-2 font-display text-heading-sm font-medium text-ink-on-paper">{PERSON.name}</p>
-          <p className="text-body-sm text-ink-on-paper-soft">{PERSON.position}</p>
           <p className="text-body-sm text-ink-on-paper-soft">{PERSON.role}</p>
           <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="mt-6">
             Знання, прожиті на власному досвіді.
