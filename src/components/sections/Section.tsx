@@ -35,7 +35,7 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
       id={id}
       aria-labelledby={`${id}-title`}
       className={[
-        "relative isolate scroll-mt-header overflow-hidden px-gutter-sm py-section-sm md:px-gutter-md xl:px-gutter lg:py-section",
+        "relative isolate scroll-mt-header-compact overflow-hidden px-gutter-sm py-section-sm md:px-gutter-md xl:px-gutter lg:py-section",
         paper ? "bg-paper" : "",
         forest && pines ? "pb-24 md:pb-40 lg:pb-48" : "",
         className,

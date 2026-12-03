@@ -58,7 +58,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
       aria-labelledby="services-title"
       className={[
         "relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-canvas px-gutter-sm pb-section-sm md:px-gutter-md lg:pb-section xl:px-gutter",
-        embedded ? "scroll-mt-header" : "pt-header",
+        embedded ? "scroll-mt-header-compact" : "pt-header",
       ].join(" ")}
     >
       {embedded && <SectionEdge to="paper" />}

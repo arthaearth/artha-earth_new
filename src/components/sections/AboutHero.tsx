@@ -11,7 +11,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
     <section
       id="about"
       aria-labelledby="about-title"
-      className={["relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-paper px-gutter-sm pb-section-sm md:px-gutter-md xl:px-gutter", embedded ? "scroll-mt-header" : "pt-header", open ? "lg:pb-8" : "lg:pb-section"].join(" ")}
+      className={["relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-paper px-gutter-sm pb-section-sm md:px-gutter-md xl:px-gutter", embedded ? "scroll-mt-header-compact" : "pt-header", open ? "lg:pb-8" : "lg:pb-section"].join(" ")}
     >
       {/* акварельні сосни фоном: найвиразніші зліва, до тексту справа розчиняються в беж */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
@@ -19,7 +19,6 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
         <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/75 via-45% to-paper/0" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
-      {embedded && <SectionEdge to="canvas" place="top" />}
       {embedded && <SectionEdge to="canvas" />}
       {/* велика спіраль з логотипа фоном: жирна лінія, світло-бежева, ледь помітна */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-2/3 -z-10 hidden -translate-y-1/2 md:-right-12 md:block">

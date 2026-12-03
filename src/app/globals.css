@@ -189,7 +189,11 @@
 
 /* Іменовані утиліти замість значень у квадратних дужках у компонентах. */
 /* Секція на висоту екрана під шапкою: після переходу з меню видно лише її. */
-@utility min-h-view { min-height: calc(100svh - var(--spacing-header)); }
+@utility min-h-view {
+  /* висота екрана під шапкою плюс хвиля внизу: після переходу з меню хвилі не видно, вона з'являється при прокрутці */
+  min-height: calc(100svh - var(--spacing-header-compact) + 1.5rem);
+  @media (min-width: 48rem) { min-height: calc(100svh - var(--spacing-header-compact) + 2.5rem); }
+}
 @utility grid-cols-bar { grid-template-columns: 1fr auto 1fr; }
 @utility grid-cols-bar-sm { grid-template-columns: auto 1fr; }
 @utility grid-cols-about { grid-template-columns: 2fr 1fr; }

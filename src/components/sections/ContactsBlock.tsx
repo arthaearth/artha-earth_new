@@ -8,7 +8,7 @@ export function ContactsBlock() {
     <section
       id="contacts"
       aria-labelledby="contacts-title"
-      className="relative isolate scroll-mt-header overflow-hidden bg-canvas px-gutter-sm py-section-sm text-center md:px-gutter-md lg:py-section-sm xl:px-gutter"
+      className="relative isolate scroll-mt-header-compact overflow-hidden bg-canvas px-gutter-sm py-section-sm text-center md:px-gutter-md lg:py-section-sm xl:px-gutter"
     >
       <Text variant="eyebrow">Контакти</Text>
       <Text variant="heading" as="h2" id="contacts-title" className="mt-3">
