@@ -161,7 +161,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
         <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3">
           Напрями консультацій
         </Text>
-        <span aria-hidden="true" className="mt-6 block h-px w-full max-w-40 bg-linear-to-r from-line/60 to-transparent" />
+        <span aria-hidden="true" className="mt-6 block h-px w-full max-w-40 bg-linear-to-r from-line via-line/60 to-transparent" />
       </div>
 
       <ul className={["mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8", openTopics ? "items-start" : ""].join(" ")}>

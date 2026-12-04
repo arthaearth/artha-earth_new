@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="*:not-first:-mt-px">
         <Hero />
         <AboutContent embedded />
         <ConsultationsGrid embedded />
