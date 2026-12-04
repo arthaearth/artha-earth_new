@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { DIRECTIONS } from "../../lib/booking";
 import { SectionEdge } from "../decor/SectionEdge";
@@ -7,12 +10,26 @@ import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 
 /** Назви збігаються зі списком напрямів форми (DIRECTIONS), щоб «Обрати напрям» підставляв його у форму. */
-const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: string; format: string; price: string }[] = [
+const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: string; format: string; price: string; topics?: string[] }[] = [
   {
     title: DIRECTIONS[0],
     icon: "compass",
     text: "Коли потрібно розібратися в ситуації, побачити можливі варіанти розвитку подій, краще зрозуміти причини того, що відбувається, та прийняти більш зважене рішення.",
     format: "Онлайн · 60–90 хвилин", price: "100 €",
+    topics: [
+      "будь-які питання, пов'язані з роботою та кар'єрою",
+      "переїзд людини",
+      "зміна місця проживання",
+      "зміна роботи",
+      "доцільність поїздок і їхня безпека",
+      "стосунки між людьми",
+      "вибір найсприятливішого часу для важливих справ",
+      "рекомендації щодо вибору імені для дитини",
+      "визначення сприятливих кольорів, чисел, днів тижня",
+      "найголовніше — рекомендації щодо організації способу життя й поведінки в різних ситуаціях тощо",
+      "купівля автомобіля та інших транспортних засобів",
+      "і багато іншого",
+    ],
   },
   {
     title: DIRECTIONS[1],
@@ -48,6 +65,7 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
 
 /** Сторінка «Консультації»: шість напрямів обʼємними картками, у кожної «Дізнатися більше» та «Обрати напрям» (веде до форми запису). */
 export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) {
+  const [topicsOpen, setTopicsOpen] = useState(false);
   return (
     <section
       id="services"
@@ -79,7 +97,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
         </Text>
       </div>
 
-      <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8">
+      <ul className={["mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8", topicsOpen ? "items-start" : ""].join(" ")}>
         {CARDS.map((d, i) => {
           return (
             <li key={d.title} className={["flex md:col-span-1 lg:col-span-2"].join(" ")}>
@@ -99,6 +117,22 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                 </Text>
                 <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line" />
                 <p className="mt-5 text-body-sm text-ink-soft md:text-body">{d.text}</p>
+                {d.topics && (
+                  <details className="group mt-4" open={topicsOpen} onToggle={(e) => setTopicsOpen(e.currentTarget.open)}>
+                    <summary className="inline-flex min-h-touch cursor-pointer list-none items-center gap-2 text-body-sm font-medium text-accent-bright underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">
+                      Які питання розглядаємо
+                      <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
+                    </summary>
+                    <ul className="mt-2 grid gap-2 text-body-sm text-ink-soft">
+                      {d.topics.map((t) => (
+                        <li key={t} className="flex gap-3">
+                          <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-line" />
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
                 <div className="mt-auto pt-6">
                   <Divider />
                   <p className="mt-4 font-display text-heading-sm text-accent">{d.price}</p>
