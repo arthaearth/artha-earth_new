@@ -184,7 +184,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                     d.title
                   )}
                 </Text>
-                <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line/60" />
+                <span aria-hidden="true" className="mt-5 block h-px w-12 bg-line/60" />
                 <p className="mt-5 text-body-sm text-ink-soft md:text-body">{d.text}</p>
                 {d.tags && <p className="mt-4 text-micro font-medium uppercase text-accent-bright">{d.tags}</p>}
                 {d.topics && (
