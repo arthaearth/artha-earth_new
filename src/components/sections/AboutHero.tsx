@@ -11,7 +11,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
     <section
       id="about"
       aria-labelledby="about-title"
-      className={["relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-paper px-gutter-sm pb-24 md:px-gutter-md xl:px-gutter", embedded ? "scroll-mt-header-compact" : "pt-header", open ? "lg:pb-28" : "lg:pb-section"].join(" ")}
+      className={["relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-paper px-gutter-sm pb-22 md:px-gutter-md md:pb-26 xl:px-gutter", embedded ? "scroll-mt-header-compact" : "pt-header", ""].join(" ")}
     >
       {/* акварельні сосни фоном: найвиразніші зліва, до тексту справа розчиняються в беж */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
