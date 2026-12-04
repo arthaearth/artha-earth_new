@@ -10,13 +10,17 @@ import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 
 /** Назви збігаються зі списком напрямів форми (DIRECTIONS), щоб «Обрати напрям» підставляв його у форму. */
-const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: string; format: string; price: string; topics?: string[] }[] = [
+type Topics = { label: string; items: string[]; note?: string };
+const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: string; tags?: string; format: string; price: string; topics?: Topics }[] = [
   {
     title: DIRECTIONS[0],
     icon: "compass",
-    text: "Коли потрібно розібратися в ситуації, побачити можливі варіанти розвитку подій, краще зрозуміти причини того, що відбувається, та прийняти більш зважене рішення.",
+    text: "Коли перед вами стоїть важливий вибір або ви переживаєте період змін.",
+    tags: "Кар’єра · Фінанси · Переїзд · Нові починання · Вибір сприятливого часу",
     format: "Онлайн · 60–90 хвилин", price: "100 €",
-    topics: [
+    topics: {
+      label: "Які питання розглядаємо",
+      items: [
       "будь-які питання, пов'язані з роботою та кар'єрою",
       "переїзд людини",
       "зміна місця проживання",
@@ -30,18 +34,36 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
       "купівля автомобіля та інших транспортних засобів",
       "і багато іншого",
     ],
+    },
   },
   {
     title: DIRECTIONS[1],
     icon: "moon",
-    text: "Для питань про взаємини, емоційні труднощі, непорозуміння, важливі вибори у партнерстві або бажання глибше побачити динаміку стосунків.",
+    text: "Розуміння себе та інших через ведичні знання. Особливості сумісності, причини непорозумінь, закономірності та періоди розвитку взаємин.",
+    tags: "Любов і шлюб · Батьки та діти · Родинні взаємини · Дружба · Ділове партнерство · Кризові періоди",
     format: "Онлайн · 60–90 хвилин", price: "100 €",
   },
   {
     title: DIRECTIONS[2],
     icon: "home",
-    text: "Для запитів про простір дому чи квартири, його вплив на самопочуття, сон, стосунки та загальну гармонію життя.",
+    text: "Васту Шастра — традиційна ведична наука про організацію простору відповідно до законів природи, сторін світу та п’яти першоелементів.",
     format: "Онлайн за планом дому чи квартири", price: "150 €",
+    topics: {
+      label: "Питання, з якими можна звернутися",
+      items: [
+        "Вибір земельної ділянки, будинку або квартири.",
+        "Аналіз житлового та комерційного простору.",
+        "Планування будинку на етапі проєктування.",
+        "Розташування кімнат та функціональних зон.",
+        "Організація спальні, кухні, дитячої кімнати та робочого місця.",
+        "Вибір кольорів, матеріалів та елементів інтер’єру.",
+        "Розташування меблів, дзеркал та джерел освітлення.",
+        "Організація офісу та простору для бізнесу.",
+        "Виявлення дисбалансів простору відповідно до принципів Васту.",
+        "Корекція наявного простору без масштабного перепланування.",
+      ],
+      note: "Консультація проводиться онлайн на основі плану приміщення, його орієнтації за сторонами світу та фотографій.",
+    },
   },
   {
     title: DIRECTIONS[3],
@@ -65,7 +87,7 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
 
 /** Сторінка «Консультації»: шість напрямів обʼємними картками, у кожної «Дізнатися більше» та «Обрати напрям» (веде до форми запису). */
 export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) {
-  const [topicsOpen, setTopicsOpen] = useState(false);
+  const [openTopics, setOpenTopics] = useState<string | null>(null);
   return (
     <section
       id="services"
@@ -97,7 +119,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
         </Text>
       </div>
 
-      <ul className={["mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8", topicsOpen ? "items-start" : ""].join(" ")}>
+      <ul className={["mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8", openTopics ? "items-start" : ""].join(" ")}>
         {CARDS.map((d, i) => {
           return (
             <li key={d.title} className={["flex md:col-span-1 lg:col-span-2"].join(" ")}>
@@ -117,20 +139,29 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                 </Text>
                 <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line" />
                 <p className="mt-5 text-body-sm text-ink-soft md:text-body">{d.text}</p>
+                {d.tags && <p className="mt-4 text-caption font-medium uppercase text-accent-bright">{d.tags}</p>}
                 {d.topics && (
-                  <details className="group mt-4" open={topicsOpen} onToggle={(e) => setTopicsOpen(e.currentTarget.open)}>
+                  <details
+                    className="group mt-4"
+                    open={openTopics === d.title}
+                    onToggle={(e) => {
+                      const isOpen = e.currentTarget.open;
+                      setOpenTopics((cur) => (isOpen ? d.title : cur === d.title ? null : cur));
+                    }}
+                  >
                     <summary className="inline-flex min-h-touch cursor-pointer list-none items-center gap-2 text-body-sm font-medium text-accent-bright underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">
-                      Які питання розглядаємо
+                      {d.topics.label}
                       <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
                     </summary>
                     <ul className="mt-2 grid gap-2 text-body-sm text-ink-soft">
-                      {d.topics.map((t) => (
+                      {d.topics.items.map((t) => (
                         <li key={t} className="flex gap-3">
                           <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-line" />
                           {t}
                         </li>
                       ))}
                     </ul>
+                    {d.topics.note && <p className="mt-4 text-body-sm text-ink-soft">{d.topics.note}</p>}
                   </details>
                 )}
                 <div className="mt-auto pt-6">

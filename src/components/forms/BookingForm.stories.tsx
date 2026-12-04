@@ -34,7 +34,7 @@ const DIRECTION = "Напрям консультації";
 
 /** Заповнює обов'язкові поля: напрям, ім'я, пошта, запит. */
 async function fillRequired(c: ReturnType<typeof within>, o: { direction?: string; email?: string; message?: string } = {}) {
-  await userEvent.selectOptions(c.getByLabelText(DIRECTION), o.direction ?? "Рішення");
+  await userEvent.selectOptions(c.getByLabelText(DIRECTION), o.direction ?? "Життєві рішення");
   await userEvent.type(c.getByLabelText("Ваше ім'я"), "Олена");
   await userEvent.type(c.getByLabelText("Email"), o.email ?? "olena@example.com");
   if (o.message !== "") await userEvent.type(c.getByLabelText("Ваш запит"), o.message ?? "Хочу записатися на консультацію.");
