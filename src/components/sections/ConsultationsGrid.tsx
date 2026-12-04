@@ -7,7 +7,6 @@ import { SectionEdge } from "../decor/SectionEdge";
 import { Spiral } from "../decor/Spiral";
 import { GoldIcon, GoldIconDefs, type GoldIconName } from "../decor/GoldIcon";
 import { Button } from "../ui/Button";
-import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 
 /** Назви збігаються зі списком напрямів форми (DIRECTIONS), щоб «Обрати напрям» підставляв його у форму. */
@@ -157,7 +156,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
         <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3">
           Напрями консультацій
         </Text>
-        <Divider className="mt-6 max-w-40" />
+        <span aria-hidden="true" className="mt-6 block h-px w-full max-w-40 bg-line/60" />
       </div>
 
       <ul className={["mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8", openTopics ? "items-start" : ""].join(" ")}>
@@ -212,7 +211,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                   </details>
                 )}
                 <div className={d.topics ? "pt-6" : "mt-auto pt-6"}>
-                  <Divider />
+                  <span aria-hidden="true" className="block h-px w-full bg-line/60" />
                   <p className="mt-4 font-display text-heading-sm text-accent">{d.price}</p>
                   <p className="mt-1 text-micro font-medium uppercase text-accent-bright">{d.format}</p>
                 </div>
