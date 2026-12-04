@@ -161,14 +161,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                   <GoldIcon name={d.icon} className="size-6" />
                 </span>
                 <Text variant="title" as="h3" className="mt-6">
-                  {d.title.split(" — ").map((part, k) =>
-                    k === 0 ? part : (
-                      <span key={k}>
-                        {" "}
-                        <span className="font-body not-italic">—</span> {part}
-                      </span>
-                    ),
-                  )}
+                  {d.title}
                 </Text>
                 <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line/60" />
                 <p className="mt-5 text-body-sm text-ink-soft md:text-body">{d.text}</p>
