@@ -144,9 +144,14 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
       {embedded && <SectionEdge to="paper" />}
       <GoldIconDefs />
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-90" />
-        <div className="absolute inset-0 bg-linear-to-b from-canvas-deep/80 via-canvas/35 to-canvas/80" />
+        {/* на мобільній ялини лежать унизу в природному масштабі, а не розтягуються на всю довжину блоку */}
+        <div className="absolute inset-x-0 bottom-0 h-128 lg:inset-0 lg:h-auto">
+          <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-right-bottom opacity-90 lg:object-center" />
+          <div className="absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-canvas to-canvas/0 lg:hidden" />
+        </div>
+        <div className="absolute inset-0 bg-linear-to-b from-canvas-deep/95 via-canvas/35 to-canvas/30 lg:to-canvas/80" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas-deep/70 via-canvas/30 to-canvas/0" />
+        <div className="absolute inset-x-0 top-0 h-72 bg-linear-to-b from-canvas-deep/70 to-canvas-deep/0" />
         {/* верх блоку збігається з кольором хвилі над ним, без темної смуги */}
         <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-canvas to-canvas/0" />
       </div>
