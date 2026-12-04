@@ -33,7 +33,7 @@ export function ApproachBlock() {
             <article className="card-emboss relative flex w-full flex-col rounded-card p-6 shadow-card-emboss md:p-8">
               <span aria-hidden="true" className="absolute right-5 top-5 font-display text-title italic text-line/60">{s.n}</span>
               <h3 className="font-display text-title font-medium italic text-ink">{s.title}</h3>
-              <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line" />
+              <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line/60" />
               <p className="mt-5 text-body-sm text-ink-soft md:text-body">{s.text}</p>
             </article>
           </li>

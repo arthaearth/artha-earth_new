@@ -68,7 +68,7 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
     title: DIRECTIONS[3],
     icon: "leaf",
     text: "Рекомендації щодо харчування, режиму дня, фізичної активності та щоденних практик відповідно до принципів Аюрведи.",
-    tags: "Індивідуальна конституція · Харчування · Режим дня · Сезонні рекомендації · Догляд за тілом · Йога та пранаяма",
+    tags: "Харчування · Режим дня · Сезонні рекомендації · Догляд за тілом · Йога та пранаяма",
     format: "Онлайн · 60–90 хвилин", price: "50 €",
     topics: {
       label: "Детальніше",
@@ -89,13 +89,13 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
     title: DIRECTIONS[4],
     icon: "sun",
     text: "Формат для одного короткого запиту, коли потрібна швидка відповідь або орієнтир щодо конкретного питання.",
-    format: "Відповідь «так» або «ні»", price: "25 €",
+    format: "Відповідь «так» або «ні» протягом 6 годин", price: "25 €",
   },
   {
     title: DIRECTIONS[5],
     icon: "pen",
     text: "Відповідь на одне конкретне запитання з коротким письмовим коментарем, до якого можна повернутися згодом.",
-    format: "Письмова відповідь із коротким коментарем", price: "40 €",
+    format: "Письмова відповідь із коротким коментарем протягом 24 годин", price: "40 €",
   },
 ];
 
@@ -151,7 +151,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                 <Text variant="title" as="h3" className="mt-6">
                   {d.title}
                 </Text>
-                <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line" />
+                <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line/60" />
                 <p className="mt-5 text-body-sm text-ink-soft md:text-body">{d.text}</p>
                 {d.tags && <p className="mt-4 text-caption font-medium uppercase text-accent-bright">{d.tags}</p>}
                 {d.topics && (
@@ -170,7 +170,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                     <ul className="mt-2 grid gap-2 text-body-sm text-ink-soft">
                       {d.topics.items.map((t) => (
                         <li key={t} className="flex gap-3">
-                          <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-line" />
+                          <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-line/60" />
                           {t}
                         </li>
                       ))}
