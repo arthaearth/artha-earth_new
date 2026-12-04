@@ -145,8 +145,8 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                 <span aria-hidden="true" className="absolute right-5 top-5 font-display text-title italic text-line/60">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span aria-hidden="true" className="medallion flex size-16 items-center justify-center rounded-full shadow-medallion">
-                  <GoldIcon name={d.icon} className="size-9" />
+                <span aria-hidden="true" className="medallion flex size-12 items-center justify-center rounded-full shadow-medallion">
+                  <GoldIcon name={d.icon} className="size-6" />
                 </span>
                 <Text variant="title" as="h3" className="mt-6">
                   {d.title}
