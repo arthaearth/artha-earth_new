@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ContactLink } from "../ui/ContactLink";
 import { Logo } from "../ui/Logo";
 import { Text } from "../ui/Text";
@@ -10,6 +11,11 @@ export function ContactsBlock() {
       aria-labelledby="contacts-title"
       className="relative isolate scroll-mt-header-compact overflow-hidden bg-canvas px-gutter-sm py-section-sm text-center md:px-gutter-md lg:py-section-sm xl:px-gutter"
     >
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60" />
+        <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
+        <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
+      </div>
       <Text variant="eyebrow">Контакти</Text>
       <Text variant="heading" as="h2" id="contacts-title" className="mt-3">
         Зручніше написати особисто?
