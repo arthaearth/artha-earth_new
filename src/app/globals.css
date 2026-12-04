@@ -234,6 +234,11 @@
   background: linear-gradient(165deg, color-mix(in srgb, var(--color-canvas) 88%, var(--color-light) 6%), var(--color-canvas-deep));
   border: 1px solid color-mix(in srgb, var(--color-line) 42%, transparent);
 }
+/* Напівпрозора картка: фон-ялини видно крізь неї (розділ «Консультації»). */
+@utility card-glass {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--color-canvas) 55%, transparent), color-mix(in srgb, var(--color-canvas-deep) 62%, transparent));
+  border: 1px solid color-mix(in srgb, var(--color-line) 42%, transparent);
+}
 @utility medallion {
   background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--color-canvas) 70%, var(--color-line-glow) 30%), var(--color-canvas-deep) 72%);
   border: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent);

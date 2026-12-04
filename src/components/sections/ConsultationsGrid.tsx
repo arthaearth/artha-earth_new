@@ -144,8 +144,8 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
       {embedded && <SectionEdge to="paper" />}
       <GoldIconDefs />
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60" />
-        <div className="absolute inset-0 bg-linear-to-b from-canvas-deep/80 via-canvas/70 to-canvas" />
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-90" />
+        <div className="absolute inset-0 bg-linear-to-b from-canvas-deep/80 via-canvas/35 to-canvas/80" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas-deep/70 via-canvas/30 to-canvas/0" />
         {/* верх блоку збігається з кольором хвилі над ним, без темної смуги */}
         <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-canvas to-canvas/0" />
@@ -156,7 +156,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
         <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3">
           Напрями консультацій
         </Text>
-        <span aria-hidden="true" className="mt-6 block h-px w-full max-w-40 bg-line/60" />
+        <span aria-hidden="true" className="mt-6 block h-px w-full max-w-40 bg-linear-to-r from-line/60 to-transparent" />
       </div>
 
       <ul className={["mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8", openTopics ? "items-start" : ""].join(" ")}>
@@ -165,7 +165,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
             <li key={d.title} className={["flex md:col-span-1 lg:col-span-2"].join(" ")}>
               <article
                 className={[
-                  "card-emboss relative flex w-full flex-col rounded-card p-6 shadow-card-emboss transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8",
+                  "card-glass relative flex w-full flex-col rounded-card p-6 shadow-card-emboss transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8",
                 ].join(" ")}
               >
                 <span aria-hidden="true" className="absolute right-5 top-5 font-display text-title italic text-line/60">
@@ -183,7 +183,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                     d.title
                   )}
                 </Text>
-                <span aria-hidden="true" className="mt-5 block h-px w-12 bg-line/60" />
+                <span aria-hidden="true" className="mt-5 block h-px w-12 bg-linear-to-r from-line/60 to-transparent" />
                 <p className="mt-5 text-body-sm text-ink-soft md:text-body">{d.text}</p>
                 {d.tags && <p className="mt-4 text-micro font-medium uppercase text-accent-bright">{d.tags}</p>}
                 {d.topics && (
@@ -211,7 +211,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                   </details>
                 )}
                 <div className={d.topics ? "pt-6" : "mt-auto pt-6"}>
-                  <span aria-hidden="true" className="block h-px w-full bg-line/60" />
+                  <span aria-hidden="true" className="block h-px w-full bg-linear-to-r from-transparent via-line/60 to-transparent" />
                   <p className="mt-4 font-display text-heading-sm text-accent">{d.price}</p>
                   <p className="mt-1 text-micro font-medium uppercase text-accent-bright">{d.format}</p>
                 </div>
