@@ -29,7 +29,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
         <figure
           className={[
             "flex shrink-0 flex-col items-center gap-3 transition-all duration-700 ease-out motion-reduce:transition-none",
-            open ? "w-36 md:w-44 lg:w-44" : "w-full lg:w-1/2",
+            open ? "w-36 md:w-44 lg:w-44" : "w-full lg:w-112",
           ].join(" ")}
         >
           <div className="group relative aspect-3/4 w-full max-w-md overflow-hidden border-6 border-paper shadow-photo ring-1 ring-line/40">
@@ -47,7 +47,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
           </figcaption>
         </figure>
 
-        <div className={["min-w-0 flex-1", open ? "" : "max-w-lead"].join(" ")}>
+        <div className="min-w-0 flex-1">
           <Text variant="eyebrow" onPaper>
             {PERSON.eyebrow}
           </Text>
@@ -56,7 +56,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
           <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="mt-6">
             Знання, прожиті на власному досвіді.
           </Text>
-          <Text variant="lead" onPaper className={["max-w-lead", open ? "mt-4" : "mt-8"].join(" ")}>
+          <Text variant="lead" onPaper className={open ? "mt-4" : "mt-8"}>
             {LEAD}</Text>
           <div className="mt-4 grid gap-3">
             {INTRO.map((t) => (
