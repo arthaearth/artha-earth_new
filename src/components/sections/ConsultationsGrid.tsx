@@ -191,7 +191,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                 {d.tags && <p className="mt-4 text-micro font-medium uppercase text-accent-bright">{d.tags}</p>}
                 {d.topics && (
                   <details
-                    className="group mt-4"
+                    className="group mt-auto pt-4"
                     open={openTopics === d.title}
                     onToggle={(e) => {
                       const isOpen = e.currentTarget.open;
@@ -213,7 +213,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                     {d.topics.note && <p className="mt-4 text-body-sm text-ink-soft">{d.topics.note}</p>}
                   </details>
                 )}
-                <div className="mt-auto pt-6">
+                <div className={d.topics ? "pt-6" : "mt-auto pt-6"}>
                   <Divider />
                   <p className="mt-4 font-display text-heading-sm text-accent">{d.price}</p>
                   <p className="mt-1 text-micro font-medium uppercase text-accent-bright">{d.format}</p>
