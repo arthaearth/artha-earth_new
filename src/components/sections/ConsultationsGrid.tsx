@@ -127,10 +127,6 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
           Напрями консультацій
         </Text>
         <Divider className="mt-6 max-w-40" />
-        <Text variant="lead" className="mt-6">
-          Кожна консультація — це уважний розгляд вашого запиту. Ви можете обрати напрям залежно від теми,
-          яка зараз для вас найважливіша.
-        </Text>
       </div>
 
       <ul className={["mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8", openTopics ? "items-start" : ""].join(" ")}>
