@@ -124,7 +124,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
       <div className="pt-section-sm lg:pt-16">
         <Text variant="eyebrow">Консультації</Text>
         <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3">
-          Основні напрями
+          Напрями консультацій
         </Text>
         <Divider className="mt-6 max-w-40" />
         <Text variant="lead" className="mt-6">
