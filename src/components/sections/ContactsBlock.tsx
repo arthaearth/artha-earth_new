@@ -17,9 +17,9 @@ export function ContactsBlock() {
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
       <Text variant="eyebrow">Контакти</Text>
-      <Text variant="heading" as="h2" id="contacts-title" className="mt-3">
+      <h2 id="contacts-title" className="mt-3 font-display text-heading-sm font-normal italic tracking-display text-ink">
         Зручніше написати особисто?
-      </Text>
+      </h2>
       <div className="mt-8 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-4">
         <ContactLink primary label="Telegram" href="https://t.me/+380504211569" target="_blank" rel="noopener noreferrer" />
         <ContactLink primary label="Пошта" href="mailto:lazovskayaolha@gmail.com" />
