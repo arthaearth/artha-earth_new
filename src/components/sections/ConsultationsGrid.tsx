@@ -46,7 +46,8 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
   {
     title: DIRECTIONS[2],
     icon: "home",
-    text: "Васту Шастра — ведична наука про організацію простору відповідно до законів природи, сторін світу та п’яти першоелементів.",
+    text: "Васту Шастра — ведична наука про організацію простору відповідно до законів природи, сторін світу та п’яти першоелементів для покращення якості життя.",
+    tags: "Офісні та житлові приміщення",
     format: "Онлайн за планом дому чи квартири", price: "150 €",
     topics: {
       label: "Детальніше",
@@ -171,7 +172,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                 </Text>
                 <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line/60" />
                 <p className="mt-5 text-body-sm text-ink-soft md:text-body">{d.text}</p>
-                {d.tags && <p className="mt-4 text-caption font-medium uppercase text-accent-bright">{d.tags}</p>}
+                {d.tags && <p className="mt-4 text-micro font-medium uppercase text-accent-bright">{d.tags}</p>}
                 {d.topics && (
                   <details
                     className="group mt-4"
@@ -199,7 +200,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                 <div className="mt-auto pt-6">
                   <Divider />
                   <p className="mt-4 font-display text-heading-sm text-accent">{d.price}</p>
-                  <p className="mt-1 text-caption font-medium uppercase text-accent-bright">{d.format}</p>
+                  <p className="mt-1 text-micro font-medium uppercase text-accent-bright">{d.format}</p>
                 </div>
                 <div className="pt-6">
                   <Button size="sm" href={`/?direction=${encodeURIComponent(d.title)}#booking`} withArrow className="w-full">
