@@ -42,7 +42,7 @@ export function BookingBlock({ action }: { action: BookingAction }) {
             ))}
           </dl>
           <Divider className="my-8 max-w-lead" />
-          <Text variant="quote" onPaper className="max-w-lead">«Кожна відповідь приходить у свій час.»</Text>
+          <Text variant="quote" onPaper className="max-w-lead">«Кожна відповідь приходить у свій час».</Text>
         </div>
       }
     >

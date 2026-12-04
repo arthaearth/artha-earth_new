@@ -9,6 +9,24 @@ import { AboutStory } from "./AboutStory";
 export function AboutContent({ embedded = false }: { embedded?: boolean }) {
   const [open, setOpen] = useState(false);
 
+  // після оновлення сторінки (і повернення з кешу браузера) усе в згорнутому стані: браузер міг відновити відкриті «Читати повністю»
+  useEffect(() => {
+    const collapse = () => {
+      setOpen(false);
+      document.querySelectorAll<HTMLDetailsElement>("#story-content details[open]").forEach((d) => (d.open = false));
+    };
+    collapse();
+    const onShow = (e: PageTransitionEvent) => e.persisted && collapse();
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
+
+  // коли історія згортається, закриваємо й розкриті в ній описи
+  useEffect(() => {
+    if (open) return;
+    document.querySelectorAll<HTMLDetailsElement>("#story-content details[open]").forEach((d) => (d.open = false));
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const el = document.getElementById("about");
