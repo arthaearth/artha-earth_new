@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { DIRECTIONS } from "../../lib/booking";
 import { SectionEdge } from "../decor/SectionEdge";
@@ -103,6 +103,18 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
 /** Сторінка «Консультації»: шість напрямів обʼємними картками, у кожної «Дізнатися більше» та «Обрати напрям» (веде до форми запису). */
 export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) {
   const [openTopics, setOpenTopics] = useState<string | null>(null);
+
+  // після оновлення сторінки (і повернення з кешу браузера) усі «Детальніше» згорнуті: браузер міг відновити відкриті
+  useEffect(() => {
+    const collapse = () => {
+      setOpenTopics(null);
+      document.querySelectorAll<HTMLDetailsElement>("#services details[open]").forEach((d) => (d.open = false));
+    };
+    collapse();
+    const onShow = (e: PageTransitionEvent) => e.persisted && collapse();
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
   return (
     <section
       id="services"
