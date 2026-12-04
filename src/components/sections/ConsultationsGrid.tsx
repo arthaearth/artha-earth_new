@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { DIRECTIONS } from "../../lib/booking";
 import { SectionEdge } from "../decor/SectionEdge";
+import { Spiral } from "../decor/Spiral";
 import { GoldIcon, GoldIconDefs, type GoldIconName } from "../decor/GoldIcon";
 import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
@@ -38,7 +39,7 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
   {
     title: DIRECTIONS[1],
     icon: "moon",
-    text: "Особливості сумісності, причини непорозумінь, закономірності та періоди розвитку взаємин.",
+    text: "Сумісність, причини непорозумінь, закономірності та перспективи розвитку взаємин.",
     tags: "Любов і шлюб · Батьки та діти · Родинні взаємини · Дружба · Ділове партнерство · Кризові періоди",
     format: "Онлайн · 60–90 хвилин", price: "100 €",
   },
@@ -88,7 +89,7 @@ const CARDS: { title: (typeof DIRECTIONS)[number]; icon: GoldIconName; text: str
   {
     title: DIRECTIONS[4],
     icon: "sun",
-    text: "Формат для одного короткого запиту, коли потрібна швидка відповідь або орієнтир щодо конкретного питання.",
+    text: "Формат для одного короткого запиту, коли потрібна швидка відповідь або орієнтир щодо конкретного питання (робити / не робити, їхати / не їхати тощо).",
     format: "Відповідь «так» або «ні» протягом 6 годин", price: "25 €",
   },
   {
@@ -166,7 +167,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                     <ul className="mt-2 grid gap-2 text-body-sm text-ink-soft">
                       {d.topics.items.map((t) => (
                         <li key={t} className="flex gap-3">
-                          <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-line/60" />
+                          <Spiral className="mt-1.5 size-4 shrink-0 text-line/60" strokeWidth={2} />
                           {t}
                         </li>
                       ))}
