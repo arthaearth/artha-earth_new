@@ -10,7 +10,8 @@ const meta = {
       description: {
         component:
           "Типографіка першого екрана: eyebrow, display, heading, title, lead, body, quote, caption. Текст статичний, тому станів hover/focus/disabled немає. " +
-          "Display — Cormorant Garamond курсивом, решта — Manrope. Один display (h1) на сторінку; зміни тег через `as`, а не розмір.",
+          "Display — Cormorant Garamond курсивом, решта — Manrope. Один display (h1) на сторінку; зміни тег через `as`, а не розмір. " +
+          "На темному фоні display, heading і title об'ємні (`heading-emboss`: золотистий градієнт, грань, тінь, сяйво); з `onPaper` на бежевому вони плоскі.",
       },
     },
   },

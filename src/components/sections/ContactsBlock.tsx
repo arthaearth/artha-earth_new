@@ -17,7 +17,7 @@ export function ContactsBlock() {
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
       <Text variant="eyebrow">Контакти</Text>
-      <h2 id="contacts-title" className="mt-3 font-display text-heading-sm font-normal italic tracking-display text-ink">
+      <h2 id="contacts-title" className="mt-3 font-display text-heading-sm font-normal italic tracking-display heading-emboss">
         Зручніше написати особисто?
       </h2>
       <div className="mt-8 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-4">
