@@ -20,7 +20,7 @@ export function ProcessBlock() {
     >
       {/* акварельні сосни на беж, як у «Про мене»: розчиняються до тексту */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-left-bottom opacity-20 mix-blend-multiply sepia saturate-300 brightness-150 lg:opacity-40" />
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-left-bottom opacity-20 mix-blend-multiply sepia saturate-300 brightness-150 lg:opacity-30" />
         <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/75 via-45% to-paper/0" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
