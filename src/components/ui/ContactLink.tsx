@@ -63,8 +63,8 @@ export function ContactLink({ label, href, primary, onPaper, icon, className, ..
         onPaper
           ? "border-ink-on-paper-muted text-ink-on-paper hover:bg-ink-on-paper/5 focus-visible:outline-accent-deep"
           : primary
-            ? "border-ink-muted font-medium text-accent-soft hover:border-ink-soft hover:bg-accent/10 focus-visible:outline-accent-soft"
-            : "border-ink-muted/70 text-ink-soft hover:border-ink-soft hover:text-ink focus-visible:outline-accent-soft",
+            ? "button-dark border-ink-muted font-medium text-accent-soft shadow-button-dark hover:border-ink-soft hover:brightness-125 active:shadow-button-pressed active:brightness-95 focus-visible:outline-accent-soft"
+            : "button-dark border-ink-muted/70 text-ink-soft shadow-button-dark hover:border-ink-soft hover:text-ink hover:brightness-125 active:shadow-button-pressed active:brightness-95 focus-visible:outline-accent-soft",
         className,
       ]
         .filter(Boolean)
