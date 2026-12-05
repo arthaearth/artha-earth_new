@@ -26,7 +26,7 @@ export function Card({ title, meta, children, className, calm, onPaper }: Props)
     >
       <Text variant="title" onPaper={onPaper}>{title}</Text>
       {meta && <p className={["text-caption font-medium uppercase", onPaper ? "text-accent-deep" : "text-accent"].join(" ")}>{meta}</p>}
-      <div className={["text-body-sm md:text-body", onPaper ? "text-ink-on-paper-soft" : "text-ink-soft", calm ? "leading-relaxed" : ""].filter(Boolean).join(" ")}>{children}</div>
+      <div className={["text-body-sm md:text-body", onPaper ? "text-ink-on-paper-soft" : "text-ink-soft text-lift", calm ? "leading-relaxed" : ""].filter(Boolean).join(" ")}>{children}</div>
     </article>
   );
 }

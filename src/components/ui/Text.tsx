@@ -1,15 +1,15 @@
 import type { ElementType, HTMLAttributes } from "react";
 
-/** size: розмір і гарнітура; dark: кольори на темному фоні (великі заголовки display, heading, title з обʼємним ефектом `heading-emboss`); paper: кольори на бежевому. */
+/** size: розмір і гарнітура; dark: кольори на темному фоні (великі заголовки display, heading, title з обʼємним ефектом `heading-emboss`, лід і підписи з теплим градієнтом `text-warm`, основний текст з мʼякою тінню `text-lift`); paper: кольори на бежевому. */
 const variants = {
   eyebrow: { tag: "p", size: "text-eyebrow font-medium uppercase", dark: "text-accent-bright", paper: "text-accent-deep" },
   display: { tag: "h1", size: "font-display text-display-sm italic tracking-display md:text-display", dark: "heading-emboss", paper: "text-ink-on-paper" },
   heading: { tag: "h2", size: "font-display text-heading-sm font-normal italic tracking-display md:text-heading", dark: "heading-emboss", paper: "text-ink-on-paper" },
   title: { tag: "h3", size: "font-display text-title font-medium italic", dark: "heading-emboss", paper: "text-ink-on-paper" },
-  lead: { tag: "p", size: "text-lead-sm md:text-lead", dark: "text-ink-soft", paper: "text-ink-on-paper-soft" },
-  body: { tag: "p", size: "text-body-sm md:text-body", dark: "text-ink-muted", paper: "text-ink-on-paper-soft" },
+  lead: { tag: "p", size: "text-lead-sm md:text-lead", dark: "text-warm", paper: "text-ink-on-paper-soft" },
+  body: { tag: "p", size: "text-body-sm md:text-body", dark: "text-ink-muted text-lift", paper: "text-ink-on-paper-soft" },
   quote: { tag: "p", size: "font-display text-quote font-medium italic", dark: "text-accent", paper: "text-accent-deep" },
-  caption: { tag: "p", size: "text-caption font-medium uppercase", dark: "text-ink-soft", paper: "text-ink-on-paper-soft" },
+  caption: { tag: "p", size: "text-caption font-medium uppercase", dark: "text-warm", paper: "text-ink-on-paper-soft" },
 } as const;
 
 export type TextVariant = keyof typeof variants;

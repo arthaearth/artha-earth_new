@@ -82,10 +82,10 @@ export function Hero() {
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="pointer-events-none absolute inset-x-0 bottom-full mx-auto mb-4 hidden size-6 animate-scroll-cue text-accent motion-reduce:animate-none md:block">
           <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span className="whitespace-nowrap text-caption-fluid font-medium uppercase text-ink-soft md:text-caption">
+        <span className="whitespace-nowrap text-caption-fluid font-medium uppercase text-warm md:text-caption">
           Понад 10 років вивчення ведичних наук
         </span>
-        <ul className="lg:col-start-2 flex flex-nowrap gap-list whitespace-nowrap text-caption-fluid font-medium uppercase text-ink-soft md:text-caption">
+        <ul className="lg:col-start-2 flex flex-nowrap gap-list whitespace-nowrap text-caption-fluid font-medium uppercase text-warm md:text-caption">
           {DIRECTIONS.map((d, i) => (
             <li key={d} className="flex gap-list">
               {i > 0 && <span aria-hidden="true" className="font-bold text-ink-muted">·</span>}

@@ -189,7 +189,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                   )}
                 </Text>
                 <span aria-hidden="true" className="mt-5 block h-px w-12 bg-linear-to-r from-line/60 to-transparent" />
-                <p className="mt-5 text-body-sm text-ink-soft md:text-body">{d.text}</p>
+                <p className="mt-5 text-body-sm text-ink-soft text-lift md:text-body">{d.text}</p>
                 {d.tags && <p className="mt-4 text-micro font-medium uppercase text-accent-bright">{d.tags}</p>}
                 {d.topics && (
                   <details
@@ -204,7 +204,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                       {d.topics.label}
                       <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
                     </summary>
-                    <ul className="mt-2 grid gap-2 text-body-sm text-ink-soft">
+                    <ul className="mt-2 grid gap-2 text-body-sm text-ink-soft text-lift">
                       {d.topics.items.map((t) => (
                         <li key={t} className="flex gap-3">
                           <Spiral className="mt-1.5 size-4 shrink-0 text-line/60" strokeWidth={2} />
@@ -212,7 +212,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
                         </li>
                       ))}
                     </ul>
-                    {d.topics.note && <p className="mt-4 text-body-sm text-ink-soft">{d.topics.note}</p>}
+                    {d.topics.note && <p className="mt-4 text-body-sm text-ink-soft text-lift">{d.topics.note}</p>}
                   </details>
                 )}
                 <div className={d.topics ? "pt-6" : "mt-auto pt-6"}>

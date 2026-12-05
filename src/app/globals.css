@@ -283,6 +283,18 @@
     drop-shadow(0 3px 3px color-mix(in srgb, var(--color-canvas-deep) 90%, transparent))
     drop-shadow(0 0 8px color-mix(in srgb, var(--color-accent) 22%, transparent));
 }
+/* Світлий текст на темному (лід-абзаци, меню, підписи): ледь помітний теплий градієнт і тонка тінь, звʼязок із об'ємними заголовками. */
+@utility text-warm {
+  background: linear-gradient(180deg, var(--color-light) 0%, var(--color-ink) 55%, var(--color-accent-soft) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent));
+}
+/* Основний текст на темному: мʼяка темна тінь відділяє його від фото, літери не змінюються. */
+@utility text-lift {
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent);
+}
 @utility medallion {
   background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--color-canvas) 70%, var(--color-line-glow) 30%), var(--color-canvas-deep) 72%);
   border: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent);

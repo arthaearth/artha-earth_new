@@ -10,11 +10,11 @@ type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 export function NavLink({ disabled, current, block, className, href, children, ...rest }: Props) {
   const cls = [
-    "inline-flex min-h-touch items-center text-nav font-medium uppercase text-ink-soft transition-colors",
-    "hover:text-ink hover:underline hover:decoration-accent hover:underline-offset-8",
+    "inline-flex min-h-touch items-center text-nav font-medium uppercase text-warm transition",
+    "hover:brightness-125 hover:underline hover:decoration-accent hover:underline-offset-8",
     "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft",
     "aria-disabled:pointer-events-none aria-disabled:opacity-45",
-    current ? "text-ink underline decoration-accent underline-offset-8" : "",
+    current ? "underline decoration-accent underline-offset-8 brightness-125" : "",
     block ? "w-full border-b border-line/30 py-4.5" : "",
     className,
   ]
