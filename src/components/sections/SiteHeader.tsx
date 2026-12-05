@@ -98,7 +98,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           ))}
         </nav>
         <LangSwitcher languages={LANGS} value={lang} onChange={setLang} className="mt-4 xs:hidden" />
-        <Button href="/#booking" withArrow onClick={close} tabIndex={open ? 0 : -1} className="mt-6 justify-between">
+        <Button href="/#booking" withArrow onClick={close} tabIndex={open ? 0 : -1} className="mt-6">
           Записатися на консультацію
         </Button>
       </div>

@@ -258,6 +258,20 @@
 @utility button-dark {
   background: radial-gradient(circle at 30% 0%, color-mix(in srgb, var(--color-canvas) 70%, var(--color-line-glow) 30%), var(--color-canvas-deep) 80%);
 }
+/* Золоте тиснення для літер логотипу: градієнт зверху вниз. */
+@utility logo-gold-text {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent-soft) 80%, var(--color-light) 20%) 0%, var(--color-accent-bright) 55%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Об'ємний логотип: тонка темно-золота грань знизу, падаюча тінь і мʼяке золоте сяйво. */
+@utility logo-emboss {
+  filter:
+    drop-shadow(0 1px 0 color-mix(in srgb, var(--color-accent-deep) 55%, transparent))
+    drop-shadow(0 3px 3px color-mix(in srgb, var(--color-canvas-deep) 90%, transparent))
+    drop-shadow(0 0 8px color-mix(in srgb, var(--color-accent) 22%, transparent));
+}
 @utility medallion {
   background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--color-canvas) 70%, var(--color-line-glow) 30%), var(--color-canvas-deep) 72%);
   border: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent);

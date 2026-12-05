@@ -27,7 +27,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   solid:
-    "button-gold gap-4 font-semibold text-ink-on-accent shadow-button-gold md:gap-7 " +
+    "button-gold font-semibold text-ink-on-accent shadow-button-gold " +
     "hover:shadow-button-gold-hover hover:brightness-110 active:shadow-button-pressed active:brightness-95",
   // межа порожньої кнопки — ink-muted (≥ 3:1), не line
   outline:
@@ -39,10 +39,19 @@ const sizes: Record<Size, string> = {
   md: "min-h-control px-5 py-2 text-button md:px-6 md:py-0",
   sm: "min-h-touch px-4.5 py-3 text-button-sm",
 };
+// зі стрілкою: поля з обох боків однакові, стрілка стоїть окремо, тож підпис лишається точно посередині
+const sizesArrow: Record<Size, string> = {
+  md: "relative min-h-control px-12 py-2 text-button md:px-14 md:py-0",
+  sm: "relative min-h-touch px-10 py-3 text-button-sm",
+};
+const arrowPos: Record<Size, string> = {
+  md: "right-4 md:right-5",
+  sm: "right-3.5",
+};
 
-function Arrow() {
+function Arrow({ className }: { className?: string }) {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" className={className}>
       <path d="M3.75 9H13.5M10.5 5.25L14.25 9L10.5 12.75" stroke="currentColor" strokeWidth="2" />
     </svg>
   );
@@ -52,16 +61,16 @@ export function Button(props: ButtonProps) {
   const { variant = "solid", size = "md", withArrow, onPaper, disabled, className, children, ...rest } = props;
   const paperVariants: Record<Variant, string> = {
     // як у «Мій підхід»: 2px рамка, що світлішає, і мʼяка зміна заливки за ті самі 150 мс
-    solid: "button-dark gap-4 border-2 border-canvas font-semibold text-ink shadow-button-paper hover:border-accent-deep hover:brightness-125 active:shadow-button-pressed active:brightness-95 md:gap-7",
+    solid: "button-dark border-2 border-canvas font-semibold text-ink shadow-button-paper hover:border-accent-deep hover:brightness-125 active:shadow-button-pressed active:brightness-95",
     outline: "border-2 border-ink-on-paper-muted font-medium text-ink-on-paper hover:border-ink-on-paper hover:bg-ink-on-paper/5",
   };
-  const cls = [base, onPaper ? "focus-visible:outline-accent-deep" : "focus-visible:outline-accent-soft", onPaper ? paperVariants[variant] : variants[variant], sizes[size], size === "sm" && variant === "outline" && !onPaper ? "font-semibold text-ink" : "", className]
+  const cls = [base, onPaper ? "focus-visible:outline-accent-deep" : "focus-visible:outline-accent-soft", onPaper ? paperVariants[variant] : variants[variant], (withArrow ? sizesArrow : sizes)[size], size === "sm" && variant === "outline" && !onPaper ? "font-semibold text-ink" : "", className]
     .filter(Boolean)
     .join(" ");
   const content = (
     <>
       {children}
-      {withArrow && <Arrow />}
+      {withArrow && <Arrow className={`absolute top-1/2 -translate-y-1/2 ${arrowPos[size]}`} />}
     </>
   );
 
