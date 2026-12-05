@@ -27,11 +27,12 @@ const base =
 
 const variants: Record<Variant, string> = {
   solid:
-    "gap-4 bg-accent font-semibold text-ink-on-accent shadow-glow md:gap-7 " +
-    "hover:shadow-glow-strong hover:brightness-110",
+    "button-gold gap-4 font-semibold text-ink-on-accent shadow-button-gold md:gap-7 " +
+    "hover:shadow-button-gold-hover hover:brightness-110 active:shadow-button-pressed active:brightness-95",
   // межа порожньої кнопки — ink-muted (≥ 3:1), не line
   outline:
-    "border-2 border-ink-muted font-medium text-accent-soft hover:bg-accent/10 hover:border-ink-soft",
+    "button-dark border-2 border-ink-muted font-medium text-accent-soft shadow-button-dark " +
+    "hover:border-ink-soft hover:brightness-125 active:shadow-button-pressed active:brightness-95",
 };
 
 const sizes: Record<Size, string> = {
@@ -51,10 +52,10 @@ export function Button(props: ButtonProps) {
   const { variant = "solid", size = "md", withArrow, onPaper, disabled, className, children, ...rest } = props;
   const paperVariants: Record<Variant, string> = {
     // як у «Мій підхід»: 2px рамка, що світлішає, і мʼяка зміна заливки за ті самі 150 мс
-    solid: "gap-4 border-2 border-canvas bg-canvas font-semibold text-ink hover:border-accent-deep hover:bg-ink-on-paper-soft md:gap-7",
+    solid: "button-dark gap-4 border-2 border-canvas font-semibold text-ink shadow-button-paper hover:border-accent-deep hover:brightness-125 active:shadow-button-pressed active:brightness-95 md:gap-7",
     outline: "border-2 border-ink-on-paper-muted font-medium text-ink-on-paper hover:border-ink-on-paper hover:bg-ink-on-paper/5",
   };
-  const cls = [base, onPaper ? "focus-visible:outline-accent-deep" : "focus-visible:outline-accent-soft", onPaper ? paperVariants[variant] : variants[variant], sizes[size], size === "sm" && variant === "outline" && !onPaper ? "bg-canvas-deep/60 font-semibold text-ink" : "", className]
+  const cls = [base, onPaper ? "focus-visible:outline-accent-deep" : "focus-visible:outline-accent-soft", onPaper ? paperVariants[variant] : variants[variant], sizes[size], size === "sm" && variant === "outline" && !onPaper ? "font-semibold text-ink" : "", className]
     .filter(Boolean)
     .join(" ");
   const content = (

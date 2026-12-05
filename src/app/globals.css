@@ -157,6 +157,12 @@
   --shadow-menu: 0 24px 40px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent);
   --shadow-card-emboss: inset 0 1px 0 color-mix(in srgb, var(--color-line-glow) 38%, transparent), inset 0 -2px 6px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent), 0 24px 44px color-mix(in srgb, var(--color-canvas-deep) 75%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-canvas-deep) 60%, transparent);
   --shadow-medallion: inset 0 2px 3px color-mix(in srgb, var(--color-line-glow) 45%, transparent), inset 0 -3px 6px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent), 0 6px 14px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent);
+  /* Об'ємні кнопки в стилі піктограм: світла кромка зверху, темна знизу, падаюча тінь */
+  --shadow-button-gold: inset 0 2px 3px color-mix(in srgb, var(--color-light) 65%, transparent), inset 0 -3px 6px color-mix(in srgb, var(--color-accent-deep) 80%, transparent), 0 8px 16px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent), 0 0 14px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  --shadow-button-gold-hover: inset 0 2px 3px color-mix(in srgb, var(--color-light) 75%, transparent), inset 0 -3px 6px color-mix(in srgb, var(--color-accent-deep) 80%, transparent), 0 10px 20px color-mix(in srgb, var(--color-canvas-deep) 85%, transparent), 0 0 22px color-mix(in srgb, var(--color-accent) 50%, transparent);
+  --shadow-button-pressed: inset 0 3px 7px color-mix(in srgb, var(--color-accent-deep) 75%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--color-light) 30%, transparent), 0 2px 4px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent);
+  --shadow-button-dark: inset 0 2px 3px color-mix(in srgb, var(--color-line-glow) 35%, transparent), inset 0 -3px 6px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent), 0 8px 16px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent);
+  --shadow-button-paper: inset 0 2px 3px color-mix(in srgb, var(--color-line-glow) 35%, transparent), inset 0 -3px 6px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent), 0 6px 12px color-mix(in srgb, var(--color-ink-on-paper) 30%, transparent);
   --drop-shadow-yantra: 0 0 6px color-mix(in srgb, var(--color-line-glow) 35%, transparent);
   --drop-shadow-gold-icon: 0 0 6px color-mix(in srgb, var(--color-line-glow) 40%, transparent);
 
@@ -244,6 +250,13 @@
 @utility card-glass {
   background: linear-gradient(165deg, color-mix(in srgb, var(--color-canvas) 55%, transparent), color-mix(in srgb, var(--color-canvas-deep) 62%, transparent));
   border: 1px solid color-mix(in srgb, var(--color-line) 42%, transparent);
+}
+/* Заливки об'ємних кнопок: золота й темна (як медальйон піктограм). Межа й текст задаються класами кнопки. */
+@utility button-gold {
+  background: radial-gradient(120% 220% at 30% 0%, color-mix(in srgb, var(--color-accent-bright) 70%, var(--color-line-glow) 30%) 0%, var(--color-accent) 45%, color-mix(in srgb, var(--color-accent) 82%, var(--color-accent-deep) 18%) 100%);
+}
+@utility button-dark {
+  background: radial-gradient(circle at 30% 0%, color-mix(in srgb, var(--color-canvas) 70%, var(--color-line-glow) 30%), var(--color-canvas-deep) 80%);
 }
 @utility medallion {
   background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--color-canvas) 70%, var(--color-line-glow) 30%), var(--color-canvas-deep) 72%);
