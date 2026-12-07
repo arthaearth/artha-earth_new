@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "./Button";
-
 type Props = {
   /** Що копіюється в буфер. */
   text: string;
@@ -10,11 +8,12 @@ type Props = {
   /** Підпис після копіювання (на 2 секунди). */
   copiedLabel: string;
   onPaper?: boolean;
+  disabled?: boolean;
   className?: string;
 };
 
-/** Кнопка «Скопіювати»: кладе текст у буфер обміну й на мить змінює підпис. Стани як у Button; результат оголошує скрінрідер. */
-export function CopyButton({ text, label, copiedLabel, onPaper, className }: Props) {
+/** «Скопіювати»: кнопка-посилання без рамки. Кладе текст у буфер обміну й на мить змінює підпис; результат оголошує скрінрідер. Стани: default, hover, focus-visible, disabled. */
+export function CopyButton({ text, label, copiedLabel, onPaper, disabled, className }: Props) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -45,9 +44,22 @@ export function CopyButton({ text, label, copiedLabel, onPaper, className }: Pro
 
   return (
     <>
-      <Button type="button" variant="outline" size="sm" onPaper={onPaper} onClick={copy} className={className}>
+      <button
+        type="button"
+        onClick={copy}
+        disabled={disabled}
+        className={[
+          "inline-flex min-h-touch items-center text-body-sm font-semibold underline underline-offset-4 transition focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-45",
+          onPaper
+            ? "text-accent-deep hover:brightness-90 focus-visible:outline-accent-deep"
+            : "text-accent-soft hover:brightness-125 focus-visible:outline-accent-soft",
+          className,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         {copied ? copiedLabel : label}
-      </Button>
+      </button>
       <span role="status" aria-live="polite" className="sr-only">
         {copied ? copiedLabel : ""}
       </span>

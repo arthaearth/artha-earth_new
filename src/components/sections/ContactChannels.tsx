@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CONTACTS } from "@/lib/contacts";
 import type { Lang } from "@/i18n";
 import { ContactLink } from "../ui/ContactLink";
@@ -33,8 +34,13 @@ export function ContactChannels({ lang }: { lang: Lang }) {
     <section
       id="contact-channels"
       aria-labelledby="contact-channels-title"
-      className="relative bg-canvas px-gutter-sm pb-12 pt-header md:px-gutter-md md:pb-section-sm xl:px-gutter"
+      className="relative isolate overflow-hidden bg-canvas px-gutter-sm pb-12 pt-header md:px-gutter-md md:pb-section-sm xl:px-gutter"
     >
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60" />
+        <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
+        <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
+      </div>
       <div className="pt-8 md:pt-section-sm">
         <Text variant="eyebrow">{t.eyebrow}</Text>
         <Text variant="heading" as="h1" id="contact-channels-title" className="mt-3">{t.title}</Text>
