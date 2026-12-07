@@ -47,12 +47,12 @@ export function BookingBlock({ lang, action }: { lang: Lang; action: BookingActi
             {t.intro}
           </Text>
           <Divider className="my-8 max-w-lead" />
-          <dl className="grid max-w-lead grid-cols-2 gap-x-8 gap-y-6">
+          <dl className="grid max-w-lead grid-cols-2 gap-x-8 gap-y-5 md:gap-y-6">
             {t.prices.map((p) => (
               <div key={p.name}>
-                <dt className="text-caption font-medium uppercase text-accent-deep text-etched">{p.name}</dt>
-                <dd className="mt-1 font-display text-title text-ink-on-paper text-etched">{p.price}</dd>
-                <dd className="text-body-sm font-medium text-ink-on-paper text-etched">{p.note}</dd>
+                <dt className="text-micro font-medium md:text-caption uppercase text-accent-deep text-etched">{p.name}</dt>
+                <dd className="mt-1 font-display text-lead md:text-title text-ink-on-paper text-etched">{p.price}</dd>
+                <dd className="text-caption font-medium md:text-body-sm text-ink-on-paper text-etched">{p.note}</dd>
               </div>
             ))}
           </dl>
