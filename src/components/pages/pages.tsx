@@ -1,5 +1,6 @@
 import { submitBooking } from "@/app/actions/booking";
 import type { Lang } from "@/i18n";
+import { AboutPreview } from "@/components/sections/AboutPreview";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutContent } from "@/components/sections/AboutContent";
 import { ApproachBlock } from "@/components/sections/ApproachBlock";
@@ -17,7 +18,7 @@ export function HomePage({ lang }: { lang: Lang }) {
     <>
       <main className="*:not-first:-mt-px">
         <Hero lang={lang} />
-        <AboutContent lang={lang} embedded />
+        <AboutPreview lang={lang} />
         <ConsultationsGrid lang={lang} embedded />
         <ProcessBlock lang={lang} />
         <ApproachBlock lang={lang} />

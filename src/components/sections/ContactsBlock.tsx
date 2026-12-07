@@ -2,12 +2,12 @@ import Image from "next/image";
 import { ContactLink } from "../ui/ContactLink";
 import { Logo } from "../ui/Logo";
 import { Text } from "../ui/Text";
-import type { Lang } from "@/i18n";
+import { localePath, type Lang } from "@/i18n";
 import { CONTACTS } from "@/lib/contacts";
 
 const TEXT = {
-  uk: { eyebrow: "Контакти", title: "Зручніше написати особисто?", mail: "Пошта" },
-  ru: { eyebrow: "Контакты", title: "Удобнее написать лично?", mail: "Почта" },
+  uk: { eyebrow: "Контакти", title: "Зручніше написати особисто?", mail: "Пошта", all: "Усі способи зв’язку" },
+  ru: { eyebrow: "Контакты", title: "Удобнее написать лично?", mail: "Почта", all: "Все способы связи" },
 };
 
 /** Контакти: невеликий темний блок наприкінці головної. Зручніше написати особисто, ніж заповнювати форму. */
@@ -33,6 +33,13 @@ export function ContactsBlock({ lang }: { lang: Lang }) {
         <ContactLink primary label={t.mail} href={`mailto:${CONTACTS.email}`} />
         <ContactLink primary label="WhatsApp" href={CONTACTS.whatsapp} target="_blank" rel="noopener noreferrer" />
       </div>
+      <a
+        href={localePath(lang, "/contact")}
+        className="mt-8 inline-flex min-h-touch items-center gap-2 text-body-sm font-semibold text-accent-soft underline underline-offset-4 hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
+      >
+        {t.all}
+        <span aria-hidden="true">→</span>
+      </a>
       <Logo href="#top" className="mx-auto mt-12" />
     </section>
   );
