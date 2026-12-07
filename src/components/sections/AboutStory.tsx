@@ -6,7 +6,7 @@ import { BLOCKS, MILESTONES, QUOTE, SUMMARIES } from "./aboutText";
 function withEmphasis(text: string) {
   return text.split(/\*\*(.+?)\*\*/).map((part, i) =>
     i % 2 ? (
-      <strong key={i} className="font-semibold text-ink-on-paper">
+      <strong key={i} className="font-semibold text-ink-on-paper text-etched">
         {part}
       </strong>
     ) : (
@@ -20,12 +20,12 @@ export function AboutStory({ open }: { open: boolean }) {
   return (
     <div id="story-content" hidden={!open} className="pb-8 lg:pb-0">
       <Divider className="mt-8 lg:mt-6" />
-      <h2 className="mt-8 font-display text-title font-medium italic text-ink-on-paper">Мій шлях</h2>
+      <h2 className="mt-8 font-display text-title font-medium italic heading-letterpress">Мій шлях</h2>
       <dl className="mt-5 grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
         {MILESTONES.map((m) => (
           <div key={m.year}>
-            <dt className="font-display text-heading-sm text-accent-deep">{m.year}</dt>
-            <dd className="mt-1 text-body-sm text-ink-on-paper-soft">{m.text}</dd>
+            <dt className="font-display text-heading-sm text-accent-deep text-etched">{m.year}</dt>
+            <dd className="mt-1 text-body-sm text-ink-on-paper-soft text-etched">{m.text}</dd>
           </div>
         ))}
       </dl>
@@ -37,8 +37,8 @@ export function AboutStory({ open }: { open: boolean }) {
       <div className="grid gap-8 lg:grid-cols-3 lg:gap-10 xl:gap-12">
         {BLOCKS.map((b) => (
           <div key={b.title}>
-            <h3 className="font-display text-title font-medium italic text-ink-on-paper">{b.title}</h3>
-            <p className="mt-2 text-body-sm text-ink-on-paper-soft">{SUMMARIES[b.title]}</p>
+            <h3 className="font-display text-title font-medium italic heading-letterpress">{b.title}</h3>
+            <p className="mt-2 text-body-sm text-ink-on-paper-soft text-etched">{SUMMARIES[b.title]}</p>
             <details className="group mt-3">
               <summary className="inline-flex min-h-touch cursor-pointer list-none items-center gap-2 text-body-sm font-medium text-accent-deep underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep">
                 Читати повністю
@@ -48,7 +48,7 @@ export function AboutStory({ open }: { open: boolean }) {
                 {b.paragraphs
                   .filter((p) => p !== QUOTE)
                   .map((p) => (
-                    <p key={p} className="text-body-sm text-ink-on-paper-soft">
+                    <p key={p} className="text-body-sm text-ink-on-paper-soft text-etched">
                       {withEmphasis(p)}
                     </p>
                   ))}

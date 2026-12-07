@@ -291,6 +291,20 @@
   color: transparent;
   filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent));
 }
+/* Обʼємний темний заголовок на бежевому: темний градієнт, світла грань знизу (втиснуто в папір) і мʼяка тінь. */
+@utility heading-letterpress {
+  background: linear-gradient(180deg, var(--color-canvas-deep) 0%, var(--color-canvas) 55%, var(--color-ink-on-paper-soft) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 color-mix(in srgb, var(--color-light) 95%, transparent))
+    drop-shadow(0 1.5px 1px color-mix(in srgb, var(--color-canvas-deep) 16%, transparent));
+}
+/* Темний текст на бежевому: тонка світла грань знизу, літери не змінюються. */
+@utility text-etched {
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--color-light) 85%, transparent);
+}
 /* Основний текст на темному: мʼяка темна тінь відділяє його від фото, літери не змінюються. */
 @utility text-lift {
   text-shadow: 0 1px 2px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent);

@@ -42,7 +42,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>
-          <figcaption className={["text-center text-micro font-medium uppercase text-ink-on-paper", open ? "hidden md:block" : ""].join(" ")}>
+          <figcaption className={["text-center text-micro font-medium uppercase text-ink-on-paper text-etched", open ? "hidden md:block" : ""].join(" ")}>
             Паломництво · Бадрінатх · Індія · червень 2026
           </figcaption>
         </figure>
@@ -51,8 +51,8 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
           <Text variant="eyebrow" onPaper>
             {PERSON.eyebrow}
           </Text>
-          <p className="mt-2 font-display text-heading-sm font-medium text-ink-on-paper">{PERSON.name}</p>
-          <p className="text-body-sm text-ink-on-paper-soft">{PERSON.role}</p>
+          <p className="mt-2 font-display text-heading-sm font-medium heading-letterpress">{PERSON.name}</p>
+          <p className="text-body-sm text-ink-on-paper-soft text-etched">{PERSON.role}</p>
           <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="mt-6">
             Знання, прожиті на власному досвіді.
           </Text>
@@ -60,7 +60,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
             {LEAD}</Text>
           <div className="mt-4 grid gap-3">
             {INTRO.map((t) => (
-              <Text key={t} variant="body" onPaper className="text-ink-on-paper-soft">
+              <Text key={t} variant="body" onPaper className="text-ink-on-paper-soft text-etched">
                 {t}
               </Text>
             ))}

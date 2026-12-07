@@ -35,9 +35,9 @@ export function BookingBlock({ action }: { action: BookingAction }) {
           <dl className="grid max-w-lead grid-cols-2 gap-x-8 gap-y-6">
             {PRICES.map((p) => (
               <div key={p.name}>
-                <dt className="text-caption font-medium uppercase text-accent-deep">{p.name}</dt>
-                <dd className="mt-1 font-display text-title text-ink-on-paper">{p.price}</dd>
-                <dd className="text-body-sm text-ink-on-paper-soft">{p.note}</dd>
+                <dt className="text-caption font-medium uppercase text-accent-deep text-etched">{p.name}</dt>
+                <dd className="mt-1 font-display text-title text-ink-on-paper text-etched">{p.price}</dd>
+                <dd className="text-body-sm text-ink-on-paper-soft text-etched">{p.note}</dd>
               </div>
             ))}
           </dl>
