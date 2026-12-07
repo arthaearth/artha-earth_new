@@ -9,13 +9,40 @@ import { Text } from "../ui/Text";
 import type { Lang } from "@/i18n";
 import { ABOUT_BY_LANG } from "./aboutText";
 
+/** Плавно підводить заголовок «Мій шлях» під шапку; розкладка ще змінюється (фото зменшується), тому ціль перераховується щокадру. Користувач може перебити прокруткою. */
+function followPath(path: HTMLElement, calm: boolean) {
+  const margin = parseFloat(getComputedStyle(path).scrollMarginTop) || 0;
+  if (calm) {
+    window.scrollBy(0, path.getBoundingClientRect().top - margin);
+    return;
+  }
+  let stop = false;
+  const cancel = () => {
+    stop = true;
+  };
+  window.addEventListener("wheel", cancel, { once: true, passive: true });
+  window.addEventListener("touchstart", cancel, { once: true, passive: true });
+  const t0 = performance.now();
+  const step = () => {
+    if (stop) return;
+    const dy = path.getBoundingClientRect().top - margin;
+    const done = performance.now() - t0 > 900 && Math.abs(dy) < 1;
+    window.scrollBy(0, Math.abs(dy) < 1 ? dy : dy * 0.16);
+    if (done || performance.now() - t0 > 3000) return;
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 /** Сторінка «Про мене» на одному екрані: фото й текст, а після «Дізнатися більше» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
 export function AboutHero({ lang, open, onToggle, embedded = false, children }: { lang: Lang; open: boolean; onToggle: () => void; embedded?: boolean; children?: ReactNode }) {
   const { INTRO, INTRO_CLOSING, LEAD, PERSON, UI } = ABOUT_BY_LANG[lang];
   // фото «летить» на нове місце: запам'ятовуємо, де воно було, і після зміни розкладки програємо рух від старої позиції
   const figureRef = useRef<HTMLElement>(null);
   const fromTop = useRef<number | null>(null);
+  const opening = useRef(false);
   const toggle = () => {
+    opening.current = !open;
     fromTop.current = figureRef.current?.getBoundingClientRect().top ?? null;
     onToggle();
   };
@@ -23,7 +50,14 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
     const el = figureRef.current;
     const from = fromTop.current;
     fromTop.current = null;
-    if (!el || from === null || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // після «Дізнатися більше» одразу показуємо «Мій шлях»
+    if (opening.current) {
+      opening.current = false;
+      const path = document.getElementById("story-path");
+      if (path) followPath(path, calm);
+    }
+    if (!el || from === null || calm) return;
     const dy = from - el.getBoundingClientRect().top;
     if (Math.abs(dy) < 2) return;
     el.animate([{ transform: `translateY(${dy}px)` }, { transform: "translateY(0)" }], { duration: 700, easing: "cubic-bezier(0.22, 0.8, 0.26, 1)" });

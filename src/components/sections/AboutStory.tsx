@@ -22,7 +22,7 @@ export function AboutStory({ lang, open }: { lang: Lang; open: boolean }) {
   return (
     <div id="story-content" hidden={!open} className="pb-8 lg:pb-0">
       <Divider className="mt-8 lg:mt-6" />
-      <h2 className="mt-8 font-display text-title font-medium italic heading-letterpress">{UI.path}</h2>
+      <h2 id="story-path" className="mt-8 scroll-mt-header font-display text-title font-medium italic heading-letterpress">{UI.path}</h2>
       <dl className="mt-5 grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
         {MILESTONES.map((m) => (
           <div key={m.year}>
