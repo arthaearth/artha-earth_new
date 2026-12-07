@@ -94,7 +94,7 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-24">
             <div>
               {head}
-              {intro && <div className="mt-6 md:mt-8">{intro}</div>}
+              {intro && <div className="mt-8">{intro}</div>}
             </div>
             <div className="flex flex-col">{children}</div>
           </div>
