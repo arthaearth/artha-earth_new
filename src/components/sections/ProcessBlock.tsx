@@ -35,8 +35,7 @@ export function ProcessBlock() {
       <div>
         <Text variant="eyebrow" onPaper>Консультація</Text>
         <Text variant="heading" as="h2" onPaper id="process-title" className="mt-3">Як проходить консультація</Text>
-        <Divider onPaper className="mt-6 max-w-56" />
-        <ol className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <ol className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {STEPS.map((s) => (
             <li key={s.n}>
               <Divider onPaper />
