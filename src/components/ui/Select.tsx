@@ -26,7 +26,7 @@ export function Select({ label, options, placeholder = "Оберіть", hint, e
   };
   const border = error
     ? onPaper ? "border-danger-on-paper" : "border-danger"
-    : onPaper ? "border-ink-on-paper-muted/65" : "border-ink-muted";
+    : onPaper ? "border-line-deep" : "border-ink-muted";
   const text = onPaper
     ? empty ? "text-ink-on-paper-muted" : "text-ink-on-paper"
     : "text-ink";
@@ -47,7 +47,7 @@ export function Select({ label, options, placeholder = "Оберіть", hint, e
             border,
             text,
             onPaper
-              ? "rounded-none border-0 border-b bg-transparent px-0 pr-8 hover:border-ink-on-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
+              ? "rounded-none border-0 border-b bg-transparent px-0 pr-8 hover:border-accent-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
               : "rounded-control border bg-canvas-deep px-4 pr-12 hover:border-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft focus-visible:border-accent-soft",
           ].join(" ")}
           {...rest}
