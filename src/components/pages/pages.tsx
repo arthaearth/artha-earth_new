@@ -4,6 +4,8 @@ import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutContent } from "@/components/sections/AboutContent";
 import { ApproachBlock } from "@/components/sections/ApproachBlock";
 import { BookingBlock } from "@/components/sections/BookingBlock";
+import { ContactChannels } from "@/components/sections/ContactChannels";
+import { ContactForm } from "@/components/sections/ContactForm";
 import { ConsultationsGrid } from "@/components/sections/ConsultationsGrid";
 import { ContactsBlock } from "@/components/sections/ContactsBlock";
 import { Hero } from "@/components/sections/Hero";
@@ -45,5 +47,15 @@ export function ConsultationsPage({ lang }: { lang: Lang }) {
         <ConsultationsGrid lang={lang} />
       </main>
     </>
+  );
+}
+
+/** Сторінка «Контакти»: канали зв’язку й та сама форма заявки, що на головній. */
+export function ContactPage({ lang }: { lang: Lang }) {
+  return (
+    <main>
+      <ContactChannels lang={lang} />
+      <ContactForm lang={lang} action={submitBooking} />
+    </main>
   );
 }

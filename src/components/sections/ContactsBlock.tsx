@@ -3,6 +3,7 @@ import { ContactLink } from "../ui/ContactLink";
 import { Logo } from "../ui/Logo";
 import { Text } from "../ui/Text";
 import type { Lang } from "@/i18n";
+import { CONTACTS } from "@/lib/contacts";
 
 const TEXT = {
   uk: { eyebrow: "Контакти", title: "Зручніше написати особисто?", mail: "Пошта" },
@@ -28,9 +29,9 @@ export function ContactsBlock({ lang }: { lang: Lang }) {
         {t.title}
       </h2>
       <div className="mt-8 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-4">
-        <ContactLink primary label="Telegram" href="https://t.me/+380504211569" target="_blank" rel="noopener noreferrer" />
-        <ContactLink primary label={t.mail} href="mailto:lazovskayaolha@gmail.com" />
-        <ContactLink primary label="WhatsApp" href="https://wa.me/380504211569" target="_blank" rel="noopener noreferrer" />
+        <ContactLink primary label="Telegram" href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer" />
+        <ContactLink primary label={t.mail} href={`mailto:${CONTACTS.email}`} />
+        <ContactLink primary label="WhatsApp" href={CONTACTS.whatsapp} target="_blank" rel="noopener noreferrer" />
       </div>
       <Logo href="#top" className="mx-auto mt-12" />
     </section>
