@@ -88,7 +88,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
   return (
     <>
       {/* Контейнер role="status" є на сторінці завжди; текст підставляється після надсилання */}
-      <div role="status" aria-live="polite" className={state.status === "success" ? "my-auto flex flex-col items-center py-12 text-center" : undefined}>
+      <div role="status" aria-live="polite" className={state.status === "success" ? "my-auto flex flex-col items-start py-12 text-left" : undefined}>
         {state.status === "success" && (
           <>
             <p className="font-display text-title font-medium italic text-accent-deep">{COPY.success}</p>
