@@ -42,7 +42,7 @@ export function AboutStory({ lang, open }: { lang: Lang; open: boolean }) {
           <div key={ci} className="grid content-start gap-8 lg:gap-10">
             {col.map((b) => (
               <div key={b.title}>
-                <h3 className="font-display text-title font-medium italic heading-letterpress">{b.title}</h3>
+                <h3 className="font-display text-title font-medium italic text-accent-deep text-etched">{b.title}</h3>
                 <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched md:text-body">{SUMMARIES[BLOCKS.indexOf(b)]}</p>
                 <div className="mt-4 grid gap-3">
                   {b.paragraphs

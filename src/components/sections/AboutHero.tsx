@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { SectionEdge } from "../decor/SectionEdge";
 import { Spiral } from "../decor/Spiral";
+import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 import type { Lang } from "@/i18n";
@@ -10,6 +13,22 @@ import { ABOUT_BY_LANG } from "./aboutText";
 /** Сторінка «Про мене» на одному екрані: фото й текст, а після «Читати далі» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
 export function AboutHero({ lang, open, onToggle, embedded = false, expanded = false, children }: { lang: Lang; open: boolean; onToggle: () => void; embedded?: boolean; expanded?: boolean; children?: ReactNode }) {
   const { INTRO, INTRO_CLOSING, LEAD, PERSON, UI } = ABOUT_BY_LANG[lang];
+  // фото «летить» на нове місце: запам'ятовуємо, де воно було, і після зміни розкладки програємо рух від старої позиції
+  const figureRef = useRef<HTMLElement>(null);
+  const fromTop = useRef<number | null>(null);
+  const toggle = () => {
+    fromTop.current = figureRef.current?.getBoundingClientRect().top ?? null;
+    onToggle();
+  };
+  useLayoutEffect(() => {
+    const el = figureRef.current;
+    const from = fromTop.current;
+    fromTop.current = null;
+    if (!el || from === null || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const dy = from - el.getBoundingClientRect().top;
+    if (Math.abs(dy) < 2) return;
+    el.animate([{ transform: `translateY(${dy}px)` }, { transform: "translateY(0)" }], { duration: 700, easing: "cubic-bezier(0.22, 0.8, 0.26, 1)" });
+  }, [open]);
   return (
     <section
       id="about"
@@ -39,6 +58,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, expanded = f
         </div>
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
         <figure
+          ref={figureRef}
           className={[
             "flex shrink-0 flex-col items-center gap-3 transition-all duration-700 ease-out motion-reduce:transition-none",
             open ? "w-36 md:w-44 lg:w-44" : "w-full lg:w-112",
@@ -87,18 +107,21 @@ export function AboutHero({ lang, open, onToggle, embedded = false, expanded = f
           </Text>
           {/* «Читати далі» поруч із текстом: тиха кнопка-посилання, розгортає історію нижче */}
           {!expanded && (
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
+            onPaper
             aria-expanded={open}
             aria-controls="story-content"
-            onClick={onToggle}
-            className="mt-6 inline-flex min-h-touch items-center gap-2 text-body-sm font-medium text-accent-deep underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
+            onClick={toggle}
+            className="mt-6 gap-2"
           >
             {open ? UI.less : UI.more}
             <svg aria-hidden="true" viewBox="0 0 12 8" className={["w-3 transition-transform", open ? "rotate-180" : ""].join(" ")} fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M1 1.5l5 5 5-5" />
             </svg>
-          </button>
+          </Button>
           )}
         </div>
       </div>
