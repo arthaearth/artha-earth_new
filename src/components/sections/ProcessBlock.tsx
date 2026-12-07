@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { SectionEdge } from "../decor/SectionEdge";
-import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 import type { Lang } from "@/i18n";
@@ -65,7 +64,13 @@ export function ProcessBlock({ lang }: { lang: Lang }) {
           ))}
         </ol>
         <div className="mt-12">
-          <Button size="sm" href="#booking" withArrow>{t.cta}</Button>
+          <a
+            href="#booking"
+            className="inline-flex min-h-touch items-center gap-2 text-body font-semibold text-accent-deep transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
+          >
+            <span className="underline underline-offset-8">{t.cta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
       <SectionEdge to="canvas" />
