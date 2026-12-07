@@ -139,7 +139,6 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
               type="date"
               label="Дата народження"
               autoComplete="bday"
-              hint={COPY.birthDateHint}
               defaultValue={values?.birthDate ?? ""}
               error={errors.birthDate}
               onPaper

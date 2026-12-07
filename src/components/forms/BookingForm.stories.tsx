@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Форма запису на бежевому фоні: напрям, ім'я, пошта, необов'язкові дата, час і місце народження, запит (до 1000 символів). Помилки з'являються після натискання кнопки, а не під час друку. " +
+          "Форма запису на бежевому фоні: напрям, ім'я, пошта, дата, час і місце народження (обов'язкові), запит (до 1000 символів). Помилки з'являються після натискання кнопки, а не під час друку. " +
           "Над формою зведення помилок (кожна помилка — посилання на своє поле), на нього переходить фокус; біля поля той самий текст, `aria-invalid` і `aria-describedby`. " +
           "Введене не стирається. Поле-пастка для ботів приховане від людей і скрінрідерів. На сайті серверна дія надсилає лист через Resend, а при збої показує повідомлення над формою й лишає введене. У Storybook лист не надсилається. Тексти лежать в `src/lib/booking.ts`.",
       },
@@ -32,11 +32,16 @@ type Story = StoryObj<typeof meta>;
 
 const DIRECTION = "Напрям консультації";
 
-/** Заповнює обов'язкові поля: напрям, ім'я, пошта, запит. */
-async function fillRequired(c: ReturnType<typeof within>, o: { direction?: string; email?: string; message?: string } = {}) {
+/** Заповнює обов'язкові поля: напрям, ім'я, пошта, дата, час і місце народження, запит. */
+async function fillRequired(c: ReturnType<typeof within>, o: { direction?: string; email?: string; message?: string; birth?: boolean } = {}) {
   await userEvent.selectOptions(c.getByLabelText(DIRECTION), o.direction ?? "Життєві рішення");
   await userEvent.type(c.getByLabelText("Ваше ім'я"), "Олена");
   await userEvent.type(c.getByLabelText("Email"), o.email ?? "olena@example.com");
+  if (o.birth !== false) {
+    await fireEvent.change(c.getByLabelText("Дата народження"), { target: { value: "1990-05-14" } });
+    await fireEvent.change(c.getByLabelText("Час народження"), { target: { value: "07:45" } });
+    await userEvent.type(c.getByLabelText("Місце народження"), "Київ, Україна");
+  }
   if (o.message !== "") await userEvent.type(c.getByLabelText("Ваш запит"), o.message ?? "Хочу записатися на консультацію.");
 }
 
@@ -51,7 +56,7 @@ export const Errors: Story = {
     const summary = await c.findByRole("group", { name: COPY.summaryTitle });
     await expect(summary).toHaveFocus();
     await expect(summary).toHaveAttribute("tabindex", "-1");
-    for (const t of [COPY.errors.directionEmpty, COPY.errors.nameEmpty, COPY.errors.emailEmpty, COPY.errors.messageEmpty]) {
+    for (const t of [COPY.errors.directionEmpty, COPY.errors.nameEmpty, COPY.errors.emailEmpty, COPY.errors.birthDateEmpty, COPY.errors.birthTimeEmpty, COPY.errors.birthPlaceEmpty, COPY.errors.messageEmpty]) {
       await expect(c.getAllByText(t)).toHaveLength(2); // у зведенні й біля поля
     }
     const name = c.getByLabelText("Ваше ім'я");
@@ -88,36 +93,27 @@ export const MessageTooLong: Story = {
   },
 };
 
-export const BirthDataOptional: Story = {
+export const BirthDataRequired: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    // без дати й часу народження форма проходить
-    await fillRequired(c, { message: "Хочу записатися на консультацію." });
+    // без дати, часу й місця народження форма не проходить
+    await fillRequired(c, { message: "Хочу записатися на консультацію.", birth: false });
     await submit(c);
-    await expect(await c.findByText(COPY.success)).toBeInTheDocument();
+    for (const t of [COPY.errors.birthDateEmpty, COPY.errors.birthTimeEmpty, COPY.errors.birthPlaceEmpty]) {
+      await expect(await c.findAllByText(t)).toHaveLength(2);
+    }
+    await expect(c.queryByText(COPY.success)).toBeNull();
   },
 };
 
 export const FutureBirthDate: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await fillRequired(c, { message: "Хочу записатися." });
+    await fillRequired(c, { message: "Хочу записатися.", birth: false });
     await fireEvent.change(c.getByLabelText("Дата народження"), { target: { value: "2999-01-01" } });
     await submit(c);
     await expect(await c.findAllByText(COPY.errors.birthDateFuture)).toHaveLength(2);
     await expect(c.getByLabelText("Дата народження")).toHaveValue("2999-01-01"); // введене не стерлося
-  },
-};
-
-export const WithBirthData: Story = {
-  play: async ({ canvasElement }) => {
-    const c = within(canvasElement);
-    await fillRequired(c, { message: "Хочу розбір за картою народження." });
-    await fireEvent.change(c.getByLabelText("Дата народження"), { target: { value: "1990-05-14" } });
-    await fireEvent.change(c.getByLabelText("Час народження"), { target: { value: "07:45" } });
-    await userEvent.type(c.getByLabelText("Місце народження"), "Київ, Україна");
-    await submit(c);
-    await expect(await c.findByText(COPY.success)).toBeInTheDocument();
   },
 };
 

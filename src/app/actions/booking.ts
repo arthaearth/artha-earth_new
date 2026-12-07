@@ -40,9 +40,9 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
       `Ім'я: ${values.name}`,
       `Пошта: ${values.email}`,
     ];
-    if (values.birthDate) lines.push(`Дата народження: ${values.birthDate}`);
-    if (values.birthTime) lines.push(`Час народження: ${values.birthTime}`);
-    if (values.birthPlace) lines.push(`Місце народження: ${values.birthPlace}`);
+    lines.push(`Дата народження: ${values.birthDate}`);
+    lines.push(`Час народження: ${values.birthTime}`);
+    lines.push(`Місце народження: ${values.birthPlace}`);
     lines.push("", "Повідомлення:", values.message);
     // клієнт створюється тут, усередині функції, а не на рівні файлу
     const resend = new Resend(apiKey);

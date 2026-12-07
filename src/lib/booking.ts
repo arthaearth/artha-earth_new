@@ -23,9 +23,8 @@ export const COPY = {
   directionPlaceholder: "Оберіть напрям",
   messagePlaceholder: "Коротко опишіть вашу ситуацію…",
   messageHint: `До ${MESSAGE_LIMIT} символів`,
-  birthDateHint: "Необов'язково",
-  birthTimeHint: "Якщо знаєте, вкажіть якомога точніше. Необов'язково",
-  birthPlaceHint: "Місто й країна. Необов'язково",
+  birthTimeHint: "Не знаєте точного часу? Вкажіть орієнтовний",
+  birthPlaceHint: "Місто й країна",
   submit: "Надіслати заявку",
   pending: "Надсилаю…",
   success: "Дякую! Вашу заявку отримано. Я відповім найближчим часом.",
@@ -37,9 +36,12 @@ export const COPY = {
     nameEmpty: "Вкажіть ім'я",
     emailEmpty: "Вкажіть пошту, на яку надіслати відповідь",
     emailInvalid: "Пошта має бути у форматі name@example.com",
+    birthDateEmpty: "Вкажіть дату народження",
     birthDateInvalid: "Перевірте дату народження",
     birthDateFuture: "Дата народження не може бути в майбутньому",
+    birthTimeEmpty: "Вкажіть час народження (орієнтовний, якщо точного не знаєте)",
     birthTimeInvalid: "Перевірте час народження: години й хвилини",
+    birthPlaceEmpty: "Вкажіть місто й країну народження",
     birthPlaceTooLong: `Місце народження задовге: не більше ${PLACE_LIMIT} символів`,
     messageEmpty: "Напишіть кілька слів про ваш запит",
     messageTooLong: `Повідомлення задовге: не більше ${MESSAGE_LIMIT} символів`,
@@ -97,14 +99,17 @@ export function validateBooking(v: BookingValues): BookingErrors {
   if (v.email === "") e.email = COPY.errors.emailEmpty;
   else if (!EMAIL_RE.test(v.email)) e.email = COPY.errors.emailInvalid;
 
-  // дата, час і місце народження необов'язкові: перевіряємо, лише якщо заповнено
-  if (v.birthDate !== "") {
+  // дата, час і місце народження обов'язкові
+  if (v.birthDate === "") e.birthDate = COPY.errors.birthDateEmpty;
+  else {
     const dt = parseDate(v.birthDate);
     if (!dt) e.birthDate = COPY.errors.birthDateInvalid;
     else if (dt.getTime() > Date.now()) e.birthDate = COPY.errors.birthDateFuture;
   }
-  if (v.birthTime !== "" && !TIME_RE.test(v.birthTime)) e.birthTime = COPY.errors.birthTimeInvalid;
-  if (v.birthPlace.length > PLACE_LIMIT) e.birthPlace = COPY.errors.birthPlaceTooLong;
+  if (v.birthTime === "") e.birthTime = COPY.errors.birthTimeEmpty;
+  else if (!TIME_RE.test(v.birthTime)) e.birthTime = COPY.errors.birthTimeInvalid;
+  if (v.birthPlace === "") e.birthPlace = COPY.errors.birthPlaceEmpty;
+  else if (v.birthPlace.length > PLACE_LIMIT) e.birthPlace = COPY.errors.birthPlaceTooLong;
 
   if (v.message === "") e.message = COPY.errors.messageEmpty;
   else if (v.message.length > MESSAGE_LIMIT) e.message = COPY.errors.messageTooLong;
