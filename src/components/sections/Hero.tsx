@@ -73,7 +73,7 @@ export function Hero() {
         <Text variant="quote" className="mt-8">Не просто практикувати йогу. Жити в йозі. <span className="block">Бути світлом для себе і інших.</span></Text>
         <div className="mt-10 flex flex-wrap items-center gap-4 md:gap-9">
           <Button href="#booking" withArrow className="w-full md:w-auto">Записатися на консультацію</Button>
-          <Button href="#approach" variant="outline">Мій підхід</Button>
+          <Button href="#approach" variant="outline" className="w-full md:w-auto">Мій підхід</Button>
         </div>
       </div>
 
