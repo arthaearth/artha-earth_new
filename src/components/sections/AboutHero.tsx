@@ -4,7 +4,7 @@ import { SectionEdge } from "../decor/SectionEdge";
 import { Spiral } from "../decor/Spiral";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
-import { INTRO, LEAD, PERSON } from "./aboutText";
+import { INTRO, INTRO_CLOSING, LEAD, PERSON } from "./aboutText";
 
 /** Сторінка «Про мене» на одному екрані: фото й текст, а після «Читати далі» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
 export function AboutHero({ open, onToggle, embedded = false, children }: { open: boolean; onToggle: () => void; embedded?: boolean; children?: ReactNode }) {
@@ -78,6 +78,15 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
               </Text>
             ))}
           </div>
+          {/* завершальна думка окремо: лінія зверху, курсив без рамки */}
+          <Divider onPaper className="mt-6 max-w-56" />
+          <Text variant="quote" onPaper className="mt-5">
+            {INTRO_CLOSING.map((t) => (
+              <span key={t} className="block">
+                {t}
+              </span>
+            ))}
+          </Text>
           {/* «Читати далі» поруч із текстом: тиха кнопка-посилання, розгортає історію нижче */}
           <button
             type="button"
