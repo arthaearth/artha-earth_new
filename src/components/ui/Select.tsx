@@ -26,13 +26,13 @@ export function Select({ label, options, placeholder = "Оберіть", hint, e
   };
   const border = error
     ? onPaper ? "border-danger-on-paper" : "border-danger"
-    : onPaper ? "border-ink-on-paper-muted" : "border-ink-muted";
+    : onPaper ? "border-ink-on-paper-muted/65" : "border-ink-muted";
   const text = onPaper
     ? empty ? "text-ink-on-paper-muted" : "text-ink-on-paper"
     : "text-ink";
   return (
     <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}>
-      <label htmlFor={fieldId} className={["text-caption font-medium uppercase", onPaper ? "text-ink-on-paper" : "text-ink-soft"].join(" ")}>
+      <label htmlFor={fieldId} className={["text-caption font-medium uppercase", onPaper ? "text-ink-on-paper-soft" : "text-ink-soft"].join(" ")}>
         {label}
       </label>
       <div className="relative">
