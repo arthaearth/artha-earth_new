@@ -2,9 +2,16 @@ import Image from "next/image";
 import { ContactLink } from "../ui/ContactLink";
 import { Logo } from "../ui/Logo";
 import { Text } from "../ui/Text";
+import type { Lang } from "@/i18n";
+
+const TEXT = {
+  uk: { eyebrow: "Контакти", title: "Зручніше написати особисто?", mail: "Пошта" },
+  ru: { eyebrow: "Контакты", title: "Удобнее написать лично?", mail: "Почта" },
+};
 
 /** Контакти: невеликий темний блок наприкінці головної. Зручніше написати особисто, ніж заповнювати форму. */
-export function ContactsBlock() {
+export function ContactsBlock({ lang }: { lang: Lang }) {
+  const t = TEXT[lang];
   return (
     <section
       id="contacts"
@@ -16,13 +23,13 @@ export function ContactsBlock() {
         <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
-      <Text variant="eyebrow">Контакти</Text>
+      <Text variant="eyebrow">{t.eyebrow}</Text>
       <h2 id="contacts-title" className="mt-3 font-display text-heading-sm font-normal italic tracking-display heading-emboss">
-        Зручніше написати особисто?
+        {t.title}
       </h2>
       <div className="mt-8 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-4">
         <ContactLink primary label="Telegram" href="https://t.me/+380504211569" target="_blank" rel="noopener noreferrer" />
-        <ContactLink primary label="Пошта" href="mailto:lazovskayaolha@gmail.com" />
+        <ContactLink primary label={t.mail} href="mailto:lazovskayaolha@gmail.com" />
         <ContactLink primary label="WhatsApp" href="https://wa.me/380504211569" target="_blank" rel="noopener noreferrer" />
       </div>
       <Logo href="#top" className="mx-auto mt-12" />

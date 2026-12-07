@@ -3,9 +3,10 @@ import { SectionEdge } from "../decor/SectionEdge";
 import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
+import type { Lang } from "@/i18n";
 
 /** Кроки: заявка, зв’язок, підготовка, консультація. Тексти авторські. */
-const STEPS = [
+const STEPS_UK = [
   { n: "01", title: "Заявка", text: <>Оберіть напрям консультації, заповніть форму та коротко опишіть своє питання. Чим конкретніший запит, тим точніша відповідь.</> },
   { n: "02", title: "Зв’язок", text: <>Після отримання заявки я особисто зв’яжуся з вами для узгодження дати, часу та способу оплати.</> },
   {
@@ -17,8 +18,26 @@ const STEPS = [
   { n: "04", title: "Консультація", text: <>Проходить онлайн і триває <strong className="font-semibold">до 90 хвилин</strong>. Для Прашни відповідь надходить електронною поштою.</> },
 ] as const;
 
+const STEPS_RU = [
+  { n: "01", title: "Заявка", text: <>Выберите направление консультации, заполните форму и коротко опишите свой вопрос. Чем конкретнее запрос, тем точнее ответ.</> },
+  { n: "02", title: "Связь", text: <>После получения заявки я лично свяжусь с вами для согласования даты, времени и способа оплаты.</> },
+  {
+    n: "03",
+    title: "Подготовка",
+    text: <>В зависимости от направления понадобятся <strong className="font-semibold">дата, время и место рождения</strong> или другие данные для анализа.</>,
+    note: "Не знаете точного времени? Укажите примерное и отметьте это в комментарии к заявке.",
+  },
+  { n: "04", title: "Консультация", text: <>Проходит онлайн и длится <strong className="font-semibold">до 90 минут</strong>. Для Прашны ответ приходит по электронной почте.</> },
+] as const;
+
+const TEXT = {
+  uk: { title: "Як проходить консультація", cta: "Залишити заявку", steps: STEPS_UK },
+  ru: { title: "Как проходит консультация", cta: "Оставить заявку", steps: STEPS_RU },
+};
+
 /** Блок «Як проходить консультація»: беж, чотири кроки із золотою нумерацією. */
-export function ProcessBlock() {
+export function ProcessBlock({ lang }: { lang: Lang }) {
+  const t = TEXT[lang];
   return (
     <section
       id="process"
@@ -33,9 +52,9 @@ export function ProcessBlock() {
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-15% to-paper/0 to-45%" />
       </div>
       <div>
-        <Text variant="heading" as="h2" onPaper id="process-title">Як проходить консультація</Text>
+        <Text variant="heading" as="h2" onPaper id="process-title">{t.title}</Text>
         <ol className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {STEPS.map((s) => (
+          {t.steps.map((s) => (
             <li key={s.n}>
               <Divider onPaper />
               <span className="mt-5 block font-display text-heading-sm italic text-accent-deep text-etched">{s.n}</span>
@@ -46,7 +65,7 @@ export function ProcessBlock() {
           ))}
         </ol>
         <div className="mt-12">
-          <Button size="sm" href="#booking" withArrow>Залишити заявку</Button>
+          <Button size="sm" href="#booking" withArrow>{t.cta}</Button>
         </div>
       </div>
       <SectionEdge to="canvas" />

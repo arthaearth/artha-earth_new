@@ -1,6 +1,8 @@
 "use client";
 
 import type { ButtonHTMLAttributes } from "react";
+import { UI } from "@/i18n/ui";
+import { useLang } from "@/i18n/LangContext";
 
 type LangButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { active?: boolean };
 
@@ -31,8 +33,9 @@ type Props = {
 };
 
 export function LangSwitcher({ languages, value, onChange, className }: Props) {
+  const t = UI[useLang()];
   return (
-    <div role="group" aria-label="Мова" className={["flex gap-2", className].filter(Boolean).join(" ")}>
+    <div role="group" aria-label={t.langGroup} className={["flex gap-2", className].filter(Boolean).join(" ")}>
       {languages.map((l) => (
         <LangButton key={l} active={l === value} onClick={() => onChange?.(l)}>
           {l}

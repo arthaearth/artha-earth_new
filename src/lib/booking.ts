@@ -2,7 +2,14 @@
  * Форма запису: поля, тексти й перевірка. Одна й та сама перевірка працює і в серверній функції,
  * і в Storybook. Усі тексти тут: щоб замінити їх на свої, правте лише цей файл.
  */
-export const DIRECTIONS = ["Життєві рішення", "Стосунки", "Дім (Васту)", "Харчування та спосіб життя (Аюрведа)", "Коротке запитання так/ні (Прашна)", "Відповідь із письмовим коментарем (Прашна)"] as const;
+import type { Lang } from "@/i18n";
+
+export const DIRECTIONS_BY_LANG = {
+  uk: ["Життєві рішення", "Стосунки", "Дім (Васту)", "Харчування та спосіб життя (Аюрведа)", "Коротке запитання так/ні (Прашна)", "Відповідь із письмовим коментарем (Прашна)"],
+  ru: ["Жизненные решения", "Отношения", "Дом (Васту)", "Питание и образ жизни (Аюрведа)", "Короткий вопрос да/нет (Прашна)", "Ответ с письменным комментарием (Прашна)"],
+} as const satisfies Record<Lang, readonly string[]>;
+/** Українські назви напрямів: історії Storybook і стара розкладка. */
+export const DIRECTIONS = DIRECTIONS_BY_LANG.uk;
 
 export const FIELDS = [
   "direction",
@@ -18,7 +25,7 @@ export type Field = (typeof FIELDS)[number];
 export const MESSAGE_LIMIT = 1000;
 export const PLACE_LIMIT = 100;
 
-export const COPY = {
+const COPY_UK = {
   summaryTitle: "Виправте помилки у формі",
   directionPlaceholder: "Оберіть напрям",
   messagePlaceholder: "Коротко опишіть вашу ситуацію…",
@@ -46,7 +53,41 @@ export const COPY = {
     messageEmpty: "Напишіть кілька слів про ваш запит",
     messageTooLong: `Повідомлення задовге: не більше ${MESSAGE_LIMIT} символів`,
   },
-} as const;
+};
+
+const COPY_RU: typeof COPY_UK = {
+  summaryTitle: "Исправьте ошибки в форме",
+  directionPlaceholder: "Выберите направление",
+  messagePlaceholder: "Коротко опишите вашу ситуацию…",
+  messageHint: `До ${MESSAGE_LIMIT} символов`,
+  birthTimeHint: "Не знаете точного времени? Укажите примерное",
+  birthPlaceHint: "Город и страна",
+  submit: "Отправить заявку",
+  pending: "Отправляю…",
+  success: "Спасибо! Ваша заявка получена. Я отвечу в ближайшее время.",
+  again: "Отправить ещё одну заявку",
+  sendFailed: "Заявка не отправилась. Попробуйте ещё раз или напишите мне на почту.",
+  consentNote: "Отправляя форму, вы соглашаетесь на обработку данных исключительно для ответа на вашу заявку.",
+  errors: {
+    directionEmpty: "Выберите направление консультации",
+    nameEmpty: "Укажите имя",
+    emailEmpty: "Укажите почту, на которую отправить ответ",
+    emailInvalid: "Почта должна быть в формате name@example.com",
+    birthDateEmpty: "Укажите дату рождения",
+    birthDateInvalid: "Проверьте дату рождения",
+    birthDateFuture: "Дата рождения не может быть в будущем",
+    birthTimeEmpty: "Укажите время рождения (примерное, если точного не знаете)",
+    birthTimeInvalid: "Проверьте время рождения: часы и минуты",
+    birthPlaceEmpty: "Укажите город и страну рождения",
+    birthPlaceTooLong: `Место рождения слишком длинное: не более ${PLACE_LIMIT} символов`,
+    messageEmpty: "Напишите несколько слов о вашем запросе",
+    messageTooLong: `Сообщение слишком длинное: не более ${MESSAGE_LIMIT} символов`,
+  },
+};
+
+export const COPY_BY_LANG: Record<Lang, typeof COPY_UK> = { uk: COPY_UK, ru: COPY_RU };
+/** Українські тексти за замовчуванням (Storybook). */
+export const COPY = COPY_UK;
 
 export type BookingValues = Record<Field, string>;
 export type BookingErrors = Partial<Record<Field, string>>;
@@ -91,9 +132,10 @@ export function readValues(data: FormData): BookingValues {
 }
 
 /** Повертає порожній об'єкт, якщо все гаразд. */
-export function validateBooking(v: BookingValues): BookingErrors {
+export function validateBooking(v: BookingValues, lang: Lang = "uk"): BookingErrors {
+  const COPY = COPY_BY_LANG[lang];
   const e: BookingErrors = {};
-  if (!(DIRECTIONS as readonly string[]).includes(v.direction)) e.direction = COPY.errors.directionEmpty;
+  if (!(DIRECTIONS_BY_LANG[lang] as readonly string[]).includes(v.direction)) e.direction = COPY.errors.directionEmpty;
   if (v.name === "") e.name = COPY.errors.nameEmpty;
 
   if (v.email === "") e.email = COPY.errors.emailEmpty;

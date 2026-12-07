@@ -1,6 +1,8 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LANG_CODES, LANG_LABEL, localePath, stripLang, type Lang } from "@/i18n";
 import { Burger } from "../ui/Burger";
 import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
@@ -8,21 +10,35 @@ import { LangSwitcher } from "../ui/LangSwitcher";
 import { Logo } from "../ui/Logo";
 import { NavLink } from "../ui/NavLink";
 
-export const NAV = [
-  { href: "/#about", label: "Про мене" },
-  { href: "/#services", label: "Консультації" },
-  { href: "/#approach", label: "Мій підхід" },
-  { href: "/#contacts", label: "Контакти" },
+const NAV_ITEMS = [
+  { hash: "#about", label: { uk: "Про мене", ru: "Обо мне" } },
+  { hash: "#services", label: { uk: "Консультації", ru: "Консультации" } },
+  { hash: "#approach", label: { uk: "Мій підхід", ru: "Мой подход" } },
+  { hash: "#contacts", label: { uk: "Контакти", ru: "Контакты" } },
 ];
-export const LANGS = ["UA", "RU"] as const;
+const TEXT: Record<Lang, { main: string; mobile: string; book: string; bookLong: string }> = {
+  uk: { main: "Головне меню", mobile: "Мобільне меню", book: "Записатися", bookLong: "Записатися на консультацію" },
+  ru: { main: "Главное меню", mobile: "Мобильное меню", book: "Записаться", bookLong: "Записаться на консультацію".replace("консультацію", "консультацию") },
+};
+export const LANGS = LANG_CODES.map((c) => LANG_LABEL[c]);
 
 /** Верхнє меню: закріплюється й при прокручуванні отримує напівпрозорий розмитий фон. `solid` тримає фон завжди (світлі сторінки). */
-export function SiteHeader({ solid = false }: { solid?: boolean }) {
+export function SiteHeader({ lang, solid = false }: { lang: Lang; solid?: boolean }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const t = TEXT[lang];
+  const NAV = NAV_ITEMS.map((i) => ({ href: localePath(lang, "/", i.hash), label: i.label[lang] }));
+  const home = localePath(lang);
+  const booking = localePath(lang, "/", "#booking");
+  const switchLang = (label: string) => {
+    const next = LANG_CODES.find((c) => LANG_LABEL[c] === label);
+    if (!next || next === lang) return;
+    router.push(localePath(next, stripLang(pathname), window.location.hash));
+  };
   const [scrolledState, setScrolled] = useState(false);
   // на світлих сторінках шапка одразу темна, інакше світлий текст зливається з фоном
   const scrolled = solid || scrolledState;
   const [open, setOpen] = useState(false);
-  const [lang, setLang] = useState<string>(LANGS[0]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -66,8 +82,8 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
       ].join(" ")}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -bottom-2 -z-10 bg-linear-to-b from-canvas-deep/60 via-canvas-deep/40 via-70% to-transparent" />
-      <Logo href="/" />
-      <nav aria-label="Головне меню" className="hidden gap-4 lg:flex xl:gap-6">
+      <Logo href={home} />
+      <nav aria-label={t.main} className="hidden gap-4 lg:flex xl:gap-6">
         {NAV.map((i) => (
           <NavLink key={i.href} href={i.href}>
             {i.label}
@@ -75,9 +91,9 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
         ))}
       </nav>
       <div className="flex items-center justify-end gap-1 md:gap-5.5">
-        <LangSwitcher languages={LANGS} value={lang} onChange={setLang} className="max-xs:hidden" />
-        <Button href="/#booking" variant="outline" size="sm" className="max-md:hidden">
-          Записатися
+        <LangSwitcher languages={LANGS} value={LANG_LABEL[lang]} onChange={switchLang} className="max-xs:hidden" />
+        <Button href={booking} variant="outline" size="sm" className="max-md:hidden">
+          {t.book}
         </Button>
         <Burger open={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)} className="lg:hidden" />
       </div>
@@ -90,16 +106,16 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
         ].join(" ")}
       >
-        <nav aria-label="Мобільне меню" className="flex flex-col">
+        <nav aria-label={t.mobile} className="flex flex-col">
           {NAV.map((i) => (
             <NavLink key={i.href} href={i.href} block onClick={close} tabIndex={open ? 0 : -1}>
               {i.label}
             </NavLink>
           ))}
         </nav>
-        <LangSwitcher languages={LANGS} value={lang} onChange={setLang} className="mt-4 xs:hidden" />
-        <Button href="/#booking" withArrow onClick={close} tabIndex={open ? 0 : -1} className="mt-6">
-          Записатися на консультацію
+        <LangSwitcher languages={LANGS} value={LANG_LABEL[lang]} onChange={switchLang} className="mt-4 xs:hidden" />
+        <Button href={booking} withArrow onClick={close} tabIndex={open ? 0 : -1} className="mt-6">
+          {t.bookLong}
         </Button>
       </div>
       <Divider className="absolute inset-x-0 bottom-0" />

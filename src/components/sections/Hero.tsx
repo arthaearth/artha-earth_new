@@ -4,13 +4,38 @@ import { SriYantra } from "../decor/SriYantra";
 import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
+import type { Lang } from "@/i18n";
 
-const DIRECTIONS = ["Джйотіш", "Нумерологія", "Васту", "Аюрведа"];
+const TEXT = {
+  uk: {
+    eyebrow: "Давні ведичні знання для сучасного життя",
+    title: "«Сила в спокої»",
+    lead: ["Зрозумійте причини життєвих обставин.", "Відкрийте власні ресурси.", "Знайдіть ясність у прийнятті важливих життєвих рішень."],
+    body: "Індивідуальні консультації з Астрології (Джйотіш), ведичної нумерології, Васту та Аюрведи.",
+    quote: ["Не просто практикувати йогу. Жити в йозі.", "Бути світлом для себе і інших."],
+    book: "Записатися на консультацію",
+    approach: "Мій підхід",
+    years: "Понад 15 років вивчення ведичних наук",
+    directions: ["Джйотіш", "Нумерологія", "Васту", "Аюрведа"],
+  },
+  ru: {
+    eyebrow: "Древние ведические знания для современной жизни",
+    title: "«Сила в спокойствии»",
+    lead: ["Поймите причины жизненных обстоятельств.", "Откройте собственные ресурсы.", "Найдите ясность в принятии важных жизненных решений."],
+    body: "Индивидуальные консультации по Астрологии (Джйотиш), ведической нумерологии, Васту и Аюрведе.",
+    quote: ["Не просто практиковать йогу. Жить в йоге.", "Быть светом для себя и других."],
+    book: "Записаться на консультацию",
+    approach: "Мой подход",
+    years: "Более 15 лет изучения ведических наук",
+    directions: ["Джйотиш", "Нумерология", "Васту", "Аюрведа"],
+  },
+} satisfies Record<Lang, object>;
 
 const rays = "pointer-events-none absolute mix-blend-screen h-auto rays-tint motion-reduce:animate-none";
 
 /** Перший екран: складається з компонентів системи (Text, Button, Divider) і декору. */
-export function Hero() {
+export function Hero({ lang }: { lang: Lang }) {
+  const t = TEXT[lang];
   return (
     <section
       data-hero
@@ -60,20 +85,20 @@ export function Hero() {
       <GoldDust />
 
       <div className="relative z-10 my-auto flex max-w-hero flex-col px-gutter-sm py-12 md:px-gutter-md md:py-0 xl:px-gutter">
-        <Text variant="eyebrow">Давні ведичні знання для сучасного життя</Text>
-        <Text variant="display" className="mb-6 mt-5">«Сила в спокої»</Text>
+        <Text variant="eyebrow">{t.eyebrow}</Text>
+        <Text variant="display" className="mb-6 mt-5">{t.title}</Text>
         <Text variant="lead" className="max-w-lead">
-          <span className="block">Зрозумійте причини життєвих обставин.</span>
-          <span className="block">Відкрийте власні ресурси.</span>
-          <span className="block">Знайдіть ясність у прийнятті важливих життєвих рішень.</span>
+          {t.lead.map((l) => (
+            <span key={l} className="block">{l}</span>
+          ))}
         </Text>
         <Text variant="body" className="mt-5 max-w-sub">
-          Індивідуальні консультації з Астрології (Джйотіш), ведичної нумерології, Васту та Аюрведи.
+          {t.body}
         </Text>
-        <Text variant="quote" className="mt-8">Не просто практикувати йогу. Жити в йозі. <span className="block">Бути світлом для себе і інших.</span></Text>
+        <Text variant="quote" className="mt-8">{t.quote[0]} <span className="block">{t.quote[1]}</span></Text>
         <div className="mt-10 flex flex-wrap items-center gap-4 md:gap-9">
-          <Button href="#booking" withArrow className="w-full md:w-auto">Записатися на консультацію</Button>
-          <Button href="#approach" variant="outline" className="w-full md:w-auto">Мій підхід</Button>
+          <Button href="#booking" withArrow className="w-full md:w-auto">{t.book}</Button>
+          <Button href="#approach" variant="outline" className="w-full md:w-auto">{t.approach}</Button>
         </div>
       </div>
 
@@ -84,10 +109,10 @@ export function Hero() {
           <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <span className="whitespace-nowrap text-caption-fluid font-medium uppercase text-warm md:text-caption">
-          Понад 15 років вивчення ведичних наук
+          {t.years}
         </span>
         <ul className="lg:col-start-2 flex flex-nowrap gap-list whitespace-nowrap text-caption-fluid font-medium uppercase text-warm md:text-caption">
-          {DIRECTIONS.map((d, i) => (
+          {t.directions.map((d, i) => (
             <li key={d} className="flex gap-list">
               {i > 0 && <span aria-hidden="true" className="font-bold text-ink-muted">·</span>}
               {d}

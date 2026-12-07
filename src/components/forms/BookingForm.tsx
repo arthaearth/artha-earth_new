@@ -1,12 +1,15 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
+import { UI } from "@/i18n/ui";
+import { useLang } from "@/i18n/LangContext";
+import type { Lang } from "@/i18n";
 import { Button } from "../ui/Button";
 import { ErrorSummary, type ErrorItem } from "../ui/ErrorSummary";
 import { Input } from "../ui/Input";
 import { Select } from "../ui/Select";
 import { Textarea } from "../ui/Textarea";
-import { COPY, DIRECTIONS, FIELDS, INITIAL_STATE, TRAP_FIELD, type BookingAction, type Field } from "@/lib/booking";
+import { COPY_BY_LANG, DIRECTIONS_BY_LANG, FIELDS, INITIAL_STATE, TRAP_FIELD, type BookingAction, type Field } from "@/lib/booking";
 
 type Props = {
   /** Серверна дія. У Storybook підставляється імітація. */
@@ -14,6 +17,11 @@ type Props = {
 };
 
 // у кожного поля власний id, зведення помилок посилається на них
+const LABELS: Record<Lang, { direction: string; name: string; birthDate: string; birthTime: string; birthPlace: string; message: string; trap: string }> = {
+  uk: { direction: "Напрям консультації", name: "Ваше ім'я", birthDate: "Дата народження", birthTime: "Час народження", birthPlace: "Місце народження", message: "Ваш запит", trap: "Не заповнюйте це поле" },
+  ru: { direction: "Направление консультации", name: "Ваше имя", birthDate: "Дата рождения", birthTime: "Время рождения", birthPlace: "Место рождения", message: "Ваш запрос", trap: "Не заполняйте это поле" },
+};
+
 const ID: Record<Field, string> = {
   direction: "booking-direction",
   name: "booking-name",
@@ -34,6 +42,10 @@ export function BookingForm({ action }: Props) {
 }
 
 function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolean; onAgain: () => void }) {
+  const lang = useLang();
+  const COPY = COPY_BY_LANG[lang];
+  const DIRECTIONS = DIRECTIONS_BY_LANG[lang];
+  const L = LABELS[lang];
   const [state, formAction, pending] = useActionState(action, INITIAL_STATE);
   const summaryRef = useRef<HTMLDivElement>(null);
   const failRef = useRef<HTMLDivElement>(null);
@@ -55,7 +67,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
     if (!wanted || !select || select.value !== "" || !(DIRECTIONS as readonly string[]).includes(wanted)) return;
     select.value = wanted;
     select.dispatchEvent(new Event("change", { bubbles: true }));
-  }, []);
+  }, [DIRECTIONS]);
 
   // після кожного результату знімаємо блокування повторної відправки; якщо є помилки, фокус на зведення
   useEffect(() => {
@@ -96,7 +108,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
               role="alert"
               className="mb-8 border-l-4 border-danger-on-paper bg-paper-deep p-5 text-body-sm text-danger-on-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep scroll-mt-32"
             >
-              <span className="sr-only">Помилка: </span>
+              <span className="sr-only">{UI[lang].errorPrefix}: </span>
               {state.message}
             </div>
           )}
@@ -106,7 +118,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
             <Select
               id={ID.direction}
               name="direction"
-              label="Напрям консультації"
+              label={L.direction}
               options={DIRECTIONS}
               placeholder={COPY.directionPlaceholder}
               defaultValue={values?.direction ?? ""}
@@ -117,7 +129,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
             <Input
               id={ID.name}
               name="name"
-              label="Ваше ім'я"
+              label={L.name}
               autoComplete="name"
               defaultValue={values?.name ?? ""}
               error={errors.name}
@@ -137,7 +149,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
               id={ID.birthDate}
               name="birthDate"
               type="date"
-              label="Дата народження"
+              label={L.birthDate}
               autoComplete="bday"
               defaultValue={values?.birthDate ?? ""}
               error={errors.birthDate}
@@ -147,7 +159,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
               id={ID.birthTime}
               name="birthTime"
               type="time"
-              label="Час народження"
+              label={L.birthTime}
               hint={COPY.birthTimeHint}
               defaultValue={values?.birthTime ?? ""}
               error={errors.birthTime}
@@ -156,7 +168,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
             <Input
               id={ID.birthPlace}
               name="birthPlace"
-              label="Місце народження"
+              label={L.birthPlace}
               autoComplete="off"
               hint={COPY.birthPlaceHint}
               defaultValue={values?.birthPlace ?? ""}
@@ -167,7 +179,7 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
             <Textarea
               id={ID.message}
               name="message"
-              label="Ваш запит"
+              label={L.message}
               placeholder={COPY.messagePlaceholder}
               hint={COPY.messageHint}
               defaultValue={values?.message ?? ""}
@@ -178,9 +190,10 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
           </div>
 
           {/* Поле-пастка для ботів: приховане з екрана й від скрінрідерів, без Tab, без автозаповнення */}
+          <input type="hidden" name="lang" value={lang} />
           <div aria-hidden="true" className="sr-only">
             <label>
-              Не заповнюйте це поле
+              {L.trap}
               <input type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete="off" />
             </label>
           </div>

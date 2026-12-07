@@ -1,6 +1,8 @@
 "use client";
 
 import { useId, useState, type ChangeEvent, type SelectHTMLAttributes } from "react";
+import { UI } from "@/i18n/ui";
+import { useLang } from "@/i18n/LangContext";
 import { FieldError } from "./FieldError";
 
 type Props = SelectHTMLAttributes<HTMLSelectElement> & {
@@ -14,7 +16,8 @@ type Props = SelectHTMLAttributes<HTMLSelectElement> & {
 };
 
 /** Вибір зі списку (звичайний select: добре працює на телефоні й з клавіатури). */
-export function Select({ label, options, placeholder = "Оберіть", hint, error, onPaper, className, id, onChange, defaultValue, ...rest }: Props) {
+export function Select({ label, options, placeholder, hint, error, onPaper, className, id, onChange, defaultValue, ...rest }: Props) {
+  const t = UI[useLang()];
   const auto = useId();
   const fieldId = id ?? auto;
   const noteId = error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined;
@@ -52,7 +55,7 @@ export function Select({ label, options, placeholder = "Оберіть", hint, e
           ].join(" ")}
           {...rest}
         >
-          <option value="">{placeholder}</option>
+          <option value="">{placeholder ?? t.selectPlaceholder}</option>
           {options.map((o) => (
             <option key={o} value={o}>
               {o}

@@ -1,7 +1,8 @@
 "use server";
 
 import { Resend } from "resend";
-import { COPY, readValues, validateBooking, TRAP_FIELD, type BookingState } from "@/lib/booking";
+import { isLang, type Lang } from "@/i18n";
+import { COPY_BY_LANG, readValues, validateBooking, TRAP_FIELD, type BookingState } from "@/lib/booking";
 
 /** Прибирає переноси рядків: захист від підміни заголовків листа. */
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ");
@@ -17,8 +18,11 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
   const trap = formData.get(TRAP_FIELD);
   if (typeof trap === "string" && trap !== "") return { status: "success" };
 
+  const rawLang = formData.get("lang");
+  const lang: Lang = typeof rawLang === "string" && isLang(rawLang) ? rawLang : "uk";
+  const COPY = COPY_BY_LANG[lang];
   const values = readValues(formData);
-  const errors = validateBooking(values);
+  const errors = validateBooking(values, lang);
   if (Object.keys(errors).length > 0) return { status: "error", errors, values };
 
   const failed: BookingState = { status: "error", message: COPY.sendFailed, values };
@@ -36,6 +40,7 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
     }
 
     const lines = [
+      `Мова сайту: ${lang === "ru" ? "російська" : "українська"}`,
       `Напрям: ${values.direction}`,
       `Ім'я: ${values.name}`,
       `Пошта: ${values.email}`,

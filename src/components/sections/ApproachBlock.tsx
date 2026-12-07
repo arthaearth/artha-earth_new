@@ -3,16 +3,25 @@ import { SectionEdge } from "../decor/SectionEdge";
 import { Spiral } from "../decor/Spiral";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
-import { APPROACH as A, IDEAS as I } from "./approachText";
+import type { Lang } from "@/i18n";
+import { APPROACH_BY_LANG, IDEAS_BY_LANG } from "./approachText";
+
+const TEXT = {
+  uk: { eyebrow: "Мій підхід", title: "Знання як внутрішнє світло", steps: ["Запит", "Дослідження", "Розуміння"] },
+  ru: { eyebrow: "Мой подход", title: "Знание как внутренний свет", steps: ["Запрос", "Исследование", "Понимание"] },
+};
 
 const SECTION = "relative isolate flex min-h-view flex-col justify-center overflow-hidden px-gutter-sm pb-18 md:px-gutter-md md:pb-26 xl:px-gutter scroll-mt-header-compact";
 
 /** Блок «Мій підхід»: темний ліс, у стилі блоку консультацій: заголовок по центру, три обʼємні картки кроків, підсумок. */
-export function ApproachBlock() {
+export function ApproachBlock({ lang }: { lang: Lang }) {
+  const A = APPROACH_BY_LANG[lang];
+  const I = IDEAS_BY_LANG[lang];
+  const t = TEXT[lang];
   const steps = [
-    { n: "01", title: "Запит", text: A.person },
-    { n: "02", title: "Дослідження", text: A.explore },
-    { n: "03", title: "Розуміння", text: A.result },
+    { n: "01", title: t.steps[0], text: A.person },
+    { n: "02", title: t.steps[1], text: A.explore },
+    { n: "03", title: t.steps[2], text: A.result },
   ];
   return (
     <section id="approach" aria-labelledby="approach-title" className={[SECTION, "bg-canvas"].join(" ")}>
@@ -22,8 +31,8 @@ export function ApproachBlock() {
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
       <div className="w-full pt-8 md:pt-section-sm lg:pt-16">
-        <Text variant="eyebrow">Мій підхід</Text>
-        <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">Знання як внутрішнє світло</Text>
+        <Text variant="eyebrow">{t.eyebrow}</Text>
+        <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">{t.title}</Text>
         <Divider className="mt-6 max-w-56" />
         <div className="mt-8">
           <p className="font-display text-title font-medium italic text-accent">{I.light}</p>

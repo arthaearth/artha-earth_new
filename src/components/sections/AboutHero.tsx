@@ -4,10 +4,12 @@ import { SectionEdge } from "../decor/SectionEdge";
 import { Spiral } from "../decor/Spiral";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
-import { INTRO, INTRO_CLOSING, LEAD, PERSON } from "./aboutText";
+import type { Lang } from "@/i18n";
+import { ABOUT_BY_LANG } from "./aboutText";
 
 /** Сторінка «Про мене» на одному екрані: фото й текст, а після «Читати далі» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
-export function AboutHero({ open, onToggle, embedded = false, children }: { open: boolean; onToggle: () => void; embedded?: boolean; children?: ReactNode }) {
+export function AboutHero({ lang, open, onToggle, embedded = false, children }: { lang: Lang; open: boolean; onToggle: () => void; embedded?: boolean; children?: ReactNode }) {
+  const { INTRO, INTRO_CLOSING, LEAD, PERSON, UI } = ABOUT_BY_LANG[lang];
   return (
     <section
       id="about"
@@ -45,7 +47,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
           <div className="group relative aspect-3/4 w-full max-w-md overflow-hidden border-6 border-paper shadow-photo ring-1 ring-line/40">
             <Image
               src="/images/about-photo.jpg"
-              alt="Фото провідниці консультацій Artha & Earth"
+              alt={UI.photoAlt}
               fill
               priority
               sizes="(min-width: 1024px) 32vw, 100vw"
@@ -53,7 +55,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
             />
           </div>
           <figcaption className={["text-center font-semibold uppercase text-ink-on-paper text-etched", open ? "hidden md:block md:text-micro" : "text-caption-fluid whitespace-nowrap md:whitespace-normal md:text-caption"].join(" ")}>
-            Паломництво · Бадрінатх · Індія · червень 2026
+            {UI.caption}
           </figcaption>
         </figure>
 
@@ -67,7 +69,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
             <Divider onPaper className="mt-8 max-w-56" />
           </div>
           <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="font-medium md:mt-5">
-            Знання, прожиті на власному досвіді
+            {UI.heading}
           </Text>
           <Text variant="lead" onPaper className={["font-medium text-ink-on-paper", open ? "mt-4" : "mt-8"].join(" ")}>
             {LEAD}</Text>
@@ -91,7 +93,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
             onClick={onToggle}
             className="mt-6 inline-flex min-h-touch items-center gap-2 text-body-sm font-medium text-accent-deep underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
           >
-            {open ? "Згорнути" : "Читати далі"}
+            {open ? UI.less : UI.more}
             <svg aria-hidden="true" viewBox="0 0 12 8" className={["w-3 transition-transform", open ? "rotate-180" : ""].join(" ")} fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M1 1.5l5 5 5-5" />
             </svg>
