@@ -5,7 +5,7 @@ import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 import { APPROACH as A, IDEAS as I } from "./approachText";
 
-const SECTION = "relative isolate flex min-h-view flex-col justify-center overflow-hidden px-gutter-sm pb-14 md:px-gutter-md md:pb-26 xl:px-gutter scroll-mt-header-compact";
+const SECTION = "relative isolate flex min-h-view flex-col justify-center overflow-hidden px-gutter-sm pb-18 md:px-gutter-md md:pb-26 xl:px-gutter scroll-mt-header-compact";
 
 /** Блок «Мій підхід»: темний ліс, у стилі блоку консультацій: заголовок по центру, три обʼємні картки кроків, підсумок. */
 export function ApproachBlock() {

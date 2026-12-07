@@ -142,7 +142,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
       id="services"
       aria-labelledby="services-title"
       className={[
-        "relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-canvas px-gutter-sm pb-14 md:px-gutter-md md:pb-26 xl:px-gutter",
+        "relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-canvas px-gutter-sm pb-18 md:px-gutter-md md:pb-26 xl:px-gutter",
         embedded ? "scroll-mt-header-compact" : "pt-header",
       ].join(" ")}
     >
@@ -175,9 +175,14 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
             <li key={d.title} className={["flex md:col-span-1 lg:col-span-2"].join(" ")}>
               <article
                 className={[
-                  "card-glass relative flex w-full flex-col rounded-card p-6 shadow-card-emboss transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8",
+                  "card-glass relative isolate flex w-full flex-col rounded-card p-6 shadow-card-emboss transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8",
                 ].join(" ")}
               >
+                {/* на мобільній у кожній картці свої ялини внизу: скло лишається, ліс проступає крізь нього */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-card lg:hidden">
+                  <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-right-bottom opacity-70" />
+                  <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/10" />
+                </div>
                 <span aria-hidden="true" className="absolute right-5 top-5 font-display text-title italic text-line/60">
                   {String(i + 1).padStart(2, "0")}
                 </span>

@@ -23,7 +23,7 @@ export function ProcessBlock() {
     <section
       id="process"
       aria-labelledby="process-title"
-      className="relative isolate scroll-mt-header-compact overflow-hidden bg-paper px-gutter-sm pb-20 pt-10 md:px-gutter-md md:pb-26 md:pt-16 xl:px-gutter"
+      className="relative isolate scroll-mt-header-compact overflow-hidden bg-paper px-gutter-sm pb-18 pt-8 md:px-gutter-md md:pb-26 md:pt-16 xl:px-gutter"
     >
       {/* акварельні сосни на беж, як у «Про мене»: розчиняються до тексту */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">

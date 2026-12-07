@@ -30,7 +30,7 @@ export function AboutStory({ open }: { open: boolean }) {
         ))}
       </dl>
       <Divider className="my-8" />
-      <Text variant="quote" onPaper className="mx-auto max-w-lead text-center font-semibold">
+      <Text variant="quote" onPaper className="mx-auto max-w-lead text-balance text-center font-semibold">
         {QUOTE}
       </Text>
       <Divider className="my-8" />
