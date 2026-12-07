@@ -25,7 +25,7 @@ export function AboutStory({ open }: { open: boolean }) {
         {MILESTONES.map((m) => (
           <div key={m.year}>
             <dt className="font-display text-heading-sm text-accent-deep text-etched">{m.year}</dt>
-            <dd className="mt-1 text-body-sm text-ink-on-paper-soft text-etched">{m.text}</dd>
+            <dd className="mt-1 text-body-sm font-medium text-ink-on-paper text-etched md:text-body">{m.text}</dd>
           </div>
         ))}
       </dl>
@@ -38,7 +38,7 @@ export function AboutStory({ open }: { open: boolean }) {
         {BLOCKS.map((b) => (
           <div key={b.title}>
             <h3 className="font-display text-title font-medium italic heading-letterpress">{b.title}</h3>
-            <p className="mt-2 text-body-sm text-ink-on-paper-soft text-etched">{SUMMARIES[b.title]}</p>
+            <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched md:text-body">{SUMMARIES[b.title]}</p>
             <details className="group mt-3">
               <summary className="inline-flex min-h-touch cursor-pointer list-none items-center gap-2 text-body-sm font-medium text-accent-deep underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep">
                 Читати повністю
@@ -48,7 +48,7 @@ export function AboutStory({ open }: { open: boolean }) {
                 {b.paragraphs
                   .filter((p) => p !== QUOTE)
                   .map((p) => (
-                    <p key={p} className="text-body-sm text-ink-on-paper-soft text-etched">
+                    <p key={p} className="text-body-sm font-medium text-ink-on-paper text-etched md:text-body">
                       {withEmphasis(p)}
                     </p>
                   ))}

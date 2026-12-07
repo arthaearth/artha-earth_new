@@ -16,7 +16,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
     >
       {/* акварельні сосни фоном: найвиразніші зліва, до тексту справа розчиняються в беж */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className={["object-cover object-left-bottom mix-blend-multiply sepia saturate-300 brightness-150 transition-opacity duration-700", open ? "opacity-20 lg:opacity-25" : "opacity-20 lg:opacity-40"].join(" ")} />
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className={["object-cover object-left-bottom mix-blend-multiply sepia saturate-300 brightness-150 transition-opacity duration-700", open ? "opacity-15 lg:opacity-20" : "opacity-15 lg:opacity-30"].join(" ")} />
         <div className="absolute inset-0 bg-linear-to-l from-paper via-paper/75 via-45% to-paper/0" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-20% to-paper/0 to-60%" />
       </div>
@@ -32,7 +32,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
             {PERSON.eyebrow}
           </Text>
           <p className="mt-4 font-display text-heading-sm font-medium heading-letterpress">{PERSON.name}</p>
-          <p className="mt-2 text-body-sm text-ink-on-paper-soft text-etched">{PERSON.role}</p>
+          <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched">{PERSON.role}</p>
           <Divider onPaper className="mt-8 max-w-56" />
         </div>
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
@@ -52,7 +52,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>
-          <figcaption className={["text-center text-micro font-medium uppercase text-ink-on-paper text-etched", open ? "hidden md:block" : ""].join(" ")}>
+          <figcaption className={["text-center text-caption font-semibold uppercase text-ink-on-paper text-etched", open ? "hidden md:block" : ""].join(" ")}>
             Паломництво · Бадрінатх · Індія · червень 2026
           </figcaption>
         </figure>
@@ -63,17 +63,17 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
               {PERSON.eyebrow}
             </Text>
             <p className="mt-4 font-display text-heading-sm font-medium heading-letterpress">{PERSON.name}</p>
-            <p className="mt-2 text-body-sm text-ink-on-paper-soft text-etched">{PERSON.role}</p>
+            <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched">{PERSON.role}</p>
             <Divider onPaper className="mt-8 max-w-56" />
           </div>
-          <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="md:mt-5">
+          <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="font-medium md:mt-5">
             Знання, прожиті на власному досвіді
           </Text>
-          <Text variant="lead" onPaper className={open ? "mt-4" : "mt-8"}>
+          <Text variant="lead" onPaper className={["font-medium text-ink-on-paper", open ? "mt-4" : "mt-8"].join(" ")}>
             {LEAD}</Text>
           <div className="mt-4 grid gap-3">
             {INTRO.map((t) => (
-              <Text key={t} variant="body" onPaper className="text-ink-on-paper-soft text-etched">
+              <Text key={t} variant="body" onPaper className="font-medium text-ink-on-paper">
                 {t}
               </Text>
             ))}
