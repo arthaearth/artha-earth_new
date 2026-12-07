@@ -6,15 +6,12 @@ import { AboutHero } from "./AboutHero";
 import { AboutStory } from "./AboutStory";
 import type { Lang } from "@/i18n";
 
-/** Блок «Про мене»: перший екран і історія, що розгортається кнопкою «Читати далі». Коли блок повністю покидає екран, історія сама згортається. */
+/** Блок «Про мене»: перший екран і історія, що розгортається кнопкою «Дізнатися більше». Коли блок повністю покидає екран, історія сама згортається. */
 export function AboutContent({ lang, embedded = false }: { lang: Lang; embedded?: boolean }) {
   const [open, setOpen] = useState(false);
-  // окрема сторінка /about показує всю історію одразу, без «Читати далі»
-  const expanded = !embedded;
 
   // після оновлення сторінки (і повернення з кешу браузера) усе в згорнутому стані:
   useEffect(() => {
-    if (expanded) return;
     const collapse = () => {
       setOpen(false);
     };
@@ -22,7 +19,7 @@ export function AboutContent({ lang, embedded = false }: { lang: Lang; embedded?
     const onShow = (e: PageTransitionEvent) => e.persisted && collapse();
     window.addEventListener("pageshow", onShow);
     return () => window.removeEventListener("pageshow", onShow);
-  }, [expanded]);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -42,8 +39,8 @@ export function AboutContent({ lang, embedded = false }: { lang: Lang; embedded?
   }, [open]);
 
   return (
-    <AboutHero lang={lang} embedded={embedded} expanded={expanded} open={open} onToggle={() => setOpen((v) => !v)}>
-      <AboutStory lang={lang} open={open || expanded} />
+    <AboutHero lang={lang} embedded={embedded} open={open} onToggle={() => setOpen((v) => !v)}>
+      <AboutStory lang={lang} open={open} />
     </AboutHero>
   );
 }
