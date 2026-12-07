@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SectionEdge } from "../decor/SectionEdge";
 import { Button } from "../ui/Button";
+import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 
 /** Кроки: заявка, зв’язок, підготовка, консультація. Тексти авторські. */
@@ -34,11 +35,11 @@ export function ProcessBlock() {
       <div>
         <Text variant="eyebrow" onPaper>Консультація</Text>
         <Text variant="heading" as="h2" onPaper id="process-title" className="mt-3">Як проходить консультація</Text>
-        <span aria-hidden="true" className="mt-6 block h-px w-full max-w-40 bg-linear-to-r from-line-deep via-line-deep/60 to-transparent" />
+        <Divider onPaper className="mt-6 max-w-56" />
         <ol className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {STEPS.map((s) => (
             <li key={s.n}>
-              <span aria-hidden="true" className="block h-px w-full bg-linear-to-r from-transparent via-line-deep to-transparent" />
+              <Divider onPaper />
               <span className="mt-5 block font-display text-heading-sm italic text-accent-deep text-etched">{s.n}</span>
               <h3 className="mt-2 font-display text-title font-medium italic heading-letterpress">{s.title}</h3>
               <p className="mt-3 text-body-sm text-ink-on-paper text-etched md:text-body">{s.text}</p>
