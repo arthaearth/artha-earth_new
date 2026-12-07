@@ -25,5 +25,5 @@ export const Heading: Story = { args: { variant: "heading", children: "Жити 
 export const Title: Story = { args: { variant: "title", children: "Стосунки" } };
 export const Lead: Story = { args: { variant: "lead", children: "Зрозумійте причини життєвих обставин. Відкрийте власні ресурси." } };
 export const Body: Story = { args: { variant: "body", children: "Індивідуальні консультації з Астрології, ведичної нумерології, Васту та Аюрведи." } };
-export const Quote: Story = { args: { variant: "quote", children: "Не просто практикувати йогу. Жити в йозі." } };
+export const Quote: Story = { args: { variant: "quote", children: "Не просто практикувати йогу. Жити в йозі. Бути світлом для себе і інших." } };
 export const Caption: Story = { args: { variant: "caption", children: "Понад 15 років вивчення ведичних наук" } };

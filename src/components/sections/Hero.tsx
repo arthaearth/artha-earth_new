@@ -69,7 +69,7 @@ export function Hero() {
         <Text variant="body" className="mt-2.5 max-w-sub">
           Індивідуальні консультації з Астрології (Джйотіш), ведичної нумерології, Васту та Аюрведи.
         </Text>
-        <Text variant="quote" className="mt-6">Не просто практикувати йогу. Жити в йозі.</Text>
+        <Text variant="quote" className="mt-6">Не просто практикувати йогу. Жити в йозі. <span className="block">Бути світлом для себе і інших.</span></Text>
         <div className="mt-10 flex flex-wrap items-center gap-4 md:gap-9">
           <Button href="#booking" withArrow>Записатися на консультацію</Button>
           <Button href="#approach" variant="outline">Мій підхід</Button>
