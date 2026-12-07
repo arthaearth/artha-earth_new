@@ -56,7 +56,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
           <p className="text-body-sm text-ink-on-paper-soft text-etched">{PERSON.role}</p>
           <Divider onPaper className="mt-6 max-w-56" />
           <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="mt-5">
-            Знання, прожиті на власному досвіді.
+            Знання, прожиті на власному досвіді
           </Text>
           <Text variant="lead" onPaper className={open ? "mt-4" : "mt-8"}>
             {LEAD}</Text>

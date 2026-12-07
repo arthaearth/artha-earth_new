@@ -33,8 +33,7 @@ export function ProcessBlock() {
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-15% to-paper/0 to-45%" />
       </div>
       <div>
-        <Text variant="eyebrow" onPaper>Консультація</Text>
-        <Text variant="heading" as="h2" onPaper id="process-title" className="mt-3">Як проходить консультація</Text>
+        <Text variant="heading" as="h2" onPaper id="process-title">Як проходить консультація</Text>
         <ol className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {STEPS.map((s) => (
             <li key={s.n}>
