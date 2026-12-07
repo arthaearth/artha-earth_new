@@ -63,7 +63,7 @@ export function Hero() {
         <Text variant="eyebrow">Давні ведичні знання для сучасного життя</Text>
         <Text variant="display" className="mb-6 mt-5">«Сила в спокої»</Text>
         <Text variant="lead" className="max-w-lead">
-          Пізнайте свою природу. Відкрийте власні ресурси. Знайдіть ясність у
+          Зрозумійте причини життєвих обставин. Відкрийте власні ресурси. Знайдіть ясність у
           прийнятті важливих життєвих рішень.
         </Text>
         <Text variant="body" className="mt-2.5 max-w-sub">
@@ -83,7 +83,7 @@ export function Hero() {
           <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <span className="whitespace-nowrap text-caption-fluid font-medium uppercase text-warm md:text-caption">
-          Понад 10 років вивчення ведичних наук
+          Понад 15 років вивчення ведичних наук
         </span>
         <ul className="lg:col-start-2 flex flex-nowrap gap-list whitespace-nowrap text-caption-fluid font-medium uppercase text-warm md:text-caption">
           {DIRECTIONS.map((d, i) => (
