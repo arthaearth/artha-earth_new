@@ -15,28 +15,28 @@ export function ApproachBlock() {
   return (
     <section id="approach" aria-labelledby="approach-title" className={[SECTION, "bg-canvas"].join(" ")}>
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60" />
-        <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
-        <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-80" />
+        <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/45 to-canvas/55" />
+        <div className="absolute inset-0 bg-linear-to-r from-canvas/55 via-transparent to-canvas/55" />
       </div>
       <div className="w-full pt-section-sm lg:pt-16">
         <Text variant="eyebrow">Мій підхід</Text>
         <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">Знання як внутрішнє світло</Text>
         <div className="mt-6 space-y-6">
-          <p className="font-display text-title font-semibold italic text-accent-bright text-lift">{I.light}</p>
-          <Text variant="lead">{A.lead}</Text>
-          <Text variant="lead">{A.remember}</Text>
-          <Text variant="lead">{A.value}</Text>
+          <p className="font-display text-title font-semibold italic text-gold-emboss">{I.light}</p>
+          <p className="max-w-hero text-lead-sm text-warm">{A.lead}</p>
+          <p className="max-w-hero text-lead-sm text-warm">{A.remember}</p>
+          <p className="max-w-hero text-lead-sm text-warm">{A.value}</p>
         </div>
       </div>
       <ol className="mt-10 grid w-full gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
         {steps.map((s) => (
           <li key={s.n} className="flex">
-            <article className="card-emboss relative flex w-full flex-col rounded-card p-6 shadow-card-emboss md:p-8">
+            <article className="card-glass relative flex w-full flex-col rounded-card p-6 shadow-card-emboss md:p-8">
               <span aria-hidden="true" className="absolute right-5 top-5 font-display text-title italic text-line/60">{s.n}</span>
               <h3 className="heading-emboss font-display text-title font-medium italic">{s.title}</h3>
               <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line/60" />
-              <p className="mt-5 text-body-sm text-ink-soft md:text-body">{s.text}</p>
+              <p className="mt-5 text-body-sm text-ink-soft text-lift md:text-body">{s.text}</p>
             </article>
           </li>
         ))}
