@@ -39,10 +39,10 @@ const sizes: Record<Size, string> = {
   md: "min-h-control px-5 py-2 text-button md:px-6 md:py-0",
   sm: "min-h-touch px-4.5 py-3 text-button-sm",
 };
-// зі стрілкою: поля з обох боків однакові, стрілка стоїть окремо, тож підпис лишається точно посередині
+// зі стрілкою: підпис центрується між лівим краєм і стрілкою (правий відступ = лівий + місце під стрілку)
 const sizesArrow: Record<Size, string> = {
-  md: "relative min-h-control px-12 py-2 text-button md:px-14 md:py-0",
-  sm: "relative min-h-touch px-10 py-3 text-button-sm",
+  md: "relative min-h-control pl-5 pr-13.5 py-2 text-button md:pl-6 md:pr-15.5 md:py-0",
+  sm: "relative min-h-touch pl-4.5 pr-12.5 py-3 text-button-sm",
 };
 const arrowPos: Record<Size, string> = {
   md: "right-4 md:right-5",
