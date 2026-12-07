@@ -8,7 +8,7 @@ import type { Lang } from "@/i18n";
 import { ABOUT_BY_LANG } from "./aboutText";
 
 /** Сторінка «Про мене» на одному екрані: фото й текст, а після «Читати далі» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
-export function AboutHero({ lang, open, onToggle, embedded = false, expanded = false, children }: { lang: Lang; open: boolean; onToggle: () => void; embedded?: boolean; expanded?: boolean; children?: ReactNode }) {
+export function AboutHero({ lang, open, onToggle, embedded = false, expanded = false, moreHref, children }: { lang: Lang; open: boolean; onToggle: () => void; embedded?: boolean; expanded?: boolean; /** Адреса сторінки «Про мене»: замість «Читати далі» стоїть посилання «Більше про мене». */ moreHref?: string; children?: ReactNode }) {
   const { INTRO, INTRO_CLOSING, LEAD, PERSON, UI } = ABOUT_BY_LANG[lang];
   return (
     <section
@@ -86,7 +86,16 @@ export function AboutHero({ lang, open, onToggle, embedded = false, expanded = f
             {INTRO_CLOSING.join(" ")}
           </Text>
           {/* «Читати далі» поруч із текстом: тиха кнопка-посилання, розгортає історію нижче */}
-          {!expanded && (
+          {moreHref && (
+            <a
+              href={moreHref}
+              className="mt-6 inline-flex min-h-touch items-center gap-2 text-body-sm font-semibold text-accent-deep hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
+            >
+              <span className="underline underline-offset-4">{UI.shortLink}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
+          {!expanded && !moreHref && (
           <button
             type="button"
             aria-expanded={open}
