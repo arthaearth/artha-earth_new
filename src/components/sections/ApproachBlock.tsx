@@ -25,6 +25,8 @@ export function ApproachBlock() {
         <div className="mt-6 space-y-6">
           <p className="font-display text-title font-medium italic text-accent">{I.light}</p>
           <Text variant="lead">{A.lead}</Text>
+          <Text variant="lead">{A.remember}</Text>
+          <Text variant="lead">{A.value}</Text>
         </div>
       </div>
       <ol className="mt-10 grid w-full gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
@@ -39,7 +41,6 @@ export function ApproachBlock() {
           </li>
         ))}
       </ol>
-      <Text variant="lead" className="mt-10 w-full lg:mt-12">{A.closing}</Text>
       <SectionEdge to="paper" />
     </section>
   );
