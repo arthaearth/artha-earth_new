@@ -38,9 +38,17 @@ export function AboutContent({ lang, embedded = false }: { lang: Lang; embedded?
     return () => io.disconnect();
   }, [open]);
 
+  // «Згорнути» внизу історії згортаємо й повертаємо до початку блоку
+  const closeAndTop = () => {
+    flushSync(() => setOpen(false));
+    const el = document.getElementById("about");
+    if (embedded && el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0), behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
   return (
     <AboutHero lang={lang} embedded={embedded} open={open} onToggle={() => setOpen((v) => !v)}>
-      <AboutStory lang={lang} open={open} />
+      <AboutStory lang={lang} open={open} onClose={closeAndTop} />
     </AboutHero>
   );
 }

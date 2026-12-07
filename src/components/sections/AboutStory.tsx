@@ -17,7 +17,7 @@ function withEmphasis(text: string) {
 }
 
 /** Історія: віхи, ключова цитата і три блоки з коротким описом і повним текстом. Лежить усередині першого екрану. */
-export function AboutStory({ lang, open }: { lang: Lang; open: boolean }) {
+export function AboutStory({ lang, open, onClose }: { lang: Lang; open: boolean; onClose?: () => void }) {
   const { BLOCKS, MILESTONES, QUOTE, SUMMARIES, UI } = ABOUT_BY_LANG[lang];
   return (
     <div id="story-content" hidden={!open} className="pb-8 lg:pb-0">
@@ -58,6 +58,20 @@ export function AboutStory({ lang, open }: { lang: Lang; open: boolean }) {
           </div>
         ))}
       </div>
+      {onClose && (
+        <button
+          type="button"
+          onClick={onClose}
+          aria-controls="story-content"
+          aria-expanded={open}
+          className="mt-8 inline-flex min-h-touch items-center gap-2 text-body font-semibold text-accent-deep transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
+        >
+          <span className="underline underline-offset-8">{UI.less}</span>
+          <svg aria-hidden="true" viewBox="0 0 12 8" className="w-3 rotate-180" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M1 1.5 6 6.5l5-5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      )}
     </div>
   );
 }
