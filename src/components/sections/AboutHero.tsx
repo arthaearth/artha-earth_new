@@ -81,11 +81,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
           {/* завершальна думка окремо: лінія зверху, курсив без рамки */}
           <Divider onPaper className="mt-6 max-w-56" />
           <Text variant="quote" onPaper className="mt-5 font-semibold">
-            {INTRO_CLOSING.map((t) => (
-              <span key={t} className="block">
-                {t}
-              </span>
-            ))}
+            {INTRO_CLOSING.join(" ")}
           </Text>
           {/* «Читати далі» поруч із текстом: тиха кнопка-посилання, розгортає історію нижче */}
           <button
