@@ -47,7 +47,7 @@ export function ContactChannels({ lang }: { lang: Lang }) {
         <Divider className="mt-6 max-w-56" />
         <Text variant="body" className="mt-6 max-w-sub">{t.lead}</Text>
 
-        <div className="mt-8 flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-6">
+        <div className="mt-8 flex flex-col items-start gap-4 md:flex-row md:items-baseline md:gap-6">
           <a
             href={`mailto:${CONTACTS.email}`}
             className="inline-flex min-h-touch items-center font-display text-title italic text-accent-soft underline underline-offset-8 transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
