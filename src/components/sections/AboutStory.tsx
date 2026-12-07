@@ -36,20 +36,25 @@ export function AboutStory({ lang, open }: { lang: Lang; open: boolean }) {
         {QUOTE}
       </Text>
       <Divider className="my-8" />
-      <div className="grid gap-8 lg:grid-cols-3 lg:gap-10 xl:gap-12">
-        {BLOCKS.map((b, bi) => (
-          <div key={b.title}>
-            <h3 className="font-display text-title font-medium italic heading-letterpress">{b.title}</h3>
-            <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched md:text-body">{SUMMARIES[bi]}</p>
-            <div className="mt-4 grid gap-3">
-              {b.paragraphs
-                .filter((p) => p !== QUOTE)
-                .map((p) => (
-                  <p key={p} className="text-body-sm font-medium text-ink-on-paper text-etched md:text-body">
-                    {withEmphasis(p)}
-                  </p>
-                ))}
-            </div>
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-16 xl:gap-x-24">
+        {/* дві колонки: «Знання» й «Два виміри» одне під одним, довгий «Artha & Earth» справа — висоти колонок майже збігаються */}
+        {[BLOCKS.slice(0, 2), BLOCKS.slice(2)].map((col, ci) => (
+          <div key={ci} className="grid content-start gap-8 lg:gap-10">
+            {col.map((b) => (
+              <div key={b.title}>
+                <h3 className="font-display text-title font-medium italic heading-letterpress">{b.title}</h3>
+                <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched md:text-body">{SUMMARIES[BLOCKS.indexOf(b)]}</p>
+                <div className="mt-4 grid gap-3">
+                  {b.paragraphs
+                    .filter((p) => p !== QUOTE)
+                    .map((p) => (
+                      <p key={p} className="text-body-sm font-medium text-ink-on-paper text-etched md:text-body">
+                        {withEmphasis(p)}
+                      </p>
+                    ))}
+                </div>
+              </div>
+            ))}
           </div>
         ))}
       </div>
