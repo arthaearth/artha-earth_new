@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { SectionEdge } from "../decor/SectionEdge";
 import { Spiral } from "../decor/Spiral";
-import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 import type { Lang } from "@/i18n";
@@ -91,7 +90,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, expanded = f
           <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="font-medium md:mt-5">
             {UI.heading}
           </Text>
-          <Text variant="lead" onPaper className={["font-medium text-ink-on-paper", open ? "mt-4" : "mt-8"].join(" ")}>
+          <Text variant="lead" onPaper className={["font-medium text-ink-on-paper", open ? "mt-4" : "mt-5"].join(" ")}>
             {LEAD}</Text>
           <div className="mt-4 grid gap-3">
             {INTRO.map((t) => (
@@ -107,21 +106,18 @@ export function AboutHero({ lang, open, onToggle, embedded = false, expanded = f
           </Text>
           {/* «Читати далі» поруч із текстом: тиха кнопка-посилання, розгортає історію нижче */}
           {!expanded && (
-          <Button
+          <button
             type="button"
-            variant="outline"
-            size="sm"
-            onPaper
             aria-expanded={open}
             aria-controls="story-content"
             onClick={toggle}
-            className="mt-6 gap-2"
+            className="mt-3 inline-flex min-h-touch items-center gap-2 text-body font-semibold text-accent-deep hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
           >
-            {open ? UI.less : UI.more}
+            <span className="underline underline-offset-4">{open ? UI.less : UI.more}</span>
             <svg aria-hidden="true" viewBox="0 0 12 8" className={["w-3 transition-transform", open ? "rotate-180" : ""].join(" ")} fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M1 1.5l5 5 5-5" />
             </svg>
-          </Button>
+          </button>
           )}
         </div>
       </div>
