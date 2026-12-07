@@ -37,7 +37,7 @@ export function BookingBlock({ action }: { action: BookingAction }) {
               <div key={p.name}>
                 <dt className="text-caption font-medium uppercase text-accent-deep text-etched">{p.name}</dt>
                 <dd className="mt-1 font-display text-title text-ink-on-paper text-etched">{p.price}</dd>
-                <dd className="text-body-sm text-ink-on-paper-soft text-etched">{p.note}</dd>
+                <dd className="text-body-sm font-medium text-ink-on-paper text-etched">{p.note}</dd>
               </div>
             ))}
           </dl>

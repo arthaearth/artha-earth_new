@@ -6,10 +6,10 @@ const variants = {
   display: { tag: "h1", size: "font-display text-display-sm italic tracking-display md:text-display", dark: "heading-emboss", paper: "heading-letterpress" },
   heading: { tag: "h2", size: "font-display text-heading-sm font-normal italic tracking-display md:text-heading", dark: "heading-emboss", paper: "heading-letterpress" },
   title: { tag: "h3", size: "font-display text-title font-medium italic", dark: "heading-emboss", paper: "heading-letterpress" },
-  lead: { tag: "p", size: "text-lead-sm md:text-lead", dark: "text-warm", paper: "text-ink-on-paper-soft text-etched" },
-  body: { tag: "p", size: "text-body-sm md:text-body", dark: "text-ink-muted text-lift", paper: "text-ink-on-paper-soft text-etched" },
+  lead: { tag: "p", size: "text-lead-sm md:text-lead", dark: "text-warm", paper: "font-medium text-ink-on-paper text-etched" },
+  body: { tag: "p", size: "text-body-sm md:text-body", dark: "text-ink-muted text-lift", paper: "font-medium text-ink-on-paper text-etched" },
   quote: { tag: "p", size: "font-display text-quote font-medium italic", dark: "text-accent", paper: "text-accent-deep text-etched" },
-  caption: { tag: "p", size: "text-caption font-medium uppercase", dark: "text-warm", paper: "text-ink-on-paper-soft text-etched" },
+  caption: { tag: "p", size: "text-caption font-medium uppercase", dark: "text-warm", paper: "text-ink-on-paper text-etched" },
 } as const;
 
 export type TextVariant = keyof typeof variants;

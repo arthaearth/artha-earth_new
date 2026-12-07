@@ -20,7 +20,7 @@ export function Textarea({ label, hint, error, onPaper, className, id, ...rest }
     : onPaper ? "border-ink-on-paper-muted" : "border-ink-muted";
   return (
     <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}>
-      <label htmlFor={fieldId} className={["text-caption font-medium uppercase", onPaper ? "text-ink-on-paper-soft" : "text-ink-soft"].join(" ")}>
+      <label htmlFor={fieldId} className={["text-caption font-medium uppercase", onPaper ? "text-ink-on-paper" : "text-ink-soft"].join(" ")}>
         {label}
       </label>
       <textarea
