@@ -35,6 +35,7 @@ export function ApproachBlock() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 font-display text-title font-medium italic text-accent">{A.shine}</p>
         </div>
       </div>
       <ol className="mt-10 grid w-full gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
