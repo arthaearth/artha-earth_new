@@ -80,7 +80,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
           </div>
           {/* завершальна думка окремо: лінія зверху, курсив без рамки */}
           <Divider onPaper className="mt-6 max-w-56" />
-          <Text variant="quote" onPaper className="mt-5">
+          <Text variant="quote" onPaper className="mt-5 font-semibold">
             {INTRO_CLOSING.map((t) => (
               <span key={t} className="block">
                 {t}
