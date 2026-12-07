@@ -52,7 +52,7 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>
-          <figcaption className={["text-center text-caption font-semibold uppercase text-ink-on-paper text-etched", open ? "hidden md:block" : ""].join(" ")}>
+          <figcaption className={["text-center text-caption-fluid font-semibold uppercase whitespace-nowrap text-ink-on-paper text-etched md:text-caption", open ? "hidden md:block" : ""].join(" ")}>
             Паломництво · Бадрінатх · Індія · червень 2026
           </figcaption>
         </figure>
