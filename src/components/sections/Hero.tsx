@@ -41,9 +41,9 @@ export function Hero() {
       <div aria-hidden="true" className="absolute inset-0 bg-canvas-deep/50 md:hidden" />
 
       <Image src="/images/light-rays.png" alt="" width={1254} height={1254} priority
-        className={`${rays} -right-1/25 -top-3/50 w-2/5 max-w-145 origin-rays animate-rays-1-sm md:animate-rays-1`} />
+        className={`${rays} hidden md:block -right-1/25 -top-3/50 w-2/5 max-w-145 origin-rays animate-rays-1-sm md:animate-rays-1`} />
       <Image src="/images/light-rays.png" alt="" width={1254} height={1254} aria-hidden
-        className={`${rays} right-3/100 -top-9/100 w-3/10 opacity-10 blur-xs animate-rays-2-sm md:animate-rays-2`} />
+        className={`${rays} hidden md:block right-3/100 -top-9/100 w-3/10 opacity-10 blur-xs animate-rays-2-sm md:animate-rays-2`} />
 
       <div aria-hidden="true" className="pointer-events-none absolute -right-30 top-yantra-top aspect-yantra w-yantra opacity-15 lg:opacity-30 xl:yantra-offset-left xl:right-auto xl:opacity-60">
         <div className="absolute inset-0 origin-yantra animate-orbit-cw motion-reduce:animate-none">
@@ -73,7 +73,7 @@ export function Hero() {
         <Text variant="quote" className="mt-8">Не просто практикувати йогу. Жити в йозі. <span className="block">Бути світлом для себе і інших.</span></Text>
         <div className="mt-10 flex flex-wrap items-center gap-4 md:gap-9">
           <Button href="#booking" withArrow className="w-full md:w-auto">Записатися на консультацію</Button>
-          <Button href="#approach" variant="outline" className="w-full md:w-auto">Мій підхід</Button>
+          <Button href="#approach" variant="outline">Мій підхід</Button>
         </div>
       </div>
 
