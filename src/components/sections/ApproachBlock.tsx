@@ -24,9 +24,9 @@ export function ApproachBlock() {
         <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">Знання як внутрішнє світло</Text>
         <div className="mt-6 space-y-6">
           <p className="font-display text-title font-medium italic text-accent">{I.light}</p>
-          <p className="max-w-hero text-lead-sm text-warm">{A.lead}</p>
-          <p className="max-w-hero text-lead-sm text-warm">{A.remember}</p>
-          <p className="max-w-hero text-lead-sm text-warm">{A.value}</p>
+          <p className="w-full text-lead-sm text-warm">{A.lead}</p>
+          <p className="w-full text-lead-sm text-warm">{A.remember}</p>
+          <p className="w-full text-lead-sm text-warm">{A.value}</p>
         </div>
       </div>
       <ol className="mt-10 grid w-full gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
@@ -35,7 +35,7 @@ export function ApproachBlock() {
             <article className="card-glass relative flex w-full flex-col rounded-card p-6 shadow-card-emboss md:p-8">
               <span aria-hidden="true" className="absolute right-5 top-5 font-display text-title italic text-line/60">{s.n}</span>
               <h3 className="heading-emboss font-display text-title font-medium italic">{s.title}</h3>
-              <span aria-hidden="true" className="mt-4 block h-px w-12 bg-line/60" />
+              <span aria-hidden="true" className="mt-4 block h-px w-16 bg-linear-to-r from-line to-transparent" />
               <p className="mt-5 text-body-sm text-ink-soft text-lift md:text-body">{s.text}</p>
             </article>
           </li>
