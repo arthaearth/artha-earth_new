@@ -66,9 +66,9 @@ export function BookingBlock({ lang, action }: { lang: Lang; action: BookingActi
         {t.other}{" "}
         <a
           href={localePath(lang, "/contact")}
-          className="font-semibold text-accent-deep underline underline-offset-4 hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
+          className="font-semibold text-accent-deep hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
         >
-          {t.all} →
+          <span className="underline underline-offset-4">{t.all}</span> <span aria-hidden="true">→</span>
         </a>
       </p>
     </Section>

@@ -35,9 +35,9 @@ export function ContactsBlock({ lang }: { lang: Lang }) {
       </div>
       <a
         href={localePath(lang, "/contact")}
-        className="mt-8 inline-flex min-h-touch items-center gap-2 text-body-sm font-semibold text-accent-soft underline underline-offset-4 hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
+        className="mt-8 inline-flex min-h-touch items-center gap-2 text-body-sm font-semibold text-accent-soft hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
       >
-        {t.all}
+        <span className="underline underline-offset-4">{t.all}</span>
         <span aria-hidden="true">→</span>
       </a>
       <Logo href="#top" className="mx-auto mt-12" />

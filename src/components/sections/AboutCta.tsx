@@ -14,9 +14,9 @@ export function AboutCta({ lang }: { lang: Lang }) {
       <Divider className="absolute inset-x-0 top-0" />
       <a
         href={localePath(lang, "/contact")}
-        className="inline-flex min-h-touch items-center gap-2 text-body font-medium text-accent-soft underline underline-offset-8 transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
+        className="inline-flex min-h-touch items-center gap-2 text-body font-medium text-accent-soft transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
       >
-        {t.cta}
+        <span className="underline underline-offset-8">{t.cta}</span>
         <span aria-hidden="true">→</span>
       </a>
     </section>

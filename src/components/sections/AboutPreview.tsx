@@ -33,9 +33,9 @@ export function AboutPreview({ lang }: { lang: Lang }) {
           </div>
           <a
             href={localePath(lang, "/about")}
-            className="mt-6 inline-flex min-h-touch items-center gap-2 text-body-sm font-semibold text-accent-deep underline underline-offset-4 hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
+            className="mt-6 inline-flex min-h-touch items-center gap-2 text-body-sm font-semibold text-accent-deep hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
           >
-            {UI.shortLink}
+            <span className="underline underline-offset-4">{UI.shortLink}</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
