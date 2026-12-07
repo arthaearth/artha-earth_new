@@ -16,7 +16,7 @@ export function ContactForm({ lang, action }: { lang: Lang; action: BookingActio
     <Section id="contact-form" tone="paper" eyebrow={t.eyebrow} title={t.title}>
       {/* сосни справа: форма лежить зліва, ліс проступає в порожній частині блоку й розчиняється до форми */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-right-bottom opacity-25 mix-blend-multiply sepia saturate-300 brightness-150 lg:opacity-70" />
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-right-bottom opacity-15 mix-blend-multiply sepia saturate-300 brightness-150 lg:opacity-35" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 to-paper/50 lg:bg-linear-to-r lg:from-paper lg:via-paper/85 lg:via-45% lg:to-paper/0" />
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/60 via-15% to-paper/0 to-40%" />
       </div>
