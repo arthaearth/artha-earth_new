@@ -4,7 +4,7 @@ import "../globals.css";
 import { LangProvider } from "@/i18n/LangContext";
 
 export const metadata: Metadata = {
-  title: "Artha & Earth — Сила в спокойствии",
+  title: "Artha & Earth — Сила в покое",
   description: "Индивидуальные консультации по Джйотиш, ведической нумерологии, Васту и Аюрведе.",
 };
 
