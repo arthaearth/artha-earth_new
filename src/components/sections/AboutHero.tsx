@@ -54,8 +54,8 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
           </Text>
           <p className="mt-2 font-display text-heading-sm font-medium heading-letterpress">{PERSON.name}</p>
           <p className="text-body-sm text-ink-on-paper-soft text-etched">{PERSON.role}</p>
-          <Divider onPaper className="mt-4 max-w-56" />
-          <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="mt-6">
+          <Divider onPaper className="mt-6 max-w-56" />
+          <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="mt-8">
             Знання, прожиті на власному досвіді.
           </Text>
           <Text variant="lead" onPaper className={open ? "mt-4" : "mt-8"}>
