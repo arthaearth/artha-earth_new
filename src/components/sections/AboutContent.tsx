@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { AboutHero } from "./AboutHero";
 import { AboutStory } from "./AboutStory";
-import { localePath, type Lang } from "@/i18n";
+import type { Lang } from "@/i18n";
 
 /** Блок «Про мене»: перший екран і історія, що розгортається кнопкою «Читати далі». Коли блок повністю покидає екран, історія сама згортається. */
 export function AboutContent({ lang, embedded = false }: { lang: Lang; embedded?: boolean }) {
@@ -49,8 +49,8 @@ export function AboutContent({ lang, embedded = false }: { lang: Lang; embedded?
   }, [open]);
 
   return (
-    <AboutHero lang={lang} embedded={embedded} expanded={expanded} moreHref={embedded ? localePath(lang, "/about") : undefined} open={open} onToggle={() => setOpen((v) => !v)}>
-      {!embedded && <AboutStory lang={lang} open={open || expanded} detailsOpen={expanded} />}
+    <AboutHero lang={lang} embedded={embedded} expanded={expanded} open={open} onToggle={() => setOpen((v) => !v)}>
+      <AboutStory lang={lang} open={open || expanded} detailsOpen={expanded} />
     </AboutHero>
   );
 }
