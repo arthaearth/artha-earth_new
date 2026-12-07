@@ -18,7 +18,7 @@ export function SiteFooter() {
   const t = TEXT[lang];
   const path = stripLang(usePathname());
   return (
-    <footer className="relative bg-canvas-deep px-gutter-sm pb-8 pt-10 md:px-gutter-md xl:px-gutter">
+    <footer className="relative bg-canvas-footer px-gutter-sm pb-8 pt-10 md:px-gutter-md xl:px-gutter">
       <Divider className="absolute inset-x-0 top-0" />
       <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <Logo href={localePath(lang)} />
