@@ -16,8 +16,8 @@ function withEmphasis(text: string) {
   );
 }
 
-/** Історія: віхи, ключова цитата і три блоки з коротким описом; повний текст розкривається в кожному. Лежить усередині першого екрану. */
-export function AboutStory({ lang, open, detailsOpen = false }: { lang: Lang; open: boolean; detailsOpen?: boolean }) {
+/** Історія: віхи, ключова цитата і три блоки з коротким описом і повним текстом. Лежить усередині першого екрану. */
+export function AboutStory({ lang, open }: { lang: Lang; open: boolean }) {
   const { BLOCKS, MILESTONES, QUOTE, SUMMARIES, UI } = ABOUT_BY_LANG[lang];
   return (
     <div id="story-content" hidden={!open} className="pb-8 lg:pb-0">
@@ -41,21 +41,15 @@ export function AboutStory({ lang, open, detailsOpen = false }: { lang: Lang; op
           <div key={b.title}>
             <h3 className="font-display text-title font-medium italic heading-letterpress">{b.title}</h3>
             <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched md:text-body">{SUMMARIES[bi]}</p>
-            <details className="group mt-3" open={detailsOpen || undefined}>
-              <summary className="inline-flex min-h-touch cursor-pointer list-none items-center gap-2 text-body-sm font-medium text-accent-deep underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep">
-                {UI.readFull}
-                <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
-              </summary>
-              <div className="mt-2 grid gap-3">
-                {b.paragraphs
-                  .filter((p) => p !== QUOTE)
-                  .map((p) => (
-                    <p key={p} className="text-body-sm font-medium text-ink-on-paper text-etched md:text-body">
-                      {withEmphasis(p)}
-                    </p>
-                  ))}
-              </div>
-            </details>
+            <div className="mt-4 grid gap-3">
+              {b.paragraphs
+                .filter((p) => p !== QUOTE)
+                .map((p) => (
+                  <p key={p} className="text-body-sm font-medium text-ink-on-paper text-etched md:text-body">
+                    {withEmphasis(p)}
+                  </p>
+                ))}
+            </div>
           </div>
         ))}
       </div>

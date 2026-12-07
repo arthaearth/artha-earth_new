@@ -12,24 +12,17 @@ export function AboutContent({ lang, embedded = false }: { lang: Lang; embedded?
   // окрема сторінка /about показує всю історію одразу, без «Читати далі»
   const expanded = !embedded;
 
-  // після оновлення сторінки (і повернення з кешу браузера) усе в згорнутому стані: браузер міг відновити відкриті «Читати повністю»
+  // після оновлення сторінки (і повернення з кешу браузера) усе в згорнутому стані:
   useEffect(() => {
     if (expanded) return;
     const collapse = () => {
       setOpen(false);
-      document.querySelectorAll<HTMLDetailsElement>("#story-content details[open]").forEach((d) => (d.open = false));
     };
     collapse();
     const onShow = (e: PageTransitionEvent) => e.persisted && collapse();
     window.addEventListener("pageshow", onShow);
     return () => window.removeEventListener("pageshow", onShow);
   }, [expanded]);
-
-  // коли історія згортається, закриваємо й розкриті в ній описи
-  useEffect(() => {
-    if (open || expanded) return;
-    document.querySelectorAll<HTMLDetailsElement>("#story-content details[open]").forEach((d) => (d.open = false));
-  }, [open, expanded]);
 
   useEffect(() => {
     if (!open) return;
@@ -50,7 +43,7 @@ export function AboutContent({ lang, embedded = false }: { lang: Lang; embedded?
 
   return (
     <AboutHero lang={lang} embedded={embedded} expanded={expanded} open={open} onToggle={() => setOpen((v) => !v)}>
-      <AboutStory lang={lang} open={open || expanded} detailsOpen={expanded} />
+      <AboutStory lang={lang} open={open || expanded} />
     </AboutHero>
   );
 }

@@ -13,7 +13,7 @@ type About = {
   /** Короткі описи блоків, у тому ж порядку, що й BLOCKS. */
   SUMMARIES: string[];
   /** Підписи інтерфейсу блоку. */
-  UI: { photoAlt: string; caption: string; heading: string; more: string; less: string; path: string; readFull: string };
+  UI: { photoAlt: string; caption: string; heading: string; more: string; less: string; path: string };
 };
 
 const ABOUT_UK = (() => {
@@ -94,7 +94,7 @@ const SUMMARIES = ["Історія навчання та напрями веди
     MILESTONES,
     QUOTE,
     SUMMARIES,
-    UI: { photoAlt: "Фото провідниці консультацій Artha & Earth", caption: "Паломництво · Бадрінатх · Індія · червень 2026", heading: "Знання, прожиті на власному досвіді", more: "Більше про мене", less: "Згорнути", path: "Мій шлях", readFull: "Читати повністю" },
+    UI: { photoAlt: "Фото провідниці консультацій Artha & Earth", caption: "Паломництво · Бадрінатх · Індія · червень 2026", heading: "Знання, прожиті на власному досвіді", more: "Більше про мене", less: "Згорнути", path: "Мій шлях" },
   } satisfies About;
 })();
 
@@ -151,7 +151,7 @@ const ABOUT_RU: About = {
   ],
   QUOTE: RU_QUOTE,
   SUMMARIES: ["История обучения и направления ведической традиции.", "Профессиональный опыт и личный путь.", "Философия проекта: духовное и материальное — части одного целого."],
-  UI: { photoAlt: "Фото ведущей консультаций Artha & Earth", caption: "Паломничество · Бадринатх · Индия · июнь 2026", heading: "Знания, прожитые на собственном опыте", more: "Больше обо мне", less: "Свернуть", path: "Мой путь", readFull: "Читать полностью" },
+  UI: { photoAlt: "Фото ведущей консультаций Artha & Earth", caption: "Паломничество · Бадринатх · Индия · июнь 2026", heading: "Знания, прожитые на собственном опыте", more: "Больше обо мне", less: "Свернуть", path: "Мой путь" },
 };
 
 export const ABOUT_BY_LANG: Record<Lang, About> = { uk: ABOUT_UK, ru: ABOUT_RU };
