@@ -50,7 +50,7 @@ export function ContactChannels({ lang }: { lang: Lang }) {
         <div className="mt-8 flex flex-col items-start gap-4 md:flex-row md:items-baseline md:gap-6">
           <a
             href={`mailto:${CONTACTS.email}`}
-            className="inline-flex min-h-touch items-center font-display text-title italic text-accent-soft underline underline-offset-8 transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
+            className="inline-flex min-h-touch items-center font-display text-title italic text-accent-soft transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
           >
             {CONTACTS.email}
           </a>
