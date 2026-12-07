@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SectionEdge } from "../decor/SectionEdge";
+import { Spiral } from "../decor/Spiral";
 import { Text } from "../ui/Text";
 import { APPROACH as A, IDEAS as I } from "./approachText";
 
@@ -23,11 +24,16 @@ export function ApproachBlock() {
         <Text variant="eyebrow">Мій підхід</Text>
         <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">Знання як внутрішнє світло</Text>
         <span aria-hidden="true" className="mt-6 block h-px w-full max-w-40 bg-linear-to-r from-line via-line/60 to-transparent" />
-        <div className="mt-8 space-y-6">
+        <div className="mt-8">
           <p className="font-display text-title font-medium italic text-accent">{I.light}</p>
-          <p className="w-full text-lead-sm text-warm">{A.lead}</p>
-          <p className="w-full text-lead-sm text-warm">{A.remember}</p>
-          <p className="w-full text-lead-sm text-warm">{A.value}</p>
+          <ul className="mt-6 grid gap-6">
+            {[A.lead, A.remember, A.value].map((t) => (
+              <li key={t} className="flex gap-4">
+                <Spiral className="mt-1 size-5 shrink-0 text-line/60" strokeWidth={2} />
+                <p className="w-full text-lead-sm text-warm">{t}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
       <ol className="mt-10 grid w-full gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
