@@ -43,8 +43,8 @@ export function AboutStory({ lang, open }: { lang: Lang; open: boolean }) {
             {col.map((b) => (
               <div key={b.title}>
                 <h3 className="font-display text-title font-medium italic text-accent-deep text-etched">{b.title}</h3>
-                <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched md:text-body">{SUMMARIES[BLOCKS.indexOf(b)]}</p>
-                <div className="mt-4 grid gap-3">
+                <p className="mt-4 text-body-sm font-medium text-ink-on-paper text-etched md:text-body">{SUMMARIES[BLOCKS.indexOf(b)]}</p>
+                <div className="mt-5 grid gap-3">
                   {b.paragraphs
                     .filter((p) => p !== QUOTE)
                     .map((p) => (
