@@ -58,7 +58,7 @@ export function ProcessBlock({ lang }: { lang: Lang }) {
             <li key={s.n}>
               <Divider onPaper />
               <span className="mt-5 block font-display text-heading-sm italic text-accent-deep text-etched">{s.n}</span>
-              <h3 className="mt-2 font-display text-title font-medium italic heading-letterpress">{s.title}</h3>
+              <h3 className="mt-2 font-display text-title font-medium italic text-accent-deep text-etched">{s.title}</h3>
               <p className="mt-3 text-body-sm font-medium text-ink-on-paper text-etched md:text-body">{s.text}</p>
               {"note" in s && <p className="mt-3 text-body-sm font-medium text-ink-on-paper text-etched">{s.note}</p>}
             </li>
