@@ -9,7 +9,7 @@ import { Text } from "../ui/Text";
 import type { Lang } from "@/i18n";
 import { ABOUT_BY_LANG } from "./aboutText";
 
-/** Сторінка «Про мене» на одному екрані: фото й текст, а після «Читати далі» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
+/** Сторінка «Про мене» на одному екрані: фото й текст, а після «Дізнатися більше» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
 export function AboutHero({ lang, open, onToggle, embedded = false, children }: { lang: Lang; open: boolean; onToggle: () => void; embedded?: boolean; children?: ReactNode }) {
   const { INTRO, INTRO_CLOSING, LEAD, PERSON, UI } = ABOUT_BY_LANG[lang];
   // фото «летить» на нове місце: запам'ятовуємо, де воно було, і після зміни розкладки програємо рух від старої позиції
@@ -104,7 +104,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
           <Text variant="quote" onPaper className="mt-5 font-semibold">
             {INTRO_CLOSING.join(" ")}
           </Text>
-          {/* «Читати далі» поруч із текстом: тиха кнопка-посилання, розгортає історію нижче */}
+          {/* «Дізнатися більше» поруч із текстом: тиха кнопка-посилання, розгортає історію нижче */}
           <button
             type="button"
             aria-expanded={open}

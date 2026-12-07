@@ -13,7 +13,7 @@ const TEXT = {
 export function ContactForm({ lang, action }: { lang: Lang; action: BookingAction }) {
   const t = TEXT[lang];
   return (
-    <Section id="contact-form" tone="paper" eyebrow={t.eyebrow} title={t.title}>
+    <Section id="contact-form" tone="paper" eyebrow={t.eyebrow} title={t.title} className="pb-18 pt-8 md:pb-26 md:pt-12 lg:pb-26 lg:pt-12">
       {/* сосни справа: форма лежить зліва, ліс проступає в порожній частині блоку й розчиняється до форми */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-right-bottom opacity-15 mix-blend-multiply sepia saturate-300 brightness-150 lg:opacity-35" />
