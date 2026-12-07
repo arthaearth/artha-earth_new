@@ -9,7 +9,7 @@ export function ContactsBlock() {
     <section
       id="contacts"
       aria-labelledby="contacts-title"
-      className="relative isolate scroll-mt-header-compact overflow-hidden bg-canvas px-gutter-sm py-section-sm text-center md:px-gutter-md lg:py-section-sm xl:px-gutter"
+      className="relative isolate scroll-mt-header-compact overflow-hidden bg-canvas px-gutter-sm py-12 text-center md:px-gutter-md md:py-section-sm lg:py-section-sm xl:px-gutter"
     >
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60" />

@@ -142,7 +142,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
       id="services"
       aria-labelledby="services-title"
       className={[
-        "relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-canvas px-gutter-sm pb-22 md:px-gutter-md md:pb-26 xl:px-gutter",
+        "relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-canvas px-gutter-sm pb-14 md:px-gutter-md md:pb-26 xl:px-gutter",
         embedded ? "scroll-mt-header-compact" : "pt-header",
       ].join(" ")}
     >
@@ -161,7 +161,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
         <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-canvas to-canvas/0" />
       </div>
 
-      <div className="pt-section-sm lg:pt-16">
+      <div className="pt-8 md:pt-section-sm lg:pt-16">
         <Text variant="eyebrow">Консультації</Text>
         <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3">
           Напрями консультацій

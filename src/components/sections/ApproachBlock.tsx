@@ -5,7 +5,7 @@ import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 import { APPROACH as A, IDEAS as I } from "./approachText";
 
-const SECTION = "relative isolate flex min-h-view flex-col justify-center overflow-hidden px-gutter-sm pb-22 md:px-gutter-md md:pb-26 xl:px-gutter scroll-mt-header-compact";
+const SECTION = "relative isolate flex min-h-view flex-col justify-center overflow-hidden px-gutter-sm pb-14 md:px-gutter-md md:pb-26 xl:px-gutter scroll-mt-header-compact";
 
 /** Блок «Мій підхід»: темний ліс, у стилі блоку консультацій: заголовок по центру, три обʼємні картки кроків, підсумок. */
 export function ApproachBlock() {
@@ -21,7 +21,7 @@ export function ApproachBlock() {
         <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
-      <div className="w-full pt-section-sm lg:pt-16">
+      <div className="w-full pt-8 md:pt-section-sm lg:pt-16">
         <Text variant="eyebrow">Мій підхід</Text>
         <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">Знання як внутрішнє світло</Text>
         <Divider className="mt-6 max-w-56" />
