@@ -1,5 +1,6 @@
 import { submitBooking } from "@/app/actions/booking";
 import type { Lang } from "@/i18n";
+import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutContent } from "@/components/sections/AboutContent";
 import { ApproachBlock } from "@/components/sections/ApproachBlock";
 import { BookingBlock } from "@/components/sections/BookingBlock";
@@ -31,6 +32,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
     <>
       <main>
         <AboutContent lang={lang} />
+        <AboutCta lang={lang} />
       </main>
     </>
   );

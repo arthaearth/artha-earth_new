@@ -8,7 +8,7 @@ import type { Lang } from "@/i18n";
 import { ABOUT_BY_LANG } from "./aboutText";
 
 /** Сторінка «Про мене» на одному екрані: фото й текст, а після «Читати далі» фото зменшується вліво і знизу з'являються блоки історії (`children`). */
-export function AboutHero({ lang, open, onToggle, embedded = false, children }: { lang: Lang; open: boolean; onToggle: () => void; embedded?: boolean; children?: ReactNode }) {
+export function AboutHero({ lang, open, onToggle, embedded = false, expanded = false, children }: { lang: Lang; open: boolean; onToggle: () => void; embedded?: boolean; expanded?: boolean; children?: ReactNode }) {
   const { INTRO, INTRO_CLOSING, LEAD, PERSON, UI } = ABOUT_BY_LANG[lang];
   return (
     <section
@@ -86,6 +86,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
             {INTRO_CLOSING.join(" ")}
           </Text>
           {/* «Читати далі» поруч із текстом: тиха кнопка-посилання, розгортає історію нижче */}
+          {!expanded && (
           <button
             type="button"
             aria-expanded={open}
@@ -98,6 +99,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
               <path d="M1 1.5l5 5 5-5" />
             </svg>
           </button>
+          )}
         </div>
       </div>
       {children}
