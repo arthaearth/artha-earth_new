@@ -7,13 +7,11 @@ import { ConsultationsGrid } from "@/components/sections/ConsultationsGrid";
 import { ContactsBlock } from "@/components/sections/ContactsBlock";
 import { Hero } from "@/components/sections/Hero";
 import { ProcessBlock } from "@/components/sections/ProcessBlock";
-import { SiteHeader } from "@/components/sections/SiteHeader";
 
 /** Головна гортається вниз по порядку: перший екран, «Про мене», «Консультації», «Як проходить консультація», «Мій підхід», форма заявки, контакти. */
 export function HomePage({ lang }: { lang: Lang }) {
   return (
     <>
-      <SiteHeader lang={lang} />
       <main className="*:not-first:-mt-px">
         <Hero lang={lang} />
         <AboutContent lang={lang} embedded />
@@ -31,7 +29,6 @@ export function HomePage({ lang }: { lang: Lang }) {
 export function AboutPage({ lang }: { lang: Lang }) {
   return (
     <>
-      <SiteHeader lang={lang} solid />
       <main>
         <AboutContent lang={lang} />
       </main>
@@ -42,7 +39,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
 export function ConsultationsPage({ lang }: { lang: Lang }) {
   return (
     <>
-      <SiteHeader lang={lang} solid />
       <main>
         <ConsultationsGrid lang={lang} />
       </main>

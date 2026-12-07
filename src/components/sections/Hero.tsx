@@ -102,7 +102,7 @@ export function Hero({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <footer className="relative z-10 grid items-center gap-2 px-gutter-sm pb-4.5 pt-3.5 md:gap-6 md:px-gutter-md lg:h-strip lg:grid-cols-bar xl:px-gutter lg:py-0">
+      <div className="relative z-10 grid items-center gap-2 px-gutter-sm pb-4.5 pt-3.5 md:gap-6 md:px-gutter-md lg:h-strip lg:grid-cols-bar xl:px-gutter lg:py-0">
         <Divider className="absolute inset-x-0 top-0" />
         {/* тиха підказка, що сторінка гортається: без тексту, не клікабельна */}
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="pointer-events-none absolute inset-x-0 bottom-full mx-auto mb-4 hidden size-6 animate-scroll-cue text-accent motion-reduce:animate-none md:block">
@@ -119,7 +119,7 @@ export function Hero({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ul>
-      </footer>
+      </div>
     </section>
   );
 }

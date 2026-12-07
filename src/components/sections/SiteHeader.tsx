@@ -3,6 +3,8 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LANG_CODES, LANG_LABEL, localePath, stripLang, type Lang } from "@/i18n";
+import { useLang } from "@/i18n/LangContext";
+import { NAV_ITEMS } from "./nav";
 import { Burger } from "../ui/Burger";
 import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
@@ -10,12 +12,6 @@ import { LangSwitcher } from "../ui/LangSwitcher";
 import { Logo } from "../ui/Logo";
 import { NavLink } from "../ui/NavLink";
 
-const NAV_ITEMS = [
-  { hash: "#about", label: { uk: "Про мене", ru: "Обо мне" } },
-  { hash: "#services", label: { uk: "Консультації", ru: "Консультации" } },
-  { hash: "#approach", label: { uk: "Мій підхід", ru: "Мой подход" } },
-  { hash: "#contacts", label: { uk: "Контакти", ru: "Контакты" } },
-];
 const TEXT: Record<Lang, { main: string; mobile: string; book: string; bookLong: string }> = {
   uk: { main: "Головне меню", mobile: "Мобільне меню", book: "Записатися", bookLong: "Записатися на консультацію" },
   ru: { main: "Главное меню", mobile: "Мобильное меню", book: "Записаться", bookLong: "Записаться на консультацію".replace("консультацію", "консультацию") },
@@ -23,11 +19,15 @@ const TEXT: Record<Lang, { main: string; mobile: string; book: string; bookLong:
 export const LANGS = LANG_CODES.map((c) => LANG_LABEL[c]);
 
 /** Верхнє меню: закріплюється й при прокручуванні отримує напівпрозорий розмитий фон. `solid` тримає фон завжди (світлі сторінки). */
-export function SiteHeader({ lang, solid = false }: { lang: Lang; solid?: boolean }) {
+export function SiteHeader() {
+  const lang = useLang();
   const router = useRouter();
   const pathname = usePathname();
+  const path = stripLang(pathname);
+  // на головній шапка прозора над першим екраном; на інших сторінках одразу темна
+  const solid = path !== "/";
   const t = TEXT[lang];
-  const NAV = NAV_ITEMS.map((i) => ({ href: localePath(lang, "/", i.hash), label: i.label[lang] }));
+  const NAV = NAV_ITEMS.map((i) => ({ href: localePath(lang, i.path, i.hash), label: i.label[lang] }));
   const home = localePath(lang);
   const booking = localePath(lang, "/", "#booking");
   const switchLang = (label: string) => {
