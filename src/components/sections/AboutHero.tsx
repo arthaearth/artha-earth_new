@@ -31,9 +31,9 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
           <Text variant="eyebrow" onPaper>
             {PERSON.eyebrow}
           </Text>
-          <p className="mt-2 font-display text-heading-sm font-medium heading-letterpress">{PERSON.name}</p>
-          <p className="text-body-sm text-ink-on-paper-soft text-etched">{PERSON.role}</p>
-          <Divider onPaper className="mt-6 max-w-56" />
+          <p className="mt-4 font-display text-heading-sm font-medium heading-letterpress">{PERSON.name}</p>
+          <p className="mt-2 text-body-sm text-ink-on-paper-soft text-etched">{PERSON.role}</p>
+          <Divider onPaper className="mt-8 max-w-56" />
         </div>
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
         <figure
@@ -62,9 +62,9 @@ export function AboutHero({ open, onToggle, embedded = false, children }: { open
             <Text variant="eyebrow" onPaper>
               {PERSON.eyebrow}
             </Text>
-            <p className="mt-2 font-display text-heading-sm font-medium heading-letterpress">{PERSON.name}</p>
-            <p className="text-body-sm text-ink-on-paper-soft text-etched">{PERSON.role}</p>
-            <Divider onPaper className="mt-6 max-w-56" />
+            <p className="mt-4 font-display text-heading-sm font-medium heading-letterpress">{PERSON.name}</p>
+            <p className="mt-2 text-body-sm text-ink-on-paper-soft text-etched">{PERSON.role}</p>
+            <Divider onPaper className="mt-8 max-w-56" />
           </div>
           <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="md:mt-5">
             Знання, прожиті на власному досвіді
