@@ -185,8 +185,8 @@ function FormRound({ action, focusFirst, onAgain }: Props & { focusFirst: boolea
             </label>
           </div>
 
-          <div className="mt-10 flex flex-col gap-6 md:flex-row md:flex-wrap md:items-center md:justify-between">
-            <p className="text-caption text-ink-on-paper-muted md:max-w-sm md:grow md:basis-60">{COPY.consentNote}</p>
+          <div className="mt-10 flex flex-col items-center gap-6">
+            <p className="max-w-sm text-center text-caption text-ink-on-paper-muted">{COPY.consentNote}</p>
             <Button type="submit" withArrow onPaper disabled={pending} className="w-full md:w-auto">
               {pending ? COPY.pending : COPY.submit}
             </Button>

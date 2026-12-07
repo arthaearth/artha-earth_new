@@ -45,7 +45,7 @@ export function ProcessBlock() {
             </li>
           ))}
         </ol>
-        <div className="mt-12">
+        <div className="mt-12 flex justify-center">
           <Button size="sm" href="#booking" withArrow>Залишити заявку</Button>
         </div>
       </div>
