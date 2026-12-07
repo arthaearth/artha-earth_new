@@ -4,7 +4,7 @@ import { SectionEdge } from "../decor/SectionEdge";
 import { Section } from "./Section";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
-import { localePath, type Lang } from "@/i18n";
+import type { Lang } from "@/i18n";
 
 const PRICES_RU = [
   { name: "Жизненные решения · Отношения", price: "100 €", note: "Онлайн · 60–90 минут" },
@@ -23,8 +23,8 @@ const PRICES_UK = [
 ];
 
 const TEXT = {
-  uk: { eyebrow: "Записатися на консультацію", title: "Почнімо з вашого запиту", intro: "Розкажіть, що вас хвилює або в чому ви прагнете знайти ясність.", quote: "«Кожне питання і відповідь приходять у свій час»", other: "Зручніше іншим способом?", all: "Усі способи зв’язку", prices: PRICES_UK },
-  ru: { eyebrow: "Записаться на консультацию", title: "Начнём с вашего запроса", intro: "Расскажите, что вас волнует или в чём вы стремитесь найти ясность.", quote: "«Каждый вопрос и ответ приходят в своё время»", other: "Удобнее другим способом?", all: "Все способы связи", prices: PRICES_RU },
+  uk: { eyebrow: "Записатися на консультацію", title: "Почнімо з вашого запиту", intro: "Розкажіть, що вас хвилює або в чому ви прагнете знайти ясність.", quote: "«Кожне питання і відповідь приходять у свій час»", prices: PRICES_UK },
+  ru: { eyebrow: "Записаться на консультацию", title: "Начнём с вашего запроса", intro: "Расскажите, что вас волнует или в чём вы стремитесь найти ясность.", quote: "«Каждый вопрос и ответ приходят в своё время»", prices: PRICES_RU },
 } satisfies Record<Lang, object>;
 
 /** Блок 5 головної: «Записатися на консультацію». Бежевий фон, зліва заголовок і текст, справа форма. Контакти окремим блоком нижче. */
@@ -62,15 +62,6 @@ export function BookingBlock({ lang, action }: { lang: Lang; action: BookingActi
       }
     >
       <BookingForm action={action} />
-      <p className="mt-10 text-body-sm font-medium text-ink-on-paper-soft">
-        {t.other}{" "}
-        <a
-          href={localePath(lang, "/contact")}
-          className="font-semibold text-accent-deep hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
-        >
-          <span className="underline underline-offset-4">{t.all}</span> <span aria-hidden="true">→</span>
-        </a>
-      </p>
     </Section>
   );
 }
