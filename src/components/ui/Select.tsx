@@ -26,7 +26,7 @@ export function Select({ label, options, placeholder = "Оберіть", hint, e
   };
   const border = error
     ? onPaper ? "border-danger-on-paper" : "border-danger"
-    : onPaper ? "border-line-deep" : "border-ink-muted";
+    : onPaper ? "border-accent-deep/60" : "border-ink-muted";
   const text = onPaper
     ? empty ? "text-ink-on-paper-muted" : "text-ink-on-paper"
     : "text-ink";
