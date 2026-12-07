@@ -1,13 +1,19 @@
 import Image from "next/image";
 import { SectionEdge } from "../decor/SectionEdge";
+import { Button } from "../ui/Button";
 import { Text } from "../ui/Text";
 
 /** Кроки: заявка, зв’язок, підготовка, консультація. Тексти авторські. */
 const STEPS = [
-  { n: "01", title: "Заявка", text: "Оберіть напрям консультації, заповніть форму та коротко опишіть своє питання." },
-  { n: "02", title: "Зв’язок", text: "Після отримання заявки я особисто зв’яжуся з вами для узгодження дати, часу та способу оплати." },
-  { n: "03", title: "Підготовка", text: "Залежно від обраного напряму консультації знадобляться дата, час і місце народження або інші необхідні для аналізу дані. Якщо ви не знаєте точного часу народження, вкажіть орієнтовний час та зазначте це в коментарі до заявки." },
-  { n: "04", title: "Консультація", text: "Індивідуальна консультація проходить онлайн і триває до 90 хвилин. У форматі Прашни відповідь на запитання надсилається електронною поштою." },
+  { n: "01", title: "Заявка", text: <>Оберіть напрям консультації, заповніть форму та коротко опишіть своє питання. Чим конкретніший запит, тим точніша відповідь.</> },
+  { n: "02", title: "Зв’язок", text: <>Після отримання заявки я особисто зв’яжуся з вами для узгодження дати, часу та способу оплати.</> },
+  {
+    n: "03",
+    title: "Підготовка",
+    text: <>Залежно від напряму знадобляться <strong className="font-semibold">дата, час і місце народження</strong> або інші дані для аналізу.</>,
+    note: "Не знаєте точного часу? Вкажіть орієнтовний і зазначте це в коментарі до заявки.",
+  },
+  { n: "04", title: "Консультація", text: <>Проходить онлайн і триває <strong className="font-semibold">до 90 хвилин</strong>. Для Прашни відповідь надходить електронною поштою.</> },
 ] as const;
 
 /** Блок «Як проходить консультація»: беж, чотири кроки із золотою нумерацією. */
@@ -33,9 +39,13 @@ export function ProcessBlock() {
               <span className="block font-display text-heading-sm italic text-accent-deep text-etched">{s.n}</span>
               <h3 className="mt-2 font-display text-title font-medium italic heading-letterpress">{s.title}</h3>
               <p className="mt-3 text-body-sm text-ink-on-paper text-etched md:text-body">{s.text}</p>
+              {"note" in s && <p className="mt-3 text-body-sm text-ink-on-paper-soft text-etched">{s.note}</p>}
             </li>
           ))}
         </ol>
+        <div className="mt-12">
+          <Button size="sm" href="#booking" withArrow>Залишити заявку</Button>
+        </div>
       </div>
       <SectionEdge to="canvas" />
     </section>
