@@ -34,7 +34,8 @@ export function ProcessBlock() {
       <div>
         <Text variant="eyebrow" onPaper>Консультація</Text>
         <Text variant="heading" as="h2" onPaper id="process-title" className="mt-3">Як проходить консультація</Text>
-        <ol className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <span aria-hidden="true" className="mt-6 block h-px w-full max-w-40 bg-linear-to-r from-line-deep via-line-deep/60 to-transparent" />
+        <ol className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {STEPS.map((s) => (
             <li key={s.n}>
               <span aria-hidden="true" className="block h-px w-full bg-linear-to-r from-transparent via-line-deep to-transparent" />

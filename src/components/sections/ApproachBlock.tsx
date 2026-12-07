@@ -22,7 +22,8 @@ export function ApproachBlock() {
       <div className="w-full pt-section-sm lg:pt-16">
         <Text variant="eyebrow">Мій підхід</Text>
         <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">Знання як внутрішнє світло</Text>
-        <div className="mt-6 space-y-6">
+        <span aria-hidden="true" className="mt-6 block h-px w-full max-w-40 bg-linear-to-r from-line via-line/60 to-transparent" />
+        <div className="mt-8 space-y-6">
           <p className="font-display text-title font-medium italic text-accent">{I.light}</p>
           <p className="w-full text-lead-sm text-warm">{A.lead}</p>
           <p className="w-full text-lead-sm text-warm">{A.remember}</p>
