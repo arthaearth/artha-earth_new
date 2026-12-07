@@ -27,7 +27,7 @@ export function SiteHeader() {
   // на головній шапка прозора над першим екраном; на інших сторінках одразу темна
   const solid = path !== "/";
   const t = TEXT[lang];
-  const NAV = NAV_ITEMS.map((i) => ({ href: localePath(lang, i.path, i.hash), label: i.label[lang] }));
+  const NAV = NAV_ITEMS.map((i) => ({ href: localePath(lang, i.path, i.hash), label: i.label[lang], current: i.path !== "/" && i.path === path }));
   const home = localePath(lang);
   const booking = localePath(lang, "/", "#booking");
   const switchLang = (label: string) => {
@@ -50,7 +50,7 @@ export function SiteHeader() {
   // меню закривається по Esc і на широкому екрані; фон не прокручується, поки меню відкрите
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const onResize = () => window.innerWidth >= 1100 && setOpen(false);
+    const onResize = () => window.innerWidth >= 1024 && setOpen(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -85,7 +85,7 @@ export function SiteHeader() {
       <Logo href={home} />
       <nav aria-label={t.main} className="hidden gap-4 lg:flex xl:gap-6">
         {NAV.map((i) => (
-          <NavLink key={i.href} href={i.href}>
+          <NavLink key={i.href} href={i.href} current={i.current}>
             {i.label}
           </NavLink>
         ))}
@@ -108,7 +108,7 @@ export function SiteHeader() {
       >
         <nav aria-label={t.mobile} className="flex flex-col">
           {NAV.map((i) => (
-            <NavLink key={i.href} href={i.href} block onClick={close} tabIndex={open ? 0 : -1}>
+            <NavLink key={i.href} href={i.href} current={i.current} block onClick={close} tabIndex={open ? 0 : -1}>
               {i.label}
             </NavLink>
           ))}

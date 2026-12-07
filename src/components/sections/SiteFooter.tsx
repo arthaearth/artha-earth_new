@@ -1,6 +1,7 @@
 "use client";
 
-import { localePath } from "@/i18n";
+import { usePathname } from "next/navigation";
+import { localePath, stripLang } from "@/i18n";
 import { useLang } from "@/i18n/LangContext";
 import { Divider } from "../ui/Divider";
 import { Logo } from "../ui/Logo";
@@ -15,6 +16,7 @@ const TEXT = {
 export function SiteFooter() {
   const lang = useLang();
   const t = TEXT[lang];
+  const path = stripLang(usePathname());
   return (
     <footer className="relative bg-canvas-deep px-gutter-sm pb-8 pt-10 md:px-gutter-md xl:px-gutter">
       <Divider className="absolute inset-x-0 top-0" />
@@ -25,6 +27,7 @@ export function SiteFooter() {
             <a
               key={i.key}
               href={localePath(lang, i.path, i.hash)}
+              aria-current={i.path !== "/" && i.path === path ? "page" : undefined}
               className="inline-flex min-h-touch items-center text-nav font-medium uppercase text-warm transition hover:brightness-125 hover:underline hover:decoration-accent hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
             >
               {i.label[lang]}
