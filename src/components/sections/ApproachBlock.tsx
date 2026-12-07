@@ -44,7 +44,7 @@ export function ApproachBlock() {
               <span aria-hidden="true" className="absolute right-5 top-5 font-display text-title italic text-line/60">{s.n}</span>
               <h3 className="heading-emboss font-display text-title font-medium italic">{s.title}</h3>
               <Divider className="mt-4 max-w-20" />
-              <p className="mt-5 text-body-sm text-ink-soft text-lift md:text-body">{s.text}</p>
+              <p className="mt-5 text-body-sm text-ink-soft text-lift">{s.text}</p>
             </article>
           </li>
         ))}
