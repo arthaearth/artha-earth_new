@@ -15,15 +15,15 @@ export function ApproachBlock() {
   return (
     <section id="approach" aria-labelledby="approach-title" className={[SECTION, "bg-canvas"].join(" ")}>
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-80" />
-        <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/45 to-canvas/55" />
-        <div className="absolute inset-0 bg-linear-to-r from-canvas/55 via-transparent to-canvas/55" />
+        <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-60" />
+        <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
+        <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
       <div className="w-full pt-section-sm lg:pt-16">
         <Text variant="eyebrow">Мій підхід</Text>
         <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">Знання як внутрішнє світло</Text>
         <div className="mt-6 space-y-6">
-          <p className="font-display text-title font-semibold italic text-gold-emboss">{I.light}</p>
+          <p className="font-display text-title font-medium italic text-accent">{I.light}</p>
           <p className="max-w-hero text-lead-sm text-warm">{A.lead}</p>
           <p className="max-w-hero text-lead-sm text-warm">{A.remember}</p>
           <p className="max-w-hero text-lead-sm text-warm">{A.value}</p>
