@@ -164,7 +164,7 @@ export function ConsultationsGrid({ embedded = false }: { embedded?: boolean }) 
         <span aria-hidden="true" className="mt-6 block h-px w-full max-w-40 bg-linear-to-r from-line via-line/60 to-transparent" />
       </div>
 
-      <ul className={["mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-8", openTopics ? "items-start" : ""].join(" ")}>
+      <ul className={["mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-6 lg:gap-8", openTopics ? "items-start" : ""].join(" ")}>
         {CARDS.map((d, i) => {
           return (
             <li key={d.title} className={["flex md:col-span-1 lg:col-span-2"].join(" ")}>
