@@ -50,7 +50,7 @@ export function ApproachBlock({ lang }: { lang: Lang }) {
       <ol className="mt-10 grid w-full gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
         {steps.map((s) => (
           <li key={s.n} className="flex">
-            <article className="card-glass relative flex w-full flex-col rounded-card p-6 shadow-card-emboss md:p-8">
+            <article className="card-glass card-shimmer relative flex w-full flex-col rounded-card p-6 shadow-card-emboss md:p-8">
               <span aria-hidden="true" className="absolute right-5 top-5 font-display text-title italic text-line/60">{s.n}</span>
               <h3 className="heading-emboss font-display text-title font-medium italic">{s.title}</h3>
               <Divider className="mt-4 max-w-20" />
