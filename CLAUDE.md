@@ -37,6 +37,11 @@
 - Кожна сторінка збігається зі своїм описом у `docs/*.md` за складом, порядком і `id` секцій. Змінили секцію чи `id`: оновіть опис.
 - Головна показує «Про мене» першим екраном; посилання «Дізнатися більше» зменшує фото, піднімає його вгору й розкриває історію під ним («Мій шлях», три блоки). `/about` показує той самий блок так само, окремою сторінкою.
 
+## SEO і превʼю посилань
+- Адреса сайту — `SITE_URL` у `src/lib/seo.ts` (власний домен змінюємо лише там). Метадані кожної сторінки (`title`, `description`, `canonical`, `hreflang` UA/RU, Open Graph, Twitter) збирає `pageMetadata()` у `page.tsx`.
+- Картинка превʼю 1200×630 (ліс і логотип): `src/app/opengraph-image.png` (копія `twitter-image.png`). `robots.txt` і `sitemap.xml`: `src/app/robots.ts`, `src/app/sitemap.ts`. JSON-LD (`ProfessionalService`) у `src/lib/jsonld.ts`, підключений у `layout.tsx`.
+- Нова сторінка: додайте її в `PAGES` у `src/lib/seo.ts` і дайте `pageMetadata()`.
+
 ## Форма заявки
 - Головна (`src/app/page.tsx`) гортається вниз по порядку: шапка, перший екран, «Про мене» (`#about`), «Консультації» (`#services`), «Як проходить консультація» (`#process`), «Мій підхід» (`#approach`), форма заявки (`#booking`), «Контакти» (`#contacts`). Фони чергуються: зелений, беж. Секції на висоту екрана під шапкою (`min-h-view`), хвилі видно лише при прокручуванні.
 - Серверна функція: `src/app/actions/booking.ts` (`submitBooking`). Її викликає форма в `src/components/forms/BookingForm.tsx` (id форми `contact`, блок «Записатися на консультацію» на головній).

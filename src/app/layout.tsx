@@ -4,8 +4,11 @@ import "./globals.css";
 import { LangShell } from "@/i18n/LangShell";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
+import { siteJsonLd } from "@/lib/jsonld";
+import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Artha & Earth — Сила в спокої",
   description: "Індивідуальні консультації з Джйотіш, ведичної нумерології, Васту та Аюрведи.",
 };
@@ -15,6 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="uk">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()).replace(/</g, "\\u003c") }} />
         <LangShell>
           <SiteHeader />
           {children}
