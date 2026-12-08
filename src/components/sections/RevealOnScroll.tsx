@@ -24,7 +24,7 @@ export function RevealOnScroll() {
           el.dataset.revealState = "shown";
           const done = () => delete el.dataset.revealState;
           el.addEventListener("transitionend", (e) => e.target === el && done());
-          setTimeout(done, 900);
+          setTimeout(done, 1800);
         }
       },
       { rootMargin: "0px 0px -8% 0px" },

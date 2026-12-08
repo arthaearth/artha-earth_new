@@ -53,8 +53,8 @@ export function ProcessBlock({ lang }: { lang: Lang }) {
       <div>
         <Text variant="heading" as="h2" onPaper id="process-title" data-reveal="slide">{t.title}</Text>
         <ol className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {t.steps.map((s) => (
-            <li key={s.n} data-reveal="slide">
+          {t.steps.map((s, i) => (
+            <li key={s.n} data-reveal="slide" data-reveal-order={i}>
               <Divider onPaper />
               <span className="mt-5 block font-display text-heading-sm italic text-accent-deep text-etched">{s.n}</span>
               <h3 className="mt-2 font-display text-title font-medium italic text-accent-deep text-etched">{s.title}</h3>

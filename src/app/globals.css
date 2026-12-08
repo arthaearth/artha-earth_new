@@ -124,6 +124,7 @@
   --reveal-duration: 500ms;
   --reveal-distance: 1.25rem;
   --reveal-ease: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --reveal-stagger: 220ms; /* пауза між сусідніми блоками ряду (кроки, картки) */
   --spacing-hero-min: 53.4375rem;
   --spacing-hero-max: 62.5rem;
   --spacing-yantra: 35.5625rem;
@@ -174,6 +175,7 @@
   /* ---- Рух ---- */
   --animate-orbit-cw: orbit-cw 127.6s linear infinite;
   --animate-orbit-ccw: orbit-ccw 184.8s linear infinite;
+  --animate-yantra-spin: orbit-cw 240s linear infinite; /* лінії янтри: один оберт за чотири хвилини */
   --animate-smoke-1: smoke-flicker 50.6s linear infinite;
   --animate-smoke-2: smoke-flicker-2 63.8s linear infinite;
   --animate-light: light-breathe 37.4s linear infinite, light-drift 57.2s ease-in-out infinite alternate;
@@ -339,5 +341,14 @@
   [data-reveal="slide"][data-reveal-state="pending"] { transform: translateY(var(--reveal-distance)); }
   [data-reveal-state="shown"] {
     transition: opacity var(--reveal-duration) var(--reveal-ease), transform var(--reveal-duration) var(--reveal-ease);
+  }
+  /* ряд блоків з'являється по черзі: у два стовпці з 768 px, у чотири з 1024 px (кроки 01–04) */
+  @media (min-width: 48rem) {
+    [data-reveal-state="shown"][data-reveal-order="1"],
+    [data-reveal-state="shown"][data-reveal-order="3"] { transition-delay: var(--reveal-stagger); }
+  }
+  @media (min-width: 64rem) {
+    [data-reveal-state="shown"][data-reveal-order="2"] { transition-delay: calc(var(--reveal-stagger) * 2); }
+    [data-reveal-state="shown"][data-reveal-order="3"] { transition-delay: calc(var(--reveal-stagger) * 3); }
   }
 }
