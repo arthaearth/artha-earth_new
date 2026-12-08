@@ -175,8 +175,6 @@
   /* ---- Рух ---- */
   --animate-orbit-cw: orbit-cw 127.6s linear infinite;
   --animate-orbit-ccw: orbit-ccw 184.8s linear infinite;
-  --animate-yantra-spin: spin-y 60s linear infinite; /* лінії янтри обертаються навколо вертикальної осі: один оберт за хвилину */
-  --perspective-yantra: 75rem; /* глибина сцени для оберту янтри */
   --animate-smoke-1: smoke-flicker 50.6s linear infinite;
   --animate-smoke-2: smoke-flicker-2 63.8s linear infinite;
   --animate-light: light-breathe 37.4s linear infinite, light-drift 57.2s ease-in-out infinite alternate;
@@ -189,7 +187,6 @@
 
   @keyframes orbit-cw { to { transform: rotate(360deg); } }
   @keyframes orbit-ccw { to { transform: rotate(-360deg); } }
-  @keyframes spin-y { to { transform: rotateY(360deg); } }
   @keyframes smoke-flicker { 0%, 100% { opacity: 1; } 18% { opacity: .82; } 37% { opacity: .96; } 59% { opacity: .78; } 81% { opacity: .93; } }
   @keyframes smoke-flicker-2 { 0%, 100% { opacity: .55; } 24% { opacity: .38; } 48% { opacity: .62; } 73% { opacity: .42; } }
   @keyframes light-breathe { 0%, 100% { opacity: .55; } 12% { opacity: .25; } 31% { opacity: 1; } 49% { opacity: .38; } 67% { opacity: .95; } 85% { opacity: .3; } }
