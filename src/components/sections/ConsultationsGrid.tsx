@@ -270,18 +270,18 @@ export function ConsultationsGrid({ lang, embedded = false }: { lang: Lang; embe
       </div>
 
       <div className="pt-8 md:pt-section-sm lg:pt-16">
-        <Text variant="eyebrow">{t.eyebrow}</Text>
-        <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3">
+        <Text variant="eyebrow" data-reveal="slide">{t.eyebrow}</Text>
+        <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3" data-reveal="slide">
           {t.title}
         </Text>
-        <Divider className="mt-6 max-w-56" />
+        <Divider className="mt-6 max-w-56" data-reveal="fade" />
       </div>
 
       <ul className={["mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-6 lg:gap-8", openTopics ? "items-start" : ""].join(" ")}>
         {t.cards.map((c, i) => {
           const d = { ...c, title: titles[i] as string };
           return (
-            <li key={d.title} className={["flex md:col-span-1 lg:col-span-2"].join(" ")}>
+            <li key={d.title} data-reveal="slide" className={["flex md:col-span-1 lg:col-span-2"].join(" ")}>
               <article
                 className={[
                   "card-glass relative isolate flex w-full flex-col rounded-card p-6 shadow-card-emboss transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8",

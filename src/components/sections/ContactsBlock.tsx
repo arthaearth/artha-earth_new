@@ -22,10 +22,10 @@ export function ContactsBlock({ lang }: { lang: Lang }) {
         <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
-      <h2 id="contacts-title" className="font-display text-heading-sm font-normal italic tracking-display heading-emboss">
+      <h2 id="contacts-title" data-reveal="slide" className="font-display text-heading-sm font-normal italic tracking-display heading-emboss">
         {t.title}
       </h2>
-      <div className="mt-5 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-4">
+      <div data-reveal="slide" className="mt-5 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-4">
         <ContactLink primary label="Telegram" href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer" />
         <ContactLink primary label="WhatsApp" href={CONTACTS.whatsapp} target="_blank" rel="noopener noreferrer" />
       </div>

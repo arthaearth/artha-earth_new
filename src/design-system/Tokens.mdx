@@ -78,3 +78,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 ## Пропорції
 
 `aspect-yantra` = 569 / 581, `aspect-cover` = 2200 / 1352, `max-w-hero` = 810 px, `max-w-lead` = 600 px, `max-w-sub` = 584 px. Брейкпоінт `lg` = 1100 px (меню згортається в бургер).
+
+## Рух
+
+Блоки нижче першого екрана плавно з'являються при прокручуванні, один раз: піднімаються й проявляються (`data-reveal="slide"`) або лише проявляються (`data-reveal="fade"`, лінії). Спокійно й коротко: `reveal-duration` = 500 мс, `reveal-distance` = 20 px, крива `reveal-ease`. При системному «менше руху» й без скрипта нічого не ховається й не рухається. Скрипт: `RevealOnScroll`.

@@ -51,10 +51,10 @@ export function ProcessBlock({ lang }: { lang: Lang }) {
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-15% to-paper/0 to-45%" />
       </div>
       <div>
-        <Text variant="heading" as="h2" onPaper id="process-title">{t.title}</Text>
+        <Text variant="heading" as="h2" onPaper id="process-title" data-reveal="slide">{t.title}</Text>
         <ol className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {t.steps.map((s) => (
-            <li key={s.n}>
+            <li key={s.n} data-reveal="slide">
               <Divider onPaper />
               <span className="mt-5 block font-display text-heading-sm italic text-accent-deep text-etched">{s.n}</span>
               <h3 className="mt-2 font-display text-title font-medium italic text-accent-deep text-etched">{s.title}</h3>

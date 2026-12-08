@@ -120,6 +120,10 @@
   --spacing-strip: 4.625rem; /* нижній рядок першого екрана */
   --spacing-control: 3.375rem; /* висота основного елемента керування */
   --spacing-touch: 2.75rem; /* мінімальна зона дотику */
+  /* ---- Рух: поява блоків при прокручуванні (один раз, спокійно) ---- */
+  --reveal-duration: 500ms;
+  --reveal-distance: 1.25rem;
+  --reveal-ease: cubic-bezier(0.22, 0.8, 0.26, 1);
   --spacing-hero-min: 53.4375rem;
   --spacing-hero-max: 62.5rem;
   --spacing-yantra: 35.5625rem;
@@ -326,4 +330,14 @@
 @utility medallion {
   background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--color-canvas) 70%, var(--color-line-glow) 30%), var(--color-canvas-deep) 72%);
   border: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent);
+}
+
+/* Поява при прокручуванні. Елемент із data-reveal (slide: піднімається й проявляється, fade: лише проявляється) ховає й показує скрипт RevealOnScroll;
+   без скрипта чи при «менше руху» нічого не ховається. Перший екран не анімується. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state="pending"] { opacity: 0; }
+  [data-reveal="slide"][data-reveal-state="pending"] { transform: translateY(var(--reveal-distance)); }
+  [data-reveal-state="shown"] {
+    transition: opacity var(--reveal-duration) var(--reveal-ease), transform var(--reveal-duration) var(--reveal-ease);
+  }
 }

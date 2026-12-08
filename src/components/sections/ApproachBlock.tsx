@@ -31,10 +31,10 @@ export function ApproachBlock({ lang }: { lang: Lang }) {
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
       <div className="w-full pt-8 md:pt-section-sm lg:pt-16">
-        <Text variant="eyebrow">{t.eyebrow}</Text>
-        <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap">{t.title}</Text>
-        <Divider className="mt-6 max-w-56" />
-        <div className="mt-8">
+        <Text variant="eyebrow" data-reveal="slide">{t.eyebrow}</Text>
+        <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap" data-reveal="slide">{t.title}</Text>
+        <Divider className="mt-6 max-w-56" data-reveal="fade" />
+        <div className="mt-8" data-reveal="slide">
           <p className="font-display text-title font-medium italic text-accent">{I.light}</p>
           <ul className="mt-6 grid gap-6">
             {[A.lead, A.remember, A.value].map((t) => (
