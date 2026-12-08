@@ -274,7 +274,7 @@ export function ConsultationsGrid({ lang, embedded = false }: { lang: Lang; embe
         <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3" data-reveal="slide">
           {t.title}
         </Text>
-        <Divider className="mt-6 max-w-56" data-reveal="fade" />
+        <Divider className="mt-6 max-w-56" data-reveal="draw" />
       </div>
 
       <ul className={["mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-6 lg:gap-8", openTopics ? "items-start" : ""].join(" ")}>
@@ -284,7 +284,7 @@ export function ConsultationsGrid({ lang, embedded = false }: { lang: Lang; embe
             <li key={d.title} data-reveal="slide" className={["flex md:col-span-1 lg:col-span-2"].join(" ")}>
               <article
                 className={[
-                  "card-glass relative isolate flex w-full flex-col rounded-card p-6 shadow-card-emboss transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8",
+                  "group/card card-glass relative isolate flex w-full flex-col rounded-card p-6 shadow-card-emboss transition-transform duration-300 ease-out hover:-translate-y-1 focus-within:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0 md:p-8",
                 ].join(" ")}
               >
                 {/* на мобільній у кожній картці свої ялини внизу: скло лишається, ліс проступає крізь нього */}
@@ -295,7 +295,7 @@ export function ConsultationsGrid({ lang, embedded = false }: { lang: Lang; embe
                 <span aria-hidden="true" className="absolute right-5 top-5 font-display text-title italic text-line/60">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span aria-hidden="true" className="medallion flex size-12 items-center justify-center rounded-full shadow-medallion">
+                <span aria-hidden="true" className="medallion flex size-12 items-center justify-center rounded-full shadow-medallion transition-shadow duration-300 group-hover/card:shadow-medallion-glow group-focus-within/card:shadow-medallion-glow motion-reduce:transition-none">
                   <GoldIcon name={d.icon} className="size-6" />
                 </span>
                 <Text variant="title" as="h3" className="mt-6">

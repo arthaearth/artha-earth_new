@@ -124,6 +124,7 @@
   --reveal-duration: 500ms;
   --reveal-distance: 1.25rem;
   --reveal-ease: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --reveal-draw-duration: 900ms; /* золота лінія «малюється» зліва направо */
   --reveal-stagger: 220ms; /* пауза між сусідніми блоками ряду (кроки, картки) */
   --spacing-hero-min: 53.4375rem;
   --spacing-hero-max: 62.5rem;
@@ -162,6 +163,7 @@
   --shadow-photo: 0 10px 30px color-mix(in srgb, var(--color-ink-on-paper) 18%, transparent); /* фото на бежевому */
   --shadow-menu: 0 24px 40px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent);
   --shadow-card-emboss: inset 0 1px 0 color-mix(in srgb, var(--color-line-glow) 38%, transparent), inset 0 -2px 6px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent), 0 24px 44px color-mix(in srgb, var(--color-canvas-deep) 75%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-canvas-deep) 60%, transparent);
+  --shadow-medallion-glow: inset 0 2px 3px color-mix(in srgb, var(--color-line-glow) 55%, transparent), inset 0 -3px 6px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent), 0 6px 14px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent), 0 0 16px color-mix(in srgb, var(--color-accent) 45%, transparent); /* медальйон при наведенні на картку */
   --shadow-medallion: inset 0 2px 3px color-mix(in srgb, var(--color-line-glow) 45%, transparent), inset 0 -3px 6px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent), 0 6px 14px color-mix(in srgb, var(--color-canvas-deep) 70%, transparent);
   /* Об'ємні кнопки в стилі піктограм: світла кромка зверху, темна знизу, падаюча тінь */
   --shadow-button-gold: inset 0 2px 3px color-mix(in srgb, var(--color-light) 65%, transparent), inset 0 -3px 6px color-mix(in srgb, var(--color-accent-deep) 80%, transparent), 0 8px 16px color-mix(in srgb, var(--color-canvas-deep) 80%, transparent), 0 0 14px color-mix(in srgb, var(--color-accent) 25%, transparent);
@@ -341,6 +343,9 @@
   [data-reveal-state="shown"] {
     transition: opacity var(--reveal-duration) var(--reveal-ease), transform var(--reveal-duration) var(--reveal-ease);
   }
+  /* лінія: не проявляється, а відкривається зліва направо */
+  [data-reveal="draw"][data-reveal-state="pending"] { opacity: 1; clip-path: inset(0 100% 0 0); }
+  [data-reveal="draw"][data-reveal-state="shown"] { clip-path: inset(0); transition: clip-path var(--reveal-draw-duration) var(--reveal-ease); }
   /* ряд блоків з'являється по черзі: у два стовпці з 768 px, у чотири з 1024 px (кроки 01–04) */
   @media (min-width: 48rem) {
     [data-reveal-state="shown"][data-reveal-order="1"],

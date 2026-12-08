@@ -55,7 +55,7 @@ export function ProcessBlock({ lang }: { lang: Lang }) {
         <ol className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {t.steps.map((s, i) => (
             <li key={s.n} data-reveal="slide" data-reveal-order={i}>
-              <Divider onPaper />
+              <Divider onPaper data-reveal="draw" />
               <span className="mt-5 block font-display text-heading-sm italic text-accent-deep text-etched">{s.n}</span>
               <h3 className="mt-2 font-display text-title font-medium italic text-accent-deep text-etched">{s.title}</h3>
               <p className="mt-3 text-body-sm font-medium text-ink-on-paper text-etched md:text-body">{s.text}</p>
