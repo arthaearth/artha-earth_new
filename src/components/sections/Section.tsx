@@ -24,10 +24,12 @@ type Props = {
   intro?: ReactNode;
   /** Край секції: перехід у наступну (SectionEdge). */
   edge?: ReactNode;
+  /** Власний фон секції (абсолютні шари): лежить поза блоками, що з'являються при прокручуванні, тож стоїть на місці. */
+  backdrop?: ReactNode;
 };
 
 /** Блок сторінки: eyebrow, заголовок і вміст з бічними полями макета. Тон змінює фон і кольори тексту. */
-export function Section({ id, eyebrow, title, children, className, tone = "plain", pines = "canvas", fog, split, intro, edge }: Props) {
+export function Section({ id, eyebrow, title, children, className, tone = "plain", pines = "canvas", fog, split, intro, edge, backdrop }: Props) {
   const forest = tone === "forest";
   const paper = tone === "paper";
   return (
@@ -76,6 +78,7 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
         </>
       )}
       {tone === "plain" && <Divider className="absolute inset-x-0 top-0" />}
+      {backdrop}
       {edge}
       {(() => {
         const head = (
