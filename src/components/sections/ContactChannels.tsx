@@ -41,31 +41,27 @@ export function ContactChannels({ lang }: { lang: Lang }) {
         <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
-      <div className="grid pt-8 md:pt-12 lg:grid-cols-2 lg:items-stretch lg:gap-x-16 xl:gap-x-24">
-        <div>
-          <Text variant="eyebrow">{t.eyebrow}</Text>
-          <Text variant="heading" as="h1" id="contact-channels-title" className="mt-3">{t.title}</Text>
-          <Divider className="mt-6 max-w-56 lg:mt-7" />
-          <Text variant="body" className="mt-6 max-w-sub lg:mt-8">{t.lead}</Text>
+      <div className="pt-8 md:pt-12">
+        <Text variant="eyebrow">{t.eyebrow}</Text>
+        <Text variant="heading" as="h1" id="contact-channels-title" className="mt-3">{t.title}</Text>
+        <Divider className="mt-6 max-w-56" />
+        <Text variant="body" className="mt-6 max-w-sub">{t.lead}</Text>
+
+        <div className="mt-8 flex flex-col items-start gap-4 md:flex-row md:items-baseline md:gap-6">
+          <a
+            href={`mailto:${CONTACTS.email}`}
+            className="inline-flex min-h-touch items-center font-display text-title italic text-accent-soft transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
+          >
+            {CONTACTS.email}
+          </a>
+          <CopyButton text={CONTACTS.email} label={t.copy} copiedLabel={t.copied} />
         </div>
 
-        <div className="mt-8 lg:mt-0 lg:flex lg:flex-col lg:pt-10">
-          <div className="flex flex-col items-start gap-x-6 gap-y-1 md:flex-row md:flex-wrap md:items-baseline">
-            <a
-              href={`mailto:${CONTACTS.email}`}
-              className="inline-flex min-h-touch items-center font-display text-title italic text-accent-soft transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
-            >
-              {CONTACTS.email}
-            </a>
-            <CopyButton text={CONTACTS.email} label={t.copy} copiedLabel={t.copied} />
-          </div>
-
-          <div className="mt-6 flex flex-col items-start gap-3 md:flex-row md:gap-4 lg:mt-5">
-            <ContactLink primary label="Telegram" href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer" />
-            <ContactLink primary label="WhatsApp" href={CONTACTS.whatsapp} target="_blank" rel="noopener noreferrer" />
-          </div>
-          <p className="mt-8 text-body-sm font-medium text-ink-soft lg:mt-auto lg:pt-4">{t.reply}</p>
+        <div className="mt-6 flex flex-col items-start gap-3 md:flex-row md:gap-4">
+          <ContactLink primary label="Telegram" href={CONTACTS.telegram} target="_blank" rel="noopener noreferrer" />
+          <ContactLink primary label="WhatsApp" href={CONTACTS.whatsapp} target="_blank" rel="noopener noreferrer" />
         </div>
+        <p className="mt-8 text-body-sm font-medium text-ink-soft">{t.reply}</p>
       </div>
     </section>
   );
