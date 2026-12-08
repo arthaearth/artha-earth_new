@@ -79,8 +79,10 @@ export function Hero({ lang }: { lang: Lang }) {
           <Image src="/images/yantra-glow-clean.png" alt="" fill sizes="570px"
             className="object-contain opacity-60 mix-blend-screen fx-smoke-b animate-smoke-2 motion-reduce:animate-none" />
         </div>
-        <div className="absolute inset-0 origin-yantra animate-yantra-spin motion-reduce:animate-none">
-          <SriYantra />
+        <div className="absolute inset-0 perspective-yantra">
+          <div className="absolute inset-0 origin-yantra animate-yantra-spin motion-reduce:animate-none">
+            <SriYantra />
+          </div>
         </div>
         <div className="absolute -inset-11/50 mix-blend-screen animate-light motion-reduce:animate-none bg-yantra-light" />
       </div>

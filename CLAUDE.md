@@ -39,7 +39,7 @@
 
 ## Рух
 - Поява блоків при прокручуванні: атрибут `data-reveal="slide"` (піднімається й проявляється) або `"fade"` на елементі; ховає й показує `RevealOnScroll` (у `layout.tsx`), перший екран не анімується, при «менше руху» нічого не робиться. Тривалість, відстань і крива: `--reveal-*` у `@theme`. Ряд блоків: додайте `data-reveal-order={0..3}`, вони зʼявляться по черзі (`--reveal-stagger`). Нова секція: додайте `data-reveal` на заголовок і вміст.
-- Лінії янтри в `Hero` обертаються (`animate-yantra-spin`, 240 с на оберт); із `motion-reduce` стоять.
+- Лінії янтри в `Hero` обертаються навколо вертикальної осі (`animate-yantra-spin`, 60 с на оберт, `perspective-yantra`); із `motion-reduce` стоять.
 
 ## SEO і превʼю посилань
 - Адреса сайту — `SITE_URL` у `src/lib/seo.ts` (власний домен змінюємо лише там). Метадані кожної сторінки (`title`, `description`, `canonical`, `hreflang` UA/RU, Open Graph, Twitter) збирає `pageMetadata()` у `page.tsx`.
