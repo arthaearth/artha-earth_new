@@ -3,6 +3,7 @@ import "../fonts";
 import "./globals.css";
 import { LangShell } from "@/i18n/LangShell";
 import { RevealOnScroll } from "@/components/sections/RevealOnScroll";
+import { SiteChrome } from "@/components/sections/SiteChrome";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { siteJsonLd } from "@/lib/jsonld";
@@ -21,10 +22,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()).replace(/</g, "\\u003c") }} />
         <LangShell>
-          <SiteHeader />
-          <RevealOnScroll />
-          {children}
-          <SiteFooter />
+          <SiteChrome header={<SiteHeader />} footer={<SiteFooter />}>
+            <RevealOnScroll />
+            {children}
+          </SiteChrome>
         </LangShell>
       </body>
     </html>

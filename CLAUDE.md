@@ -23,7 +23,7 @@
 
 Межа поля форми чи кнопки без заливки — `ink-muted`, не `line`.
 
-Токени розкладки: відступи `gutter`, `gutter-md`, `gutter-sm`, `section`, `section-sm`, висоти `header`, `header-compact`, `strip`, `hero-min`, `hero-max`, розміри `yantra*`, ширини `container-hero`, `container-lead`, `container-sub`. Їх використовують лише на рівні сторінки: у `src/app/page.tsx` і в `src/components/sections/*`. Компоненти в `ui/`, `forms/` і `decor/` розкладки не знають: ширину тексту й поля задає секція через `className`.
+Токени розкладки: відступи `gutter`, `gutter-md`, `gutter-sm`, `section`, `section-sm`, висоти `header`, `header-compact`, `strip`, `hero-min`, `hero-max`, розміри `yantra*`, ширини `container-hero`, `container-lead`, `container-sub`, пропорція `aspect-cover` (обкладинка кейсу). Їх використовують лише на рівні сторінки: у `src/app/page.tsx` і в `src/components/sections/*`. Компоненти в `ui/`, `forms/` і `decor/` розкладки не знають: ширину тексту й поля задає секція через `className`.
 
 ## Компоненти
 - `src/components/ui/`: компоненти системи. Кнопка (`Button`), `NavLink`, `LangSwitcher`, `Burger`, `Logo`, `Divider`, `Text`, `Card`, `ContactLink`, поля форми (`Input`, `Textarea`, `Select`, `Checkbox`) із підписом `FieldError` і зведенням `ErrorSummary`. Кожен інтерактивний компонент має стани default, hover, focus-visible і disabled та історію в Storybook (`*.stories.tsx`, `title` латиницею: `Components/Button`).
@@ -33,7 +33,7 @@
 - Змінили компонент системи: оновіть його історію й сторінку «Токени» в Storybook.
 
 ## Сторінки й layout
-- Шапка й футер підключаються лише в `src/app/layout.tsx` (серверний, без `'use client'`). У `page.tsx` їх немає. Сторінки: `/`, `/about`, `/contact`, `/consultations` і російська версія під `/ru`. Мова береться з адреси (`src/i18n/LangShell.tsx`), тексти секцій лежать парами uk/ru у файлах секцій.
+- Шапка й футер підключаються лише в `src/app/layout.tsx` (серверний, без `'use client'`). У `page.tsx` їх немає. Сторінки: `/`, `/about`, `/contact`, `/consultations`, `/work`, `/work/<slug>` і російська версія під `/ru`. Адмінка `/keystatic` без шапки й футера (`SiteChrome`). Мова береться з адреси (`src/i18n/LangShell.tsx`), тексти секцій лежать парами uk/ru у файлах секцій.
 - Кожна сторінка збігається зі своїм описом у `docs/*.md` за складом, порядком і `id` секцій. Змінили секцію чи `id`: оновіть опис.
 - Головна показує «Про мене» першим екраном; посилання «Дізнатися більше» зменшує фото, піднімає його вгору й розкриває історію під ним («Мій шлях», три блоки). `/about` показує той самий блок так само, окремою сторінкою.
 
@@ -73,3 +73,9 @@
 - Шапка й футер, меню на чотирьох ширинах: `docs/layout.md`.
 - Сторінка «Про мене» (`/about`): `docs/about.md`.
 - Сторінка «Контакти» (`/contact`): `docs/contact.md`.
+- Сторінка «Роботи» (`/work`), кейси й адмінка Keystatic: `docs/work.md`.
+
+## Keystatic і кейси
+- Кейси (колекція `work`) редагуються в `/keystatic`; конфіг `keystatic.config.ts`, файли `content/work/*.mdoc`, читання `src/lib/work.ts`. Ключі полів не міняти: від них залежать наявні кейси. Підписи й підказки в адмінці англійською.
+- Режим сховища: на живому сайті й у будь-якій збірці GitHub (репозиторій `GITHUB_REPO`, збереження в `main`); у `next dev` локальний, GitHub-режим локально лише з `NEXT_PUBLIC_KEYSTATIC_GITHUB=1`. Змінні `KEYSTATIC_*` не відкриваємо й не показуємо; збірка проходить і без них (обробник адмінки створюється при першому запиті).
+- Чернетки (`draft`) не потрапляють у список, сторінки, sitemap; їх видно лише в `/preview/work/<slug>` у режимі превʼю. Нова публікація запускає нову збірку на Vercel.

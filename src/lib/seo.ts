@@ -7,8 +7,9 @@ export const SITE_URL = "https://artha-earth.vercel.app";
 export const SITE_NAME = "Artha & Earth";
 
 /** Сторінки, що мають обидві мови: адреса без префікса мови. */
-export const PAGES = ["/", "/about", "/consultations", "/contact"] as const;
-export type PagePath = (typeof PAGES)[number];
+export const PAGES = ["/", "/about", "/consultations", "/contact", "/work"] as const;
+/** Сторінка зі списку або окремий кейс (/work/slug). */
+export type PagePath = (typeof PAGES)[number] | `/work/${string}`;
 
 const LOCALE = { uk: "uk_UA", ru: "ru_RU" } as const;
 
@@ -19,6 +20,7 @@ export function pageMetadata({
   title,
   description,
   absoluteTitle = false,
+  image,
 }: {
   lang: Lang;
   path: PagePath;
@@ -26,6 +28,8 @@ export function pageMetadata({
   description: string;
   /** true: заголовок без суфікса (головна). */
   absoluteTitle?: boolean;
+  /** Своя картинка превʼю (адреса від кореня): інакше береться opengraph-image. */
+  image?: string;
 }): Metadata {
   const url = localePath(lang, path);
   return {
@@ -43,7 +47,8 @@ export function pageMetadata({
       url,
       locale: LOCALE[lang],
       alternateLocale: LOCALE[lang === "uk" ? "ru" : "uk"],
+      ...(image ? { images: [image] } : {}),
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, ...(image ? { images: [image] } : {}) },
   };
 }
