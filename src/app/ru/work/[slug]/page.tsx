@@ -4,7 +4,9 @@ import { getWork, listWork } from "@/lib/work";
 import { WorkCasePage } from "@/components/pages/work";
 
 export async function generateStaticParams() {
-  return (await listWork()).map((w) => ({ slug: w.slug }));
+  const slugs = (await listWork()).map((w) => ({ slug: w.slug }));
+  // Cache Components вимагає хоча б один результат; без кейсів це адреса, що дає 404.
+  return slugs.length ? slugs : [{ slug: "none" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/ru/work/[slug]">): Promise<Metadata> {
