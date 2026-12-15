@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   },
   // Keystatic відкриває адмінку за 127.0.0.1 під час входу через GitHub
   allowedDevOrigins: ["127.0.0.1"],
+  // кейси читаються з файлів content/work: на Vercel вони мають потрапити у збірку функцій
+  outputFileTracingIncludes: { "/**": ["./content/**/*"] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

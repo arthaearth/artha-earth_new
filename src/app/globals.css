@@ -110,6 +110,7 @@
   --text-logo-tag--letter-spacing: 0.26em;
 
   /* ---- Відступи (база Tailwind 4px лишається; це іменовані ролі) ---- */
+  --aspect-cover: 16 / 10; /* обкладинка кейсу */
   --spacing-gutter: 6.25rem; /* бічне поле сторінки, десктоп */
   --spacing-gutter-md: 2rem; /* планшет */
   --spacing-gutter-sm: 1.25rem; /* телефон */
