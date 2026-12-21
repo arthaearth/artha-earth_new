@@ -285,9 +285,8 @@
     opacity: 0;
   }
   &:hover::after, &:focus-within::after { opacity: 1; }
-  @media (prefers-reduced-motion: no-preference) {
-    &::after { transition: opacity var(--card-shimmer-duration) var(--reveal-ease); }
-  }
+  /* сяйво лише проявляється (без руху), тому плавне й при «менше руху» */
+  &::after { transition: opacity var(--card-shimmer-duration) var(--reveal-ease); }
 }
 /* Заливки об'ємних кнопок: золота й темна (як медальйон піктограм). Межа й текст задаються класами кнопки. */
 @utility button-gold {
@@ -366,18 +365,19 @@
 }
 
 /* Вихід першого екрана. Елементи з data-intro ховає CSS ще до скрипта, тому екран не блимає; їх показує GSAP (useIntro).
-   Якщо скрипт не запустився, через --intro-duration + --intro-failsafe вони зʼявляться самі. «Менше руху»: нічого не ховається.
+   Якщо скрипт не запустився, через --intro-duration + --intro-failsafe вони зʼявляться самі.
+   «Менше руху»: елементи лише плавно проявляються, без зсувів і розкриття (clip-path лише в блоці з рухом).
    Лінія розкривається зліва направо, фото (media) згори вниз; слова заголовка мають власний градієнт тексту, бо під час руху кожне слово окремий шар. */
 @keyframes intro-failsafe { to { opacity: 1; } }
 @keyframes intro-failsafe-clip { to { opacity: 1; clip-path: inset(0% 0% 0% 0%); } }
+[data-intro] { opacity: 0; animation: intro-failsafe 1ms linear calc(var(--intro-duration) + var(--intro-failsafe)) forwards; }
 @media (prefers-reduced-motion: no-preference) {
-  [data-intro] { opacity: 0; animation: intro-failsafe 1ms linear calc(var(--intro-duration) + var(--intro-failsafe)) forwards; }
   [data-intro="divider"] { opacity: 1; clip-path: inset(0% 100% 0% 0%); animation-name: intro-failsafe-clip; }
   [data-intro="media"] { opacity: 1; clip-path: inset(0% 0% 100% 0%); animation-name: intro-failsafe-clip; }
-  [data-intro][data-intro-state] { animation: none; }
-  [data-intro][data-intro-state="done"] { opacity: 1; }
-  [data-intro="divider"][data-intro-state="done"],
-  [data-intro="media"][data-intro-state="done"] { clip-path: none; }
 }
+[data-intro][data-intro-state] { animation: none; }
+[data-intro][data-intro-state="done"] { opacity: 1; }
+[data-intro="divider"][data-intro-state="done"],
+[data-intro="media"][data-intro-state="done"] { clip-path: none; }
 [data-word] { background: inherit; -webkit-background-clip: text; background-clip: text; }
 

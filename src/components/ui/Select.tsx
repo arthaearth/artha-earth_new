@@ -46,7 +46,7 @@ export function Select({ label, options, placeholder, hint, error, onPaper, clas
           defaultValue={defaultValue}
           onChange={handleChange}
           className={[
-            "min-h-control w-full scroll-mt-32 appearance-none text-body-sm transition duration-200 ease-out motion-reduce:transition-none outline-2 outline-transparent disabled:cursor-not-allowed disabled:opacity-45",
+            "min-h-control w-full scroll-mt-32 appearance-none text-body-sm transition duration-200 ease-out outline-2 outline-transparent disabled:cursor-not-allowed disabled:opacity-45",
             border,
             text,
             onPaper

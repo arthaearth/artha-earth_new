@@ -14,7 +14,7 @@ import { tokenBezier, tokenNumber, tokenPixels, tokenSeconds } from "./tokens";
  *  - `media`: фото розкривається згори вниз.
  * Усередині фото `data-parallax` повільно зсувається за прокруткою.
  * Ховаємо лише те, що нижче першого екрана: усе, що вже на екрані або вище (повернення на сторінку, відновлена прокрутка), лишається видимим.
- * Без скрипта чи при «менше руху» нічого не ховається. Тривалості, відстань і крива: `--reveal-*` і `--parallax-shift` у `@theme`.
+ * Без скрипта нічого не ховається. При «менше руху» елементи лише плавно проявляються: без зсувів, розкриття, паралаксу й безперервних SVG-анімацій. Тривалості, відстань і крива: `--reveal-*` і `--parallax-shift` у `@theme`.
  */
 export function ScrollReveal() {
   const pathname = usePathname();
@@ -22,8 +22,14 @@ export function ScrollReveal() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const dist = tokenPixels("--reveal-distance");
+      // «Менше руху» (calm): без зсувів, розкриття й паралаксу; лишається лише плавне проявлення.
+      mm.add({ move: "(prefers-reduced-motion: no-preference)", calm: "(prefers-reduced-motion: reduce)" }, (context) => {
+        const calm = Boolean(context.conditions?.calm);
+        if (calm) {
+          // безперервні SVG-анімації (димка янтри) зупиняємо на початковому кадрі
+          document.querySelectorAll("svg").forEach((svg) => svg.pauseAnimations());
+        }
+        const dist = calm ? 0 : tokenPixels("--reveal-distance");
         const dur = tokenSeconds("--reveal-duration");
         const drawDur = tokenSeconds("--reveal-draw-duration");
         const mediaDur = tokenSeconds("--reveal-media-duration");
@@ -56,11 +62,13 @@ export function ScrollReveal() {
               snap: () => release(words),
             });
           } else if (k === "draw" || k === "media") {
-            const from = k === "draw" ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 100% 0%)";
-            gsap.set(el, { clipPath: from });
+            const length = k === "draw" ? drawDur : mediaDur;
+            // з рухом лінія й фото розкриваються; при «менше руху» лише проявляються
+            gsap.set(el, calm ? { opacity: 0 } : { clipPath: k === "draw" ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 100% 0%)" });
             pending.push({
               el,
-              play: () => gsap.to(el, { clipPath: "inset(0% 0% 0% 0%)", duration: k === "draw" ? drawDur : mediaDur, ease, onComplete: () => release([el]) }),
+              play: () =>
+                gsap.to(el, { ...(calm ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }), duration: length, ease, onComplete: () => release([el]) }),
               snap: () => release([el]),
             });
           } else {
@@ -102,7 +110,7 @@ export function ScrollReveal() {
         // фото трохи рухається за прокруткою: збільшення з запасом, щоб краї не відкривалися
         for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"))) {
           const frame = el.parentElement;
-          if (!frame || shift === 0) continue;
+          if (!frame || shift === 0 || calm) continue;
           gsap.fromTo(
             el,
             { yPercent: -shift, scale: 1 + (shift * 2.2) / 100 },

@@ -7,7 +7,7 @@ import { useLang } from "@/i18n/LangContext";
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & { open?: boolean };
 
 const bar =
-  "absolute left-2 right-2 h-px bg-accent-soft rounded-hairline transition-all duration-300 group-hover:bg-ink";
+  "absolute left-2 right-2 h-px bg-accent-soft rounded-hairline transition-all duration-300 motion-reduce:transition-none group-hover:bg-ink";
 
 export function Burger({ open = false, className, ...rest }: Props) {
   const t = UI[useLang()];

@@ -158,7 +158,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
             className="mt-3 inline-flex min-h-touch items-center gap-2 text-body font-semibold text-accent-deep hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
           >
             <span className="underline underline-offset-4">{open ? UI.less : UI.more}</span>
-            <svg aria-hidden="true" viewBox="0 0 12 8" className={["w-3 transition-transform", open ? "rotate-180" : ""].join(" ")} fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg aria-hidden="true" viewBox="0 0 12 8" className={["w-3 transition-transform motion-reduce:transition-none", open ? "rotate-180" : ""].join(" ")} fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M1 1.5l5 5 5-5" />
             </svg>
           </button>

@@ -75,7 +75,7 @@ export function SiteHeader() {
   return (
     <header
       className={[
-        "fixed inset-x-0 top-0 z-50 grid items-center px-gutter-sm transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 grid items-center px-gutter-sm transition-all duration-300 motion-reduce:transition-colors",
         "grid-cols-bar-sm md:px-gutter-md lg:grid-cols-bar xl:px-gutter",
         scrolled ? "h-header-compact" : "h-header",
         bg,
@@ -103,7 +103,7 @@ export function SiteHeader() {
         aria-hidden={!open}
         className={[
           "absolute left-0 right-0 top-full flex flex-col border-b border-line/35 bg-canvas-deep px-gutter-sm pb-6 pt-1 shadow-menu transition-all duration-300 md:px-gutter-md lg:hidden",
-          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
+          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0 motion-reduce:translate-y-0",
         ].join(" ")}
       >
         <nav aria-label={t.mobile} className="flex flex-col">

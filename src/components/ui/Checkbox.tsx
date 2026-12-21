@@ -19,7 +19,7 @@ export function Checkbox({ children, error, className, id, ...rest }: Props) {
           className={[
             "mt-0.5 size-6 shrink-0 cursor-pointer rounded-hairline border bg-canvas-deep accent-accent scheme-dark",
             // стани: наведення на підпис світлить межу, натискання трохи стискає, фокус зʼявляється плавно (200 мс)
-            "transition duration-200 ease-out motion-reduce:transition-none motion-safe:active:scale-90 outline-2 outline-offset-2 outline-transparent",
+            "transition duration-200 ease-out motion-safe:active:scale-90 outline-2 outline-offset-2 outline-transparent",
             error ? "border-danger" : "border-ink-muted group-hover/check:border-ink-soft",
             "focus-visible:outline-accent-soft",
             "disabled:cursor-not-allowed",

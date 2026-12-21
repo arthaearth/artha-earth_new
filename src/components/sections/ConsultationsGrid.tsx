@@ -326,7 +326,7 @@ export function ConsultationsGrid({ lang, embedded = false }: { lang: Lang; embe
                   >
                     <summary className="inline-flex min-h-touch cursor-pointer list-none items-center gap-2 text-body-sm font-medium text-accent-bright underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">
                       {d.topics.label}
-                      <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
+                      <span aria-hidden="true" className="transition-transform motion-reduce:transition-none group-open:rotate-180">⌄</span>
                     </summary>
                     <ul className="mt-2 grid gap-2 text-body-sm text-ink-soft text-lift">
                       {d.topics.items.map((t) => (

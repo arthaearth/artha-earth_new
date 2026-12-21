@@ -22,7 +22,7 @@ export type ButtonProps = AsButton | AsLink;
 const base =
   "group/button inline-flex items-center justify-center rounded-control max-w-full text-center md:max-w-none md:whitespace-nowrap " +
   // стани плавні й короткі (200 мс): наведення піднімає на 1 px, натискання «вдавлює»; рух лише без «менше руху»
-  "transition duration-200 ease-out motion-reduce:transition-none " +
+  "transition duration-200 ease-out " +
   "motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-98 " +
   "outline-2 outline-offset-4 outline-transparent " +
   "disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:cursor-not-allowed aria-disabled:opacity-45 " +
@@ -73,7 +73,7 @@ export function Button(props: ButtonProps) {
   const content = (
     <>
       {children}
-      {withArrow && <Arrow className={`absolute top-1/2 -translate-y-1/2 transition-transform duration-200 ease-out motion-reduce:transition-none motion-safe:group-hover/button:translate-x-1 motion-safe:group-focus-visible/button:translate-x-1 ${arrowPos[size]}`} />}
+      {withArrow && <Arrow className={`absolute top-1/2 -translate-y-1/2 transition-transform duration-200 ease-out motion-safe:group-hover/button:translate-x-1 motion-safe:group-focus-visible/button:translate-x-1 ${arrowPos[size]}`} />}
     </>
   );
 

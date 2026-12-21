@@ -29,7 +29,7 @@ export function Textarea({ label, hint, error, onPaper, className, id, ...rest }
         aria-invalid={error ? "true" : undefined}
         aria-describedby={noteId}
         className={[
-          "min-h-32 scroll-mt-32 resize-y text-body-sm transition duration-200 ease-out motion-reduce:transition-none outline-2 outline-transparent disabled:cursor-not-allowed disabled:opacity-45",
+          "min-h-32 scroll-mt-32 resize-y text-body-sm transition duration-200 ease-out outline-2 outline-transparent disabled:cursor-not-allowed disabled:opacity-45",
           border,
           onPaper
             ? "rounded-none border-0 border-b bg-transparent px-0 py-3 text-ink-on-paper placeholder:text-ink-on-paper-muted hover:border-accent-deep active:bg-ink-on-paper/5 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"

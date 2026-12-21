@@ -32,7 +32,7 @@ const TEXT = {
   },
 } satisfies Record<Lang, object>;
 
-const rays = "pointer-events-none absolute mix-blend-screen h-auto rays-tint motion-reduce:animate-none";
+const rays = "pointer-events-none absolute mix-blend-screen h-auto rays-tint motion-reduce:animate-none md:motion-reduce:animate-none";
 
 /** Перший екран: складається з компонентів системи (Text, Button, Divider) і декору. */
 export function Hero({ lang }: { lang: Lang }) {

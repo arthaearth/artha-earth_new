@@ -8,7 +8,7 @@ import { tokenBezier, tokenPixels, tokenSeconds } from "./tokens";
 // Ролі елементів першого екрана (`data-intro`), у порядку появи: label, title, divider, text, actions; media йде паралельно.
 
 /**
- * Вихід першого екрана при відкритті сторінки: мітка, заголовок по словах, лінія, текст, кнопки; фото розкривається згори вниз.
+ * Вихід першого екрана при відкритті сторінки (при «менше руху» лише проявлення без зсувів): мітка, заголовок по словах, лінія, текст, кнопки; фото розкривається згори вниз.
  * Усе вкладається в `--intro-duration`. До початку анімації елементи сховані CSS (`[data-intro]` у `globals.css`), тому екран не блимає;
  * при «менше руху» нічого не ховається й не рухається. Без скрипта CSS сам покаже елементи із запасом `--intro-failsafe`.
  */
@@ -19,7 +19,9 @@ export function useIntro(scope: RefObject<HTMLElement | null>, enabled = true) {
       const root = scope.current;
       if (!enabled || !root) return;
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // «Менше руху» (calm): лише плавне проявлення, без зсувів і розкриття; вихід той самий за часом.
+      mm.add({ move: "(prefers-reduced-motion: no-preference)", calm: "(prefers-reduced-motion: reduce)" }, (context) => {
+        const calm = Boolean(context.conditions?.calm);
         const all = Array.from(root.querySelectorAll<HTMLElement>("[data-intro]"));
         if (all.length === 0 || played.current) return;
         // Кнопки й посилання мають власні CSS-переходи: на час виходу вимикаємо їх, щоб вони не змагалися з GSAP.
@@ -30,7 +32,7 @@ export function useIntro(scope: RefObject<HTMLElement | null>, enabled = true) {
         }
 
         const total = tokenSeconds("--intro-duration");
-        const dist = tokenPixels("--reveal-distance");
+        const dist = calm ? 0 : tokenPixels("--reveal-distance");
         const ease = CustomEase.create("intro", tokenBezier("--reveal-ease"));
         const shown = (role: string) =>
           all.filter((el) => el.dataset.intro === role && el.getClientRects().length > 0);
@@ -51,7 +53,9 @@ export function useIntro(scope: RefObject<HTMLElement | null>, enabled = true) {
         });
 
         shown("divider").forEach((el) =>
-          tl.fromTo(el, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7 }, 0.5),
+          calm
+            ? tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.7 }, 0.5)
+            : tl.fromTo(el, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7 }, 0.5),
         );
 
         shown("text").forEach((el, i) => tl.fromTo(el, fade, { opacity: 1, y: 0 }, 0.6 + i * 0.12));
@@ -66,7 +70,9 @@ export function useIntro(scope: RefObject<HTMLElement | null>, enabled = true) {
         });
 
         shown("media").forEach((el) =>
-          tl.fromTo(el, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2 }, 0),
+          calm
+            ? tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 1.2 }, 0)
+            : tl.fromTo(el, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2 }, 0),
         );
 
         if (total > 0) tl.duration(total);
