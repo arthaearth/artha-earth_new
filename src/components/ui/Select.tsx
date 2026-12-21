@@ -46,12 +46,12 @@ export function Select({ label, options, placeholder, hint, error, onPaper, clas
           defaultValue={defaultValue}
           onChange={handleChange}
           className={[
-            "min-h-control w-full scroll-mt-32 appearance-none text-body-sm transition-colors disabled:cursor-not-allowed disabled:opacity-45",
+            "min-h-control w-full scroll-mt-32 appearance-none text-body-sm transition duration-200 ease-out motion-reduce:transition-none outline-2 outline-transparent disabled:cursor-not-allowed disabled:opacity-45",
             border,
             text,
             onPaper
-              ? "rounded-none border-0 border-b bg-transparent px-0 pr-8 hover:border-accent-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
-              : "rounded-control border bg-canvas-deep px-4 pr-12 hover:border-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft focus-visible:border-accent-soft",
+              ? "rounded-none border-0 border-b bg-transparent px-0 pr-8 hover:border-accent-deep active:bg-ink-on-paper/5 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
+              : "rounded-control border bg-canvas-deep px-4 pr-12 hover:border-ink-soft focus-visible:outline-offset-2 focus-visible:outline-accent-soft focus-visible:border-accent-soft",
           ].join(" ")}
           {...rest}
         >

@@ -28,11 +28,11 @@ export function Input({ label, hint, error, onPaper, className, id, ...rest }: P
         aria-invalid={error ? "true" : undefined}
         aria-describedby={noteId}
         className={[
-          "min-h-control scroll-mt-32 transition-colors text-body-sm disabled:cursor-not-allowed disabled:opacity-45",
+          "min-h-control scroll-mt-32 text-body-sm transition duration-200 ease-out motion-reduce:transition-none outline-2 outline-transparent disabled:cursor-not-allowed disabled:opacity-45",
           border,
           onPaper
-            ? "rounded-none border-0 border-b bg-transparent px-0 text-ink-on-paper placeholder:text-ink-on-paper-muted hover:border-accent-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
-            : "rounded-control border bg-canvas-deep/60 px-4 text-ink placeholder:text-ink-muted hover:border-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft focus-visible:border-accent-soft",
+            ? "rounded-none border-0 border-b bg-transparent px-0 text-ink-on-paper placeholder:text-ink-on-paper-muted hover:border-accent-deep active:bg-ink-on-paper/5 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
+            : "rounded-control border bg-canvas-deep/60 px-4 text-ink placeholder:text-ink-muted hover:border-ink-soft active:bg-canvas-deep/80 focus-visible:bg-canvas-deep focus-visible:outline-offset-2 focus-visible:outline-accent-soft focus-visible:border-accent-soft",
         ].join(" ")}
         {...rest}
       />

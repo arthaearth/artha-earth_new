@@ -29,11 +29,11 @@ export function Textarea({ label, hint, error, onPaper, className, id, ...rest }
         aria-invalid={error ? "true" : undefined}
         aria-describedby={noteId}
         className={[
-          "min-h-32 scroll-mt-32 resize-y text-body-sm transition-colors disabled:cursor-not-allowed disabled:opacity-45",
+          "min-h-32 scroll-mt-32 resize-y text-body-sm transition duration-200 ease-out motion-reduce:transition-none outline-2 outline-transparent disabled:cursor-not-allowed disabled:opacity-45",
           border,
           onPaper
-            ? "rounded-none border-0 border-b bg-transparent px-0 py-3 text-ink-on-paper placeholder:text-ink-on-paper-muted hover:border-accent-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
-            : "rounded-control border bg-canvas-deep/60 px-4 py-3 text-ink placeholder:text-ink-muted hover:border-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft focus-visible:border-accent-soft",
+            ? "rounded-none border-0 border-b bg-transparent px-0 py-3 text-ink-on-paper placeholder:text-ink-on-paper-muted hover:border-accent-deep active:bg-ink-on-paper/5 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
+            : "rounded-control border bg-canvas-deep/60 px-4 py-3 text-ink placeholder:text-ink-muted hover:border-ink-soft active:bg-canvas-deep/80 focus-visible:bg-canvas-deep focus-visible:outline-offset-2 focus-visible:outline-accent-soft focus-visible:border-accent-soft",
         ].join(" ")}
         {...rest}
       />

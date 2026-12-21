@@ -36,11 +36,11 @@ export function WorkList({ lang, items }: { lang: Lang; items: WorkItem[] }) {
             <li key={w.slug} className="flex" data-reveal="slide" data-reveal-order={i % 4}>
               <a
                 href={localePath(lang, `/work/${w.slug}`)}
-                className="card-glass card-shimmer group/card flex w-full flex-col overflow-hidden rounded-card shadow-card-emboss focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
+                className="card-glass card-shimmer group/card flex w-full flex-col overflow-hidden rounded-card shadow-card-emboss transition duration-300 ease-out motion-reduce:transition-none motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-safe:active:scale-99 outline-2 outline-offset-4 outline-transparent focus-visible:outline-accent-soft"
               >
                 {w.cover && (
                   <span className="relative block aspect-cover w-full overflow-hidden">
-                    <Image src={w.cover} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" className="object-cover transition duration-500 group-hover/card:scale-105" />
+                    <Image src={w.cover} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" className="object-cover transition duration-300 ease-out motion-reduce:transition-none motion-safe:group-hover/card:scale-105 motion-safe:group-focus-visible/card:scale-105" />
                   </span>
                 )}
                 <span className="flex flex-1 flex-col p-6 md:p-8">
@@ -51,7 +51,10 @@ export function WorkList({ lang, items }: { lang: Lang; items: WorkItem[] }) {
                   <Text variant="title" as="h2" className="mt-3">{w.title}</Text>
                   <Divider className="mt-4 max-w-20" />
                   <span className="mt-5 text-body-sm text-ink-soft text-lift">{w.summary}</span>
-                  <span className="mt-6 text-nav font-medium uppercase text-accent-soft">{t.open} →</span>
+                  <span className="mt-6 text-nav font-medium uppercase text-accent-soft">
+                    {t.open}{" "}
+                    <span aria-hidden="true" className="inline-block transition-transform duration-200 ease-out motion-reduce:transition-none motion-safe:group-hover/card:translate-x-1 motion-safe:group-focus-visible/card:translate-x-1">→</span>
+                  </span>
                 </span>
               </a>
             </li>

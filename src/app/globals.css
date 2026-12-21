@@ -197,7 +197,7 @@
   --animate-rays-2-sm: rays-play-2-m 41s ease-in-out infinite alternate;
   --animate-scroll-cue: scroll-cue 2.4s ease-in-out infinite;
   --animate-line-glow: line-glow 38s linear infinite;
-  --card-shimmer-duration: 350ms; /* плавність сяйва картки при наведенні */
+  --card-shimmer-duration: 300ms; /* плавність сяйва картки при наведенні */
 
   @keyframes orbit-cw { to { transform: rotate(360deg); } }
   @keyframes orbit-ccw { to { transform: rotate(-360deg); } }
