@@ -10,6 +10,7 @@ import { GoldIcon, GoldIconDefs, type GoldIconName } from "../decor/GoldIcon";
 import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
+import { IntroSequence } from "../motion/IntroSequence";
 
 /** Назви збігаються зі списком напрямів форми (DIRECTIONS), щоб «Обрати напрям» підставляв його у форму. */
 type Topics = { label: string; items: string[]; note?: string };
@@ -245,6 +246,8 @@ export function ConsultationsGrid({ lang, embedded = false }: { lang: Lang; embe
     window.addEventListener("pageshow", onShow);
     return () => window.removeEventListener("pageshow", onShow);
   }, []);
+  // на головній блок нижче першого екрана й з'являється при прокручуванні, на власній сторінці це перший екран
+  const head = (role: string, reveal: string) => (embedded ? { "data-reveal": reveal } : { "data-intro": role });
   return (
     <section
       id="services"
@@ -269,13 +272,15 @@ export function ConsultationsGrid({ lang, embedded = false }: { lang: Lang; embe
         <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-canvas to-canvas/0" />
       </div>
 
-      <div className="pt-8 md:pt-section-sm lg:pt-16">
-        <Text variant="eyebrow" data-reveal="slide">{t.eyebrow}</Text>
-        <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3" data-reveal="slide">
-          {t.title}
-        </Text>
-        <Divider className="mt-6 max-w-56" data-reveal="draw" />
-      </div>
+      <IntroSequence enabled={!embedded}>
+        <div className="pt-8 md:pt-section-sm lg:pt-16">
+          <Text variant="eyebrow" {...head("label", "slide")}>{t.eyebrow}</Text>
+          <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3" {...head("title", "slide")}>
+            {t.title}
+          </Text>
+          <Divider className="mt-6 max-w-56" {...head("divider", "draw")} />
+        </div>
+      </IntroSequence>
 
       <ul className={["mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-6 lg:gap-8", openTopics ? "items-start" : ""].join(" ")}>
         {t.cards.map((c, i) => {

@@ -4,6 +4,7 @@ import { SriYantra } from "../decor/SriYantra";
 import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
+import { IntroSequence } from "../motion/IntroSequence";
 import type { Lang } from "@/i18n";
 
 const TEXT = {
@@ -84,19 +85,20 @@ export function Hero({ lang }: { lang: Lang }) {
       </div>
       <GoldDust />
 
+      <IntroSequence>
       <div className="relative z-10 my-auto flex max-w-hero flex-col px-gutter-sm py-12 md:px-gutter-md md:py-0 xl:px-gutter">
-        <Text variant="eyebrow">{t.eyebrow}</Text>
-        <Text variant="display" className="mb-6 mt-5">{t.title}</Text>
-        <Text variant="lead" className="max-w-lead">
+        <Text variant="eyebrow" data-intro="label">{t.eyebrow}</Text>
+        <Text variant="display" className="mb-6 mt-5" data-intro="title">{t.title}</Text>
+        <Text variant="lead" className="max-w-lead" data-intro="text">
           {t.lead.map((l) => (
             <span key={l} className="block">{l}</span>
           ))}
         </Text>
-        <Text variant="body" className="mt-5 max-w-sub">
+        <Text variant="body" className="mt-5 max-w-sub" data-intro="text">
           {t.body}
         </Text>
-        <Text variant="quote" className="mt-8">{t.quote[0]} <span className="block">{t.quote[1]}</span></Text>
-        <div className="mt-10 flex flex-wrap items-center gap-4 md:gap-9">
+        <Text variant="quote" className="mt-8" data-intro="text">{t.quote[0]} <span className="block">{t.quote[1]}</span></Text>
+        <div className="mt-10 flex flex-wrap items-center gap-4 md:gap-9" data-intro="actions">
           <Button href="#booking" withArrow className="w-full md:w-auto">{t.book}</Button>
           <Button href="#approach" variant="outline" className="w-full md:w-auto">{t.approach}</Button>
         </div>
@@ -108,10 +110,10 @@ export function Hero({ lang }: { lang: Lang }) {
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="pointer-events-none absolute inset-x-0 bottom-full mx-auto mb-4 hidden size-6 animate-scroll-cue text-accent motion-reduce:animate-none md:block">
           <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span className="whitespace-nowrap text-caption-fluid font-medium uppercase text-warm md:text-caption">
+        <span className="whitespace-nowrap text-caption-fluid font-medium uppercase text-warm md:text-caption" data-intro="text">
           {t.years}
         </span>
-        <ul className="lg:col-start-2 flex flex-nowrap gap-list whitespace-nowrap text-caption-fluid font-medium uppercase text-warm md:text-caption">
+        <ul className="lg:col-start-2 flex flex-nowrap gap-list whitespace-nowrap text-caption-fluid font-medium uppercase text-warm md:text-caption" data-intro="text">
           {t.directions.map((d, i) => (
             <li key={d} className="flex gap-list">
               {i > 0 && <span aria-hidden="true" className="font-bold text-ink-muted">·</span>}
@@ -120,6 +122,7 @@ export function Hero({ lang }: { lang: Lang }) {
           ))}
         </ul>
       </div>
+      </IntroSequence>
     </section>
   );
 }

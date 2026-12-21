@@ -4,6 +4,7 @@ import { localePath, type Lang } from "@/i18n";
 import { CATEGORY_LABEL, type WorkItem } from "@/lib/work";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
+import { IntroSequence } from "../motion/IntroSequence";
 
 const TEXT = {
   uk: { back: "Усі кейси", draft: "Чернетка", preview: "Режим превʼю: цей кейс бачите лише ви.", exit: "Вийти з превʼю", cta: "Записатися на консультацію" },
@@ -60,21 +61,23 @@ export function WorkCase({ lang, item, content, preview }: Props) {
           <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover opacity-45" />
           <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/70 to-canvas" />
         </div>
+        <IntroSequence>
         <div className="pt-8 md:pt-12">
-          <a href={localePath(lang, "/work")} className="inline-flex min-h-touch items-center text-nav font-medium uppercase text-accent-soft hover:underline hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">← {t.back}</a>
-          <Text variant="eyebrow" className="mt-6" data-reveal="slide">
+          <a data-intro="text" href={localePath(lang, "/work")} className="inline-flex min-h-touch items-center text-nav font-medium uppercase text-accent-soft hover:underline hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">← {t.back}</a>
+          <Text variant="eyebrow" className="mt-6" data-intro="label">
             {CATEGORY_LABEL[lang][item.category] ?? item.category}
             {item.year ? ` · ${item.year}` : ""}
           </Text>
-          <Text variant="display" as="h1" id="case-title" className="mt-3 max-w-hero" data-reveal="slide">{item.title}</Text>
-          <Divider className="mt-6 max-w-56" data-reveal="draw" />
-          <Text variant="lead" className="mt-6 max-w-lead" data-reveal="slide">{item.summary}</Text>
+          <Text variant="display" as="h1" id="case-title" className="mt-3 max-w-hero" data-intro="title">{item.title}</Text>
+          <Divider className="mt-6 max-w-56" data-intro="divider" />
+          <Text variant="lead" className="mt-6 max-w-lead" data-intro="text">{item.summary}</Text>
         </div>
         {item.cover && (
-          <div className="relative mt-10 aspect-cover w-full overflow-hidden rounded-card shadow-card-emboss" data-reveal="slide">
+          <div className="relative mt-10 aspect-cover w-full overflow-hidden rounded-card shadow-card-emboss" data-intro="media">
             <Image src={item.cover} alt="" fill priority sizes="100vw" className="object-cover" />
           </div>
         )}
+        </IntroSequence>
         <div className="mt-10 max-w-sub md:mt-14" data-reveal="slide">
           <DocumentRenderer document={content} renderers={renderers} componentBlocks={{}} />
         </div>

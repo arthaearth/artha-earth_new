@@ -127,6 +127,9 @@
   --reveal-ease: cubic-bezier(0.22, 0.8, 0.26, 1);
   --reveal-draw-duration: 900ms; /* золота лінія «малюється» зліва направо */
   --reveal-stagger: 220ms; /* пауза між сусідніми блоками ряду (кроки, картки) */
+  /* ---- Рух: вихід першого екрана при відкритті сторінки ---- */
+  --intro-duration: 1400ms; /* увесь вихід: мітка, заголовок по словах, текст, кнопки, фото */
+  --intro-failsafe: 2000ms; /* запас понад тривалість: якщо скрипт не запустився, елементи все одно зʼявляться */
   --spacing-hero-min: 53.4375rem;
   --spacing-hero-max: 62.5rem;
   --spacing-yantra: 35.5625rem;
@@ -354,6 +357,22 @@
   background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--color-canvas) 70%, var(--color-line-glow) 30%), var(--color-canvas-deep) 72%);
   border: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent);
 }
+
+/* Вихід першого екрана. Елементи з data-intro ховає CSS ще до скрипта, тому екран не блимає; їх показує GSAP (useIntro).
+   Якщо скрипт не запустився, через --intro-duration + --intro-failsafe вони зʼявляться самі. «Менше руху»: нічого не ховається.
+   Лінія розкривається зліва направо, фото (media) згори вниз; слова заголовка мають власний градієнт тексту, бо під час руху кожне слово окремий шар. */
+@keyframes intro-failsafe { to { opacity: 1; } }
+@keyframes intro-failsafe-clip { to { opacity: 1; clip-path: inset(0% 0% 0% 0%); } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro] { opacity: 0; animation: intro-failsafe 1ms linear calc(var(--intro-duration) + var(--intro-failsafe)) forwards; }
+  [data-intro="divider"] { opacity: 1; clip-path: inset(0% 100% 0% 0%); animation-name: intro-failsafe-clip; }
+  [data-intro="media"] { opacity: 1; clip-path: inset(0% 0% 100% 0%); animation-name: intro-failsafe-clip; }
+  [data-intro][data-intro-state] { animation: none; }
+  [data-intro][data-intro-state="done"] { opacity: 1; }
+  [data-intro="divider"][data-intro-state="done"],
+  [data-intro="media"][data-intro-state="done"] { clip-path: none; }
+}
+[data-intro-word] { background: inherit; -webkit-background-clip: text; background-clip: text; }
 
 /* Поява при прокручуванні. Елемент із data-reveal (slide: піднімається й проявляється, fade: лише проявляється) ховає й показує скрипт RevealOnScroll;
    без скрипта чи при «менше руху» нічого не ховається. Перший екран не анімується. */

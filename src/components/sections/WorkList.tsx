@@ -3,6 +3,7 @@ import { localePath, type Lang } from "@/i18n";
 import { CATEGORY_LABEL, type WorkItem } from "@/lib/work";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
+import { IntroSequence } from "../motion/IntroSequence";
 
 const TEXT = {
   uk: { eyebrow: "Роботи", title: "Кейси", lead: "Історії консультацій: з чим приходили, що досліджували й що змінилося.", empty: "Кейси скоро зʼявляться.", open: "Читати кейс" },
@@ -19,12 +20,14 @@ export function WorkList({ lang, items }: { lang: Lang; items: WorkItem[] }) {
         <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
-      <div className="pt-8 md:pt-12">
-        <Text variant="eyebrow" data-reveal="slide">{t.eyebrow}</Text>
-        <Text variant="heading" as="h1" id="work-title" className="mt-3" data-reveal="slide">{t.title}</Text>
-        <Divider className="mt-6 max-w-56" data-reveal="draw" />
-        <Text variant="body" className="mt-6 max-w-sub" data-reveal="slide">{t.lead}</Text>
-      </div>
+      <IntroSequence>
+        <div className="pt-8 md:pt-12">
+          <Text variant="eyebrow" data-intro="label">{t.eyebrow}</Text>
+          <Text variant="heading" as="h1" id="work-title" className="mt-3" data-intro="title">{t.title}</Text>
+          <Divider className="mt-6 max-w-56" data-intro="divider" />
+          <Text variant="body" className="mt-6 max-w-sub" data-intro="text">{t.lead}</Text>
+        </div>
+      </IntroSequence>
       {items.length === 0 ? (
         <p className="mt-10 text-body text-ink-soft">{t.empty}</p>
       ) : (

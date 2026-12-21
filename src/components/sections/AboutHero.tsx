@@ -6,6 +6,7 @@ import { SectionEdge } from "../decor/SectionEdge";
 import { Spiral } from "../decor/Spiral";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
+import { useIntro } from "../motion/useIntro";
 import type { Lang } from "@/i18n";
 import { ABOUT_BY_LANG } from "./aboutText";
 
@@ -38,7 +39,11 @@ function followPath(path: HTMLElement, calm: boolean) {
 export function AboutHero({ lang, open, onToggle, embedded = false, children }: { lang: Lang; open: boolean; onToggle: () => void; embedded?: boolean; children?: ReactNode }) {
   const { INTRO, INTRO_CLOSING, LEAD, PERSON, UI } = ABOUT_BY_LANG[lang];
   // фото «летить» на нове місце: запам'ятовуємо, де воно було, і після зміни розкладки програємо рух від старої позиції
+  const sectionRef = useRef<HTMLElement>(null);
   const figureRef = useRef<HTMLElement>(null);
+  // вихід першого екрана лише на окремій сторінці «Про мене»; на головній блок нижче першого екрана
+  useIntro(sectionRef, !embedded);
+  const intro = (role: string) => (embedded ? {} : { "data-intro": role });
   const fromTop = useRef<number | null>(null);
   const opening = useRef(false);
   const toggle = () => {
@@ -64,6 +69,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
   }, [open]);
   return (
     <section
+      ref={sectionRef}
       id="about"
       aria-labelledby="about-title"
       className={["relative isolate flex min-h-view flex-col justify-center overflow-hidden bg-paper px-gutter-sm pb-18 md:px-gutter-md md:pb-26 xl:px-gutter", embedded ? "scroll-mt-header-compact" : "pt-header", ""].join(" ")}
@@ -82,12 +88,12 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
       <div className={["flex flex-col gap-8 pt-8 md:pt-section-sm lg:flex-row lg:gap-16 xl:gap-24", open ? "md:flex-row md:items-start md:gap-10 lg:items-start lg:pt-16" : "lg:items-center lg:pt-16"].join(" ")}>
         {/* телефон: підпис «Про мене», імʼя й лінія стоять над фото (на ширших екранах вони в колонці тексту) */}
         <div className="md:hidden">
-          <Text variant="eyebrow" onPaper>
+          <Text variant="eyebrow" onPaper {...intro("label")}>
             {PERSON.eyebrow}
           </Text>
-          <p className="mt-4 font-display text-heading-sm font-medium heading-letterpress">{PERSON.name}</p>
-          <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched">{PERSON.role}</p>
-          <Divider onPaper className="mt-8 max-w-56" />
+          <p className="mt-4 font-display text-heading-sm font-medium heading-letterpress" {...intro("text")}>{PERSON.name}</p>
+          <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched" {...intro("text")}>{PERSON.role}</p>
+          <Divider onPaper className="mt-8 max-w-56" {...intro("divider")} />
         </div>
         {/* фото в світлій рамці-паспарту з м'якою тінню; підпис під ним */}
         <figure
@@ -97,7 +103,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
             open ? "w-36 md:w-44 lg:w-44" : "w-full lg:w-112",
           ].join(" ")}
         >
-          <div className="group relative aspect-3/4 w-full max-w-md overflow-hidden border-6 border-paper shadow-photo ring-1 ring-line/40">
+          <div className="group relative aspect-3/4 w-full max-w-md overflow-hidden border-6 border-paper shadow-photo ring-1 ring-line/40" {...intro("media")}>
             <Image
               src="/images/about-photo.jpg"
               alt={UI.photoAlt}
@@ -107,35 +113,35 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>
-          <figcaption className={["text-center font-semibold uppercase text-ink-on-paper text-etched", open ? "hidden md:block md:text-micro" : "text-caption-fluid whitespace-nowrap md:whitespace-normal md:text-caption"].join(" ")}>
+          <figcaption {...intro("text")} className={["text-center font-semibold uppercase text-ink-on-paper text-etched", open ? "hidden md:block md:text-micro" : "text-caption-fluid whitespace-nowrap md:whitespace-normal md:text-caption"].join(" ")}>
             {UI.caption}
           </figcaption>
         </figure>
 
         <div className="min-w-0 flex-1">
           <div className="hidden md:block">
-            <Text variant="eyebrow" onPaper>
+            <Text variant="eyebrow" onPaper {...intro("label")}>
               {PERSON.eyebrow}
             </Text>
-            <p className="mt-4 font-display text-heading-sm font-medium heading-letterpress">{PERSON.name}</p>
-            <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched">{PERSON.role}</p>
-            <Divider onPaper className="mt-8 max-w-56" />
+            <p className="mt-4 font-display text-heading-sm font-medium heading-letterpress" {...intro("text")}>{PERSON.name}</p>
+            <p className="mt-2 text-body-sm font-medium text-ink-on-paper text-etched" {...intro("text")}>{PERSON.role}</p>
+            <Divider onPaper className="mt-8 max-w-56" {...intro("divider")} />
           </div>
-          <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="font-medium md:mt-5">
+          <Text variant="heading" as={embedded ? "h2" : "h1"} onPaper id="about-title" className="font-medium md:mt-5" {...intro("title")}>
             {UI.heading}
           </Text>
-          <Text variant="lead" onPaper className={["font-medium text-ink-on-paper", open ? "mt-4" : "mt-5"].join(" ")}>
+          <Text variant="lead" onPaper {...intro("text")} className={["font-medium text-ink-on-paper", open ? "mt-4" : "mt-5"].join(" ")}>
             {LEAD}</Text>
           <div className="mt-4 grid gap-3">
             {INTRO.map((t) => (
-              <Text key={t} variant="body" onPaper className="font-medium text-ink-on-paper">
+              <Text key={t} variant="body" onPaper {...intro("text")} className="font-medium text-ink-on-paper">
                 {t}
               </Text>
             ))}
           </div>
           {/* завершальна думка окремо: лінія зверху, курсив без рамки */}
-          <Divider onPaper className="mt-6 max-w-56" />
-          <Text variant="quote" onPaper className="mt-5 font-semibold">
+          <Divider onPaper className="mt-6 max-w-56" {...intro("divider")} />
+          <Text variant="quote" onPaper {...intro("text")} className="mt-5 font-semibold">
             {INTRO_CLOSING.join(" ")}
           </Text>
           {/* «Дізнатися більше» поруч із текстом: тиха кнопка-посилання, розгортає історію нижче */}
@@ -144,6 +150,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
             aria-expanded={open}
             aria-controls="story-content"
             onClick={toggle}
+            {...intro("text")}
             className="mt-3 inline-flex min-h-touch items-center gap-2 text-body font-semibold text-accent-deep hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
           >
             <span className="underline underline-offset-4">{open ? UI.less : UI.more}</span>
