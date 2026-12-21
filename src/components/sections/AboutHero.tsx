@@ -102,7 +102,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
               src="/images/about-photo.jpg"
               alt={UI.photoAlt}
               fill
-              priority
+              priority={!embedded}
               sizes="(min-width: 1024px) 32vw, 100vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />

@@ -65,14 +65,14 @@ export function Hero({ lang }: { lang: Lang }) {
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-canvas/70 to-transparent to-50%" />
       <div aria-hidden="true" className="absolute inset-0 bg-canvas-deep/50 md:hidden" />
 
-      <Image src="/images/light-rays.png" alt="" width={1254} height={1254} priority
+      <Image src="/images/light-rays.png" alt="" width={1254} height={1254}
         className={`${rays} hidden md:block -right-1/25 -top-3/50 w-2/5 max-w-145 origin-rays animate-rays-1-sm md:animate-rays-1`} />
       <Image src="/images/light-rays.png" alt="" width={1254} height={1254} aria-hidden
         className={`${rays} hidden md:block right-3/100 -top-9/100 w-3/10 opacity-10 blur-xs animate-rays-2-sm md:animate-rays-2`} />
 
       <div aria-hidden="true" className="pointer-events-none absolute -right-30 top-yantra-top aspect-yantra w-yantra opacity-15 lg:opacity-30 xl:yantra-offset-left xl:right-auto xl:opacity-60">
         <div className="absolute inset-0 origin-yantra animate-orbit-cw motion-reduce:animate-none">
-          <Image src="/images/yantra-glow-clean.png" alt="" fill sizes="570px" priority
+          <Image src="/images/yantra-glow-clean.png" alt="" fill sizes="570px"
             className="object-contain fx-smoke-a animate-smoke-1 motion-reduce:animate-none" />
         </div>
         <div className="absolute inset-0 origin-yantra animate-orbit-ccw motion-reduce:animate-none">
