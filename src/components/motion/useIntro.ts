@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, type RefObject } from "react";
-import { CustomEase, gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { CustomEase, gsap, useGSAP } from "@/lib/gsap";
+import { splitWords } from "./splitWords";
 import { tokenBezier, tokenPixels, tokenSeconds } from "./tokens";
 
-/** Ролі елементів першого екрана; їх ставить секція атрибутом `data-intro`. Порядок у масиві це порядок появи. */
-const ROLES = ["label", "title", "divider", "text", "actions", "media"] as const;
+// Ролі елементів першого екрана (`data-intro`), у порядку появи: label, title, divider, text, actions; media йде паралельно.
 
 /**
  * Вихід першого екрана при відкритті сторінки: мітка, заголовок по словах, лінія, текст, кнопки; фото розкривається згори вниз.
@@ -43,12 +43,11 @@ export function useIntro(scope: RefObject<HTMLElement | null>, enabled = true) {
         shown("label").forEach((el, i) => tl.fromTo(el, fade, { opacity: 1, y: 0 }, i * 0.1));
 
         shown("title").forEach((el, i) => {
-          const split = SplitText.create(el, { type: "words" });
-          for (const w of split.words) w.setAttribute("data-intro-word", "");
-          parts.push(...split.words);
-          gsap.set(split.words, fade);
+          const words = splitWords(el);
+          parts.push(...words);
+          gsap.set(words, fade);
           gsap.set(el, { opacity: 1 });
-          tl.to(split.words, { opacity: 1, y: 0, stagger: 0.08 }, 0.15 + i * 0.1);
+          tl.to(words, { opacity: 1, y: 0, stagger: 0.08 }, 0.15 + i * 0.1);
         });
 
         shown("divider").forEach((el) =>

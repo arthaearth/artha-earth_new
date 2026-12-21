@@ -43,21 +43,21 @@ export function BookingBlock({ lang, action }: { lang: Lang; action: BookingActi
         <div className="relative">
           {/* локальний туман: ялина за цим текстом розчиняється в дымці */}
           <div aria-hidden="true" className="absolute -inset-x-20 -inset-y-14 -z-10 hidden bg-radial from-paper/90 via-paper/60 via-35% to-paper/0 to-70% lg:block" />
-          <Text variant="lead" onPaper className="max-w-lead">
+          <Text variant="lead" onPaper className="max-w-lead" data-reveal="slide">
             {t.intro}
           </Text>
-          <Divider className="my-8 max-w-lead" />
+          <Divider className="my-8 max-w-lead" data-reveal="draw" />
           <dl className="grid max-w-lead grid-cols-2 gap-x-8 gap-y-5 md:gap-y-6">
             {t.prices.map((p) => (
-              <div key={p.name}>
+              <div key={p.name} data-reveal="slide">
                 <dt className="text-micro font-medium md:text-caption uppercase text-accent-deep text-etched">{p.name}</dt>
                 <dd className="mt-1 font-display text-lead md:text-title text-ink-on-paper text-etched">{p.price}</dd>
                 <dd className="text-caption font-medium md:text-body-sm text-ink-on-paper text-etched">{p.note}</dd>
               </div>
             ))}
           </dl>
-          <Divider className="my-8 max-w-lead" />
-          <Text variant="quote" onPaper className="max-w-lead">{t.quote}</Text>
+          <Divider className="my-8 max-w-lead" data-reveal="draw" />
+          <Text variant="quote" onPaper className="max-w-lead" data-reveal="slide">{t.quote}</Text>
         </div>
       }
     >

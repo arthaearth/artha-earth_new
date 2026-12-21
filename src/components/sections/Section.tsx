@@ -88,7 +88,7 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
                 {eyebrow}
               </Text>
             )}
-            <Text variant="heading" onPaper={paper} id={`${id}-title`} className={eyebrow ? "mt-3" : ""} data-reveal="slide">
+            <Text variant="heading" onPaper={paper} id={`${id}-title`} className={eyebrow ? "mt-3" : ""} data-reveal="title">
               {title}
             </Text>
           </>
@@ -97,7 +97,7 @@ export function Section({ id, eyebrow, title, children, className, tone = "plain
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-24">
             <div>
               {head}
-              {intro && <div className="mt-8" data-reveal="slide">{intro}</div>}
+              {intro && <div className="mt-8">{intro}</div>}
             </div>
             <div className="flex flex-col" data-reveal="slide">{children}</div>
           </div>

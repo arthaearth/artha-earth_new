@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "../fonts";
 import "./globals.css";
 import { LangShell } from "@/i18n/LangShell";
-import { RevealOnScroll } from "@/components/sections/RevealOnScroll";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { SiteChrome } from "@/components/sections/SiteChrome";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()).replace(/</g, "\\u003c") }} />
         <LangShell>
           <SiteChrome header={<SiteHeader />} footer={<SiteFooter />}>
-            <RevealOnScroll />
+            <ScrollReveal />
             {children}
           </SiteChrome>
         </LangShell>

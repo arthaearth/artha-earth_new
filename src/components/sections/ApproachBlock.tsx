@@ -32,24 +32,24 @@ export function ApproachBlock({ lang }: { lang: Lang }) {
       </div>
       <div className="w-full pt-8 md:pt-section-sm lg:pt-16">
         <Text variant="eyebrow" data-reveal="slide">{t.eyebrow}</Text>
-        <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap" data-reveal="slide">{t.title}</Text>
+        <Text variant="heading" as="h2" id="approach-title" className="mt-3 md:whitespace-nowrap" data-reveal="title">{t.title}</Text>
         <Divider className="mt-6 max-w-56" data-reveal="draw" />
-        <div className="mt-8" data-reveal="slide">
-          <p className="font-display text-title font-medium italic text-accent">{I.light}</p>
+        <div className="mt-8">
+          <p className="font-display text-title font-medium italic text-accent" data-reveal="slide">{I.light}</p>
           <ul className="mt-6 grid gap-6">
             {[A.lead, A.remember, A.value].map((t) => (
-              <li key={t} className="flex gap-4">
+              <li key={t} className="flex gap-4" data-reveal="slide">
                 <Spiral className="mt-1 size-5 shrink-0 text-line/60" strokeWidth={2} />
                 <p className="w-full text-lead-sm text-warm">{t}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-8 font-display text-title font-medium italic text-accent">{A.shine}</p>
+          <p className="mt-8 font-display text-title font-medium italic text-accent" data-reveal="slide">{A.shine}</p>
         </div>
       </div>
       <ol className="mt-10 grid w-full gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
         {steps.map((s) => (
-          <li key={s.n} className="flex">
+          <li key={s.n} className="flex" data-reveal="slide">
             <article className="card-glass card-shimmer relative flex w-full flex-col rounded-card p-6 shadow-card-emboss md:p-8">
               <span aria-hidden="true" className="absolute right-5 top-5 font-display text-title italic text-line/60">{s.n}</span>
               <h3 className="heading-emboss font-display text-title font-medium italic">{s.title}</h3>

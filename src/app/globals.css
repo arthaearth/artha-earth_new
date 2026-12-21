@@ -6,6 +6,22 @@
  * Решта коду посилається на токени за іменами (bg-canvas, text-ink, rounded-control…).
  * Назви за роллю, не за виглядом.
  */
+/* Токени руху читає й скрипт (GSAP), тому їх випускаємо завжди, навіть коли CSS на них не посилається. */
+@theme static {
+  /* ---- Рух: поява блоків при прокручуванні (один раз, спокійно) ---- */
+  --reveal-duration: 700ms; /* одна поява: підйом, слово заголовка */
+  --reveal-distance: 2rem;
+  --reveal-ease: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --reveal-draw-duration: 800ms; /* золота лінія «малюється» зліва направо */
+  --reveal-media-duration: 800ms; /* фото розкривається згори вниз */
+  --reveal-stagger: 120ms; /* пауза між сусідніми блоками ряду (кроки, картки, рядки списку) */
+  --reveal-word-stagger: 80ms; /* пауза між словами заголовка */
+  --parallax-shift: 6%; /* на скільки фото зсувається за прокруткою */
+  /* ---- Рух: вихід першого екрана при відкритті сторінки ---- */
+  --intro-duration: 1400ms; /* увесь вихід: мітка, заголовок по словах, текст, кнопки, фото */
+  --intro-failsafe: 2000ms; /* запас понад тривалість: якщо скрипт не запустився, елементи все одно зʼявляться */
+}
+
 @theme {
   /* Скидання стандартних шкал Tailwind: доступні лише токени проєкту. */
   --color-*: initial;
@@ -121,15 +137,6 @@
   --spacing-strip: 4.625rem; /* нижній рядок першого екрана */
   --spacing-control: 3.375rem; /* висота основного елемента керування */
   --spacing-touch: 2.75rem; /* мінімальна зона дотику */
-  /* ---- Рух: поява блоків при прокручуванні (один раз, спокійно) ---- */
-  --reveal-duration: 500ms;
-  --reveal-distance: 1.25rem;
-  --reveal-ease: cubic-bezier(0.22, 0.8, 0.26, 1);
-  --reveal-draw-duration: 900ms; /* золота лінія «малюється» зліва направо */
-  --reveal-stagger: 220ms; /* пауза між сусідніми блоками ряду (кроки, картки) */
-  /* ---- Рух: вихід першого екрана при відкритті сторінки ---- */
-  --intro-duration: 1400ms; /* увесь вихід: мітка, заголовок по словах, текст, кнопки, фото */
-  --intro-failsafe: 2000ms; /* запас понад тривалість: якщо скрипт не запустився, елементи все одно зʼявляться */
   --spacing-hero-min: 53.4375rem;
   --spacing-hero-max: 62.5rem;
   --spacing-yantra: 35.5625rem;
@@ -372,26 +379,5 @@
   [data-intro="divider"][data-intro-state="done"],
   [data-intro="media"][data-intro-state="done"] { clip-path: none; }
 }
-[data-intro-word] { background: inherit; -webkit-background-clip: text; background-clip: text; }
+[data-word] { background: inherit; -webkit-background-clip: text; background-clip: text; }
 
-/* Поява при прокручуванні. Елемент із data-reveal (slide: піднімається й проявляється, fade: лише проявляється) ховає й показує скрипт RevealOnScroll;
-   без скрипта чи при «менше руху» нічого не ховається. Перший екран не анімується. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal-state="pending"] { opacity: 0; }
-  [data-reveal="slide"][data-reveal-state="pending"] { transform: translateY(var(--reveal-distance)); }
-  [data-reveal-state="shown"] {
-    transition: opacity var(--reveal-duration) var(--reveal-ease), transform var(--reveal-duration) var(--reveal-ease);
-  }
-  /* лінія: не проявляється, а відкривається зліва направо */
-  [data-reveal="draw"][data-reveal-state="pending"] { opacity: 1; clip-path: inset(0 100% 0 0); }
-  [data-reveal="draw"][data-reveal-state="shown"] { clip-path: inset(0); transition: clip-path var(--reveal-draw-duration) var(--reveal-ease); }
-  /* ряд блоків з'являється по черзі: у два стовпці з 768 px, у чотири з 1024 px (кроки 01–04) */
-  @media (min-width: 48rem) {
-    [data-reveal-state="shown"][data-reveal-order="1"],
-    [data-reveal-state="shown"][data-reveal-order="3"] { transition-delay: var(--reveal-stagger); }
-  }
-  @media (min-width: 64rem) {
-    [data-reveal-state="shown"][data-reveal-order="2"] { transition-delay: calc(var(--reveal-stagger) * 2); }
-    [data-reveal-state="shown"][data-reveal-order="3"] { transition-delay: calc(var(--reveal-stagger) * 3); }
-  }
-}

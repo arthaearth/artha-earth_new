@@ -22,7 +22,7 @@ export function ContactsBlock({ lang }: { lang: Lang }) {
         <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/90" />
         <div className="absolute inset-0 bg-linear-to-r from-canvas/70 via-transparent to-canvas/70" />
       </div>
-      <h2 id="contacts-title" data-reveal="slide" className="font-display text-heading-sm font-normal italic tracking-display heading-emboss">
+      <h2 id="contacts-title" data-reveal="title" className="font-display text-heading-sm font-normal italic tracking-display heading-emboss">
         {t.title}
       </h2>
       <div data-reveal="slide" className="mt-5 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-4">
@@ -30,6 +30,7 @@ export function ContactsBlock({ lang }: { lang: Lang }) {
         <ContactLink primary label="WhatsApp" href={CONTACTS.whatsapp} target="_blank" rel="noopener noreferrer" />
       </div>
       <a
+        data-reveal="slide"
         href={localePath(lang, "/contact")}
         className="mt-3 inline-flex min-h-touch items-center gap-2 text-body-sm font-semibold text-accent-soft hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
       >

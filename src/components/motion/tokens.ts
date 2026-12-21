@@ -22,3 +22,9 @@ export function tokenBezier(name: string): string {
   const nums = css().getPropertyValue(name).match(/-?\d*\.?\d+/g);
   return nums && nums.length === 4 ? nums.join(",") : "0.22,0.8,0.26,1";
 }
+
+/** Число з токена без одиниць («6%» дає 6). */
+export function tokenNumber(name: string): number {
+  const n = Number.parseFloat(css().getPropertyValue(name));
+  return Number.isNaN(n) ? 0 : n;
+}

@@ -275,7 +275,7 @@ export function ConsultationsGrid({ lang, embedded = false }: { lang: Lang; embe
       <IntroSequence enabled={!embedded}>
         <div className="pt-8 md:pt-section-sm lg:pt-16">
           <Text variant="eyebrow" {...head("label", "slide")}>{t.eyebrow}</Text>
-          <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3" {...head("title", "slide")}>
+          <Text variant="heading" as={embedded ? "h2" : "h1"} id="services-title" className="mt-3" {...head("title", "title")}>
             {t.title}
           </Text>
           <Divider className="mt-6 max-w-56" {...head("divider", "draw")} />

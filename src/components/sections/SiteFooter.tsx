@@ -20,7 +20,7 @@ export function SiteFooter() {
   return (
     <footer className="relative bg-canvas-footer px-gutter-sm pb-8 pt-10 md:px-gutter-md xl:px-gutter">
       <Divider className="absolute inset-x-0 top-0" />
-      <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between" data-reveal="fade">
         <Logo href={localePath(lang)} />
         <nav aria-label={t.label} className="flex flex-col md:flex-row md:gap-6">
           {NAV_ITEMS.map((i) => (
@@ -35,7 +35,7 @@ export function SiteFooter() {
           ))}
         </nav>
       </div>
-      <p className="mt-8 text-caption text-ink-soft">{t.rights}</p>
+      <p className="mt-8 text-caption text-ink-soft" data-reveal="fade">{t.rights}</p>
     </footer>
   );
 }

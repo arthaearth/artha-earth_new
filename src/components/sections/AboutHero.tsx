@@ -43,7 +43,9 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
   const figureRef = useRef<HTMLElement>(null);
   // вихід першого екрана лише на окремій сторінці «Про мене»; на головній блок нижче першого екрана
   useIntro(sectionRef, !embedded);
-  const intro = (role: string) => (embedded ? {} : { "data-intro": role });
+  // окрема сторінка: вихід першого екрана (data-intro); на головній блок нижче першого екрана й з'являється при прокручуванні (data-reveal)
+  const reveal = { title: "title", divider: "draw", media: "media" } as Record<string, string>;
+  const intro = (role: string) => (embedded ? { "data-reveal": reveal[role] ?? "slide" } : { "data-intro": role });
   const fromTop = useRef<number | null>(null);
   const opening = useRef(false);
   const toggle = () => {
@@ -104,6 +106,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
           ].join(" ")}
         >
           <div className="group relative aspect-3/4 w-full max-w-md overflow-hidden border-6 border-paper shadow-photo ring-1 ring-line/40" {...intro("media")}>
+            <div data-parallax className="absolute inset-0">
             <Image
               src="/images/about-photo.jpg"
               alt={UI.photoAlt}
@@ -112,6 +115,7 @@ export function AboutHero({ lang, open, onToggle, embedded = false, children }: 
               sizes="(min-width: 1024px) 32vw, 100vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
+            </div>
           </div>
           <figcaption {...intro("text")} className={["text-center font-semibold uppercase text-ink-on-paper text-etched", open ? "hidden md:block md:text-micro" : "text-caption-fluid whitespace-nowrap md:whitespace-normal md:text-caption"].join(" ")}>
             {UI.caption}

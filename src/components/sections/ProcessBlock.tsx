@@ -51,10 +51,10 @@ export function ProcessBlock({ lang }: { lang: Lang }) {
         <div className="absolute inset-0 bg-linear-to-b from-paper via-paper/80 via-15% to-paper/0 to-45%" />
       </div>
       <div>
-        <Text variant="heading" as="h2" onPaper id="process-title" data-reveal="slide">{t.title}</Text>
+        <Text variant="heading" as="h2" onPaper id="process-title" data-reveal="title">{t.title}</Text>
         <ol className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {t.steps.map((s, i) => (
-            <li key={s.n} data-reveal="slide" data-reveal-order={i}>
+          {t.steps.map((s) => (
+            <li key={s.n} data-reveal="slide">
               <Divider onPaper data-reveal="draw" />
               <span className="mt-5 block font-display text-heading-sm italic text-accent-deep text-etched">{s.n}</span>
               <h3 className="mt-2 font-display text-title font-medium italic text-accent-deep text-etched">{s.title}</h3>
@@ -63,7 +63,7 @@ export function ProcessBlock({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ol>
-        <div className="mt-12">
+        <div className="mt-12" data-reveal="slide">
           <a
             href="#booking"
             className="inline-flex min-h-touch items-center gap-2 text-body font-semibold text-accent-deep transition hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-deep"
