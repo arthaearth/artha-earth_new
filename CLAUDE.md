@@ -4,7 +4,7 @@
 
 ## Стек
 - Next.js (App Router), TypeScript, Tailwind CSS 4.
-- Анімації: GSAP (`gsap`, `@gsap/react`, плагін ScrollTrigger); офіційні скіли GSAP лежать у `.agents/skills` (`gsap-*`).
+- Анімації: GSAP (`gsap`, `@gsap/react`, плагін ScrollTrigger); офіційні скіли GSAP лежать у `.agents/skills` (`gsap-*`). Правила руху нашого проєкту: скіл `.claude/skills/motion` (доповнює `gsap-*`; читай його перед будь-якою анімацією).
 - Storybook для документації компонентів і токенів; Vercel для публікації.
 
 ## Робота з Git
