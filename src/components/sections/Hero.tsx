@@ -73,11 +73,11 @@ export function Hero({ lang }: { lang: Lang }) {
 
       <div aria-hidden="true" className="pointer-events-none absolute -right-30 top-yantra-top aspect-yantra w-yantra opacity-15 lg:opacity-30 xl:yantra-offset-left xl:right-auto xl:opacity-60">
         <div className="absolute inset-0 origin-yantra animate-orbit-cw motion-reduce:animate-none">
-          <Image src="/images/yantra-glow-clean.png" alt="" fill sizes="570px"
+          <Image src="/images/yantra-glow-clean.png" alt="" fill sizes="(min-width: 1024px) 570px, 190px" quality={50} loading="eager" fetchPriority="high"
             className="object-contain fx-smoke-a animate-smoke-1 motion-reduce:animate-none" />
         </div>
-        <div className="absolute inset-0 origin-yantra animate-orbit-ccw motion-reduce:animate-none">
-          <Image src="/images/yantra-glow-clean.png" alt="" fill sizes="570px"
+        <div className="absolute inset-0 hidden origin-yantra animate-orbit-ccw motion-reduce:animate-none lg:block">
+          <Image src="/images/yantra-glow-clean.png" alt="" fill sizes="(min-width: 1024px) 570px, 190px" quality={50}
             className="object-contain opacity-60 mix-blend-screen fx-smoke-b animate-smoke-2 motion-reduce:animate-none" />
         </div>
         <SriYantra />
