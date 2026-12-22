@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { tokenSeconds } from "../motion/tokens";
 
 /**
  * Золоті частинки: кілька неспішно пливуть екраном. Поки курсор (або палець) рухається,
@@ -27,7 +28,8 @@ export function GoldDust() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let W = 0, H = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // на вузьких екранах (телефон) частинки м'які й дрібні: рахуємо без підвищеної щільності, це вдвічі дешевше
+    const dpr = window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     const resize = () => {
       const r = hero.getBoundingClientRect();
       W = r.width; H = r.height;
@@ -143,10 +145,19 @@ export function GoldDust() {
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
     };
-    raf = requestAnimationFrame(frame);
+    // частинки стартують, коли закінчився вихід першого екрана: щоб не відбирати кадри в тексту, що з'являється
+    let start = 0;
+    const begin = () => {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+      canvas.style.opacity = "1";
+    };
+    if (reduce) begin();
+    else start = window.setTimeout(begin, tokenSeconds("--intro-duration") * 1000);
 
     return () => {
       alive = false;
+      window.clearTimeout(start);
       cancelAnimationFrame(raf);
       ro.disconnect();
       hero.removeEventListener("pointermove", onMove);
@@ -156,5 +167,5 @@ export function GoldDust() {
     };
   }, []);
 
-  return <canvas ref={ref} className="pointer-events-none absolute inset-0 size-full" aria-hidden />;
+  return <canvas ref={ref} className="pointer-events-none absolute inset-0 size-full opacity-0 transition-opacity duration-700" aria-hidden />;
 }
