@@ -10,6 +10,7 @@ import { ConsultationsGrid } from "@/components/sections/ConsultationsGrid";
 import { ContactsBlock } from "@/components/sections/ContactsBlock";
 import { Hero } from "@/components/sections/Hero";
 import { ProcessBlock } from "@/components/sections/ProcessBlock";
+import { ToolsBlock } from "@/components/sections/ToolsBlock";
 
 /** Головна гортається вниз по порядку: перший екран, «Про мене», «Консультації», «Як проходить консультація», «Мій підхід», форма заявки, контакти. */
 export function HomePage({ lang }: { lang: Lang }) {
@@ -34,6 +35,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
     <>
       <main>
         <AboutContent lang={lang} />
+        <ToolsBlock lang={lang} />
         <AboutCta lang={lang} />
       </main>
     </>
