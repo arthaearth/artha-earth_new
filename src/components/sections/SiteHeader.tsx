@@ -74,6 +74,7 @@ export function SiteHeader() {
 
   return (
     <header
+      style={{ viewTransitionName: "site-header" }}
       className={[
         "fixed inset-x-0 top-0 z-50 grid items-center px-gutter-sm transition-all duration-300 motion-reduce:transition-colors",
         "grid-cols-bar-sm md:px-gutter-md lg:grid-cols-bar xl:px-gutter",

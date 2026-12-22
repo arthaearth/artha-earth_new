@@ -30,8 +30,11 @@ description: Правила руху на сайті Artha & Earth: де жив�
 - Кожен інтерактивний компонент має історію Storybook зі станами; змінили стани, оновіть історію.
 
 ## Перехід між сторінками
-- Якщо потрібен перехід між сторінками, це `<ViewTransition>` (React, див. `node_modules/next/dist/docs/01-app/02-guides/view-transitions.md`), не GSAP. GSAP сторінки не чіпає: не анімує вихід сторінки, не перехоплює навігацію, не тримає стару сторінку на екрані.
-- Зараз ViewTransition у проєкті не підключений: сторінка відкривається першим екраном, що проявляється. Підключати лише за окремим проханням. Перед підключенням перевір, що він не конфліктує з `data-intro` і `ScrollReveal`.
+- Це View Transitions API браузера, не GSAP. GSAP сторінки не чіпає: не анімує вихід сторінки, не перехоплює навігацію, не тримає стару сторінку на екрані.
+- Усі посилання сайту (`NavLink`, `Button`, футер) звичайні `<a>`: кожен перехід повністю перезавантажує сторінку. Тому працює CSS `@view-transition { navigation: auto }` у `globals.css`: простий crossfade (`::view-transition-old/new(root)`, токени `--page-fade-out-duration` і `--page-fade-in-duration`). Шапка стоїть на місці: `viewTransitionName: "site-header"` у `SiteHeader` і стилі `::view-transition-*(site-header)`.
+- React `<ViewTransition>` (див. `node_modules/next/dist/docs/01-app/02-guides/view-transitions.md`) спрацює лише на клієнтській навігації (`next/link`). Підключати його, якщо посилання стануть `next/link`: обгортка кожної сторінки (`<main>`), не layout.
+- Не додавай перехідного руху (слайди, масштаб): лише прозорість. При «менше руху» crossfade лишається.
+- Після зміни перевір: перехід `startViewTransition` справді запускається (подія `pagereveal`, `viewTransition` не `null`), вихід першого екрана після нього грає, після «Назад» усе видно.
 
 ## Reduced motion (`prefers-reduced-motion: reduce`)
 Сайт не рухається; лишається плавне проявлення (`opacity`) і зміна кольору.

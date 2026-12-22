@@ -20,6 +20,8 @@
   /* ---- Рух: вихід першого екрана при відкритті сторінки ---- */
   --intro-duration: 1400ms; /* увесь вихід: мітка, заголовок по словах, текст, кнопки, фото */
   --intro-failsafe: 2000ms; /* запас понад тривалість: якщо скрипт не запустився, елементи все одно зʼявляться */
+  --page-fade-out-duration: 150ms; /* перехід між сторінками: стара сторінка зникає швидко */
+  --page-fade-in-duration: 210ms; /* нова проявляється трохи повільніше */
 }
 
 @theme {
@@ -381,3 +383,41 @@
 [data-intro="media"][data-intro-state="done"] { clip-path: none; }
 [data-word] { background: inherit; -webkit-background-clip: text; background-clip: text; }
 
+
+/* Перехід між сторінками: простий crossfade через View Transitions API браузера (без GSAP).
+   Усі посилання сайту повністю перезавантажують сторінку, тому працює міждокументна версія (@view-transition).
+   Браузер без підтримки просто відкриває сторінку без переходу. Тривалості в токенах `--page-fade-*`. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: var(--page-fade-out-duration) ease-in both page-fade-out;
+}
+::view-transition-new(root) {
+  animation: var(--page-fade-in-duration) ease-out both page-fade-in;
+}
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+/* шапка стоїть на місці: без власної анімації, без подвійного зображення */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* клацання під час переходу проходять на живу сторінку */
+::view-transition {
+  pointer-events: none;
+}
