@@ -11,7 +11,9 @@ const nextConfig: NextConfig = {
   // кейси читаються з файлів content/work: на Vercel вони мають потрапити у збірку функцій
   outputFileTracingIncludes: { "/**": ["./content/**/*"] },
   // якість зображень: 75 за замовчуванням, 50 для димчастих декоративних шарів (янтра)
-  images: { qualities: [50, 75] },
+  images: { qualities: [50, 75], formats: ["image/avif", "image/webp"] },
+  // стилі вбудовано в HTML (≈14 КБ стисненими): перший екран не чекає окремого CSS-файлу
+  experimental: { inlineCss: true },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
