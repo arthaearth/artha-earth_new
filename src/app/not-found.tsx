@@ -9,8 +9,8 @@ import { Divider } from "@/components/ui/Divider";
 import { Text } from "@/components/ui/Text";
 
 const TEXT = {
-  uk: { eyebrow: "Помилка 404", title: "Сторінку не знайдено", lead: "Можливо, адреса змінилася або сторінки більше немає. Поверніться на головну: там усе, що потрібно.", home: "На головну" },
-  ru: { eyebrow: "Ошибка 404", title: "Страница не найдена", lead: "Возможно, адрес изменился или страницы больше нет. Вернитесь на главную: там всё, что нужно.", home: "На главную" },
+  uk: { eyebrow: "Помилка 404", title: "Сторінку не знайдено", lead: "Такої сторінки немає: можливо, адреса змінилася.", home: "На головну", work: "Усі кейси" },
+  ru: { eyebrow: "Ошибка 404", title: "Страница не найдена", lead: "Такой страницы нет: возможно, адрес изменился.", home: "На главную", work: "Все кейсы" },
 };
 
 /** Сторінка «не знайдено» (404): у стилі сайту, мова за адресою. Шапка й футер підключає layout. */
@@ -31,8 +31,9 @@ export default function NotFound() {
             <Text variant="display" as="h1" id="not-found-title" className="mt-3" data-intro="title">{t.title}</Text>
             <Divider className="mt-6 max-w-56" data-intro="divider" />
             <Text variant="lead" className="mt-6 max-w-lead" data-intro="text">{t.lead}</Text>
-            <div className="mt-10 flex" data-intro="actions">
+            <div className="mt-10 flex flex-wrap items-center gap-4 md:gap-9" data-intro="actions">
               <Button href={localePath(lang)} withArrow className="w-full md:w-auto">{t.home}</Button>
+              <Button href={localePath(lang, "/work")} variant="outline" className="w-full md:w-auto">{t.work}</Button>
             </div>
           </div>
         </IntroSequence>
