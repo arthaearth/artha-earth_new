@@ -234,7 +234,7 @@ const FOREST = [
   "object-right-bottom",
   "object-left-bottom -scale-x-100",
   "object-bottom scale-150 origin-bottom",
-  "object-left -scale-x-100 scale-125 origin-bottom-right",
+  "object-center scale-110 origin-bottom",
   "object-right scale-125 origin-bottom-left",
   "object-center -scale-x-100 scale-150 origin-bottom",
 ];
