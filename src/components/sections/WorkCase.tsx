@@ -16,13 +16,13 @@ const renderers: DocumentRendererProps["renderers"] = {
   block: {
     heading: ({ level, children }) => {
       const Tag = (level === 2 ? "h2" : "h3") as "h2" | "h3";
-      return <Tag className="mt-10 font-display text-title font-medium italic text-accent first:mt-0">{children}</Tag>;
+      return <Tag className="mt-10 max-w-sub font-display text-title font-medium italic text-accent first:mt-0">{children}</Tag>;
     },
-    paragraph: ({ children, textAlign }) => <p style={{ textAlign }} className="mt-5 text-body-sm text-ink-soft text-lift md:text-body">{children}</p>,
-    blockquote: ({ children }) => <blockquote className="mt-8 border-l border-line pl-6 font-display text-quote italic text-accent">{children}</blockquote>,
+    paragraph: ({ children, textAlign }) => <p style={{ textAlign }} className="mt-5 max-w-sub text-body-sm text-ink-soft text-lift md:text-body">{children}</p>,
+    blockquote: ({ children }) => <blockquote className="mt-8 max-w-sub border-l border-line pl-6 font-display text-quote italic text-accent">{children}</blockquote>,
     list: ({ type, children }) => {
       const Tag = type === "ordered" ? "ol" : "ul";
-      return <Tag className={["mt-5 grid gap-2 pl-6 text-body-sm text-ink-soft md:text-body", type === "ordered" ? "list-decimal" : "list-disc"].join(" ")}>{children.map((c, i) => <li key={i}>{c}</li>)}</Tag>;
+      return <Tag className={["mt-5 grid max-w-sub gap-2 pl-6 text-body-sm text-ink-soft md:text-body", type === "ordered" ? "list-decimal" : "list-disc"].join(" ")}>{children.map((c, i) => <li key={i}>{c}</li>)}</Tag>;
     },
     image: ({ src, alt }) => (
       // eslint-disable-next-line @next/next/no-img-element
@@ -68,7 +68,7 @@ export function WorkCase({ lang, item, content, preview }: Props) {
             {CATEGORY_LABEL[lang][item.category] ?? item.category}
             {item.year ? ` · ${item.year}` : ""}
           </Text>
-          <Text variant="display" as="h1" id="case-title" className="mt-3 max-w-hero" data-intro="title">{item.title}</Text>
+          <Text variant="display" as="h1" id="case-title" className="mt-3 max-w-hero text-balance" data-intro="title">{item.title}</Text>
           <Divider className="mt-6 max-w-56" data-intro="divider" />
           <Text variant="lead" className="mt-6 max-w-lead" data-intro="text">{item.summary}</Text>
         </div>
@@ -80,7 +80,7 @@ export function WorkCase({ lang, item, content, preview }: Props) {
           </div>
         )}
         </IntroSequence>
-        <div className="mt-10 max-w-sub md:mt-14" data-reveal="slide">
+        <div className="mt-10 md:mt-14" data-reveal="slide">
           <DocumentRenderer document={content} renderers={renderers} componentBlocks={{}} />
         </div>
         <a href={localePath(lang, "/", "#booking")} className="mt-12 inline-flex min-h-touch items-center text-nav font-medium uppercase text-accent-soft underline underline-offset-8 hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">{t.cta} →</a>

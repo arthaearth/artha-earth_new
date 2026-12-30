@@ -114,7 +114,7 @@
   --text-caption: 0.875rem;
   --text-caption--line-height: 1.5;
   --text-caption--letter-spacing: 0.09em;
-  --text-caption-fluid: clamp(0.5625rem, 2.85vw, 0.75rem);
+  --text-caption-fluid: clamp(0.6875rem, 3.2vw, 0.75rem);
   --text-caption-fluid--line-height: 1.5;
   --text-caption-fluid--letter-spacing: 0.06em;
   --text-micro: 0.75rem;
