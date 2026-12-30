@@ -75,6 +75,10 @@ export default config({
           directory: "public/images/work",
           publicPath: "/images/work/",
         }),
+        coverAlt: fields.text({
+          label: "Cover image description (alt text)",
+          description: "One short sentence that says what is in the cover image, for people who cannot see it and for screen readers. Example: “Misty spruce forest on a mountain slope”. Do not start with “Image of”. Leave empty only if the image is purely decorative.",
+        }),
         ogImage: fields.image({
           label: "Share image",
           description: "JPG or PNG, 1200 × 630 px. Shown when the link is shared in messengers and social networks. Optional: the cover is used if empty.",

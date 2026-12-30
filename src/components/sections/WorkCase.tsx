@@ -75,7 +75,7 @@ export function WorkCase({ lang, item, content, preview }: Props) {
         {item.cover && (
           <div className="relative mt-10 aspect-cover w-full overflow-hidden rounded-card shadow-card-emboss" data-intro="media">
             <div data-parallax className="absolute inset-0">
-              <Image src={item.cover} alt="" fill priority sizes="100vw" className="object-cover" />
+              <Image src={item.cover} alt={item.coverAlt} fill priority sizes="100vw" className="object-cover" />
             </div>
           </div>
         )}

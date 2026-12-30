@@ -12,6 +12,8 @@ export type WorkItem = {
   category: string;
   year: number | null;
   cover: string | null;
+  /** Опис обкладинки для скрінрідерів; порожній, якщо картинка суто декоративна. */
+  coverAlt: string;
   ogImage: string | null;
   order: number | null;
   draft: boolean;
@@ -40,13 +42,14 @@ function byOrder(a: WorkItem, b: WorkItem) {
   return ao - bo || (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title, "uk");
 }
 
-const toItem = (slug: string, e: { title: string; summary: string; category: string; year: number | null; cover: string | null; ogImage: string | null; order: number | null; draft: boolean }): WorkItem => ({
+const toItem = (slug: string, e: { title: string; summary: string; category: string; year: number | null; cover: string | null; coverAlt: string; ogImage: string | null; order: number | null; draft: boolean }): WorkItem => ({
   slug,
   title: e.title,
   summary: e.summary,
   category: e.category,
   year: e.year,
   cover: e.cover,
+  coverAlt: e.coverAlt,
   ogImage: e.ogImage,
   order: e.order,
   draft: e.draft,

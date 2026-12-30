@@ -40,7 +40,7 @@ export function WorkList({ lang, items }: { lang: Lang; items: WorkItem[] }) {
               >
                 {w.cover && (
                   <span className="relative block aspect-cover w-full overflow-hidden">
-                    <Image src={w.cover} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" className="object-cover transition duration-300 ease-out motion-safe:group-hover/card:scale-105 motion-safe:group-focus-visible/card:scale-105" />
+                    <Image src={w.cover} alt={w.coverAlt} fill sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" className="object-cover transition duration-300 ease-out motion-safe:group-hover/card:scale-105 motion-safe:group-focus-visible/card:scale-105" />
                   </span>
                 )}
                 <span className="flex flex-1 flex-col p-6 md:p-8">
