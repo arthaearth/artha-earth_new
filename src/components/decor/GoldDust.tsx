@@ -85,10 +85,12 @@ export function GoldDust() {
       hero.addEventListener("pointercancel", onLeave);
     }
 
-    let raf = 0, last = performance.now(), alive = true;
+    let raf = 0, last = performance.now(), alive = true, visible = true, started = false;
     const t0 = last;
     const frame = (now: number) => {
       if (!alive) return;
+      // першого екрана не видно (прогорнули вниз): цикл зупиняємо, щоб не відбирати кадри в решти сторінки
+      if (!visible) { raf = 0; return; }
       raf = requestAnimationFrame(frame);
       if (document.hidden) { last = now; return; }
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -147,7 +149,16 @@ export function GoldDust() {
     };
     // частинки стартують, коли закінчився вихід першого екрана: щоб не відбирати кадри в тексту, що з'являється
     let start = 0;
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && started && !raf && alive) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    });
+    io.observe(hero);
     const begin = () => {
+      started = true;
       last = performance.now();
       raf = requestAnimationFrame(frame);
       canvas.style.opacity = "1";
@@ -160,6 +171,7 @@ export function GoldDust() {
       window.clearTimeout(start);
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
       hero.removeEventListener("pointermove", onMove);
       hero.removeEventListener("pointerleave", onLeave);
       hero.removeEventListener("pointerup", onLeave);

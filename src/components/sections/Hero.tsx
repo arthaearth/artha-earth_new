@@ -5,6 +5,7 @@ import { Button } from "../ui/Button";
 import { Divider } from "../ui/Divider";
 import { Text } from "../ui/Text";
 import { IntroSequence } from "../motion/IntroSequence";
+import { PauseOffscreen } from "../motion/PauseOffscreen";
 import type { Lang } from "@/i18n";
 
 const TEXT = {
@@ -83,6 +84,7 @@ export function Hero({ lang }: { lang: Lang }) {
         <SriYantra />
         <div className="absolute -inset-11/50 mix-blend-screen animate-light motion-reduce:animate-none bg-yantra-light" />
       </div>
+      <PauseOffscreen />
       <GoldDust />
 
       <IntroSequence>

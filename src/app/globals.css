@@ -421,3 +421,10 @@
 ::view-transition {
   pointer-events: none;
 }
+
+/* Перший екран не видно (прогорнули вниз): безперервні CSS-анімації стоять, щоб не рахувати їх даремно. Знімає PauseOffscreen. */
+[data-hero][data-offscreen] *,
+[data-hero][data-offscreen] *::before,
+[data-hero][data-offscreen] *::after {
+  animation-play-state: paused !important;
+}

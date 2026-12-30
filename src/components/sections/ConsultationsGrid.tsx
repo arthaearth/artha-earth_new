@@ -229,6 +229,16 @@ const TEXT = {
   ru: { eyebrow: "Консультации", title: "Направления консультаций", choose: "Выбрать направление", cards: CARDS_RU },
 };
 
+/** На мобільній у кожній картці свій фрагмент лісу: різний зсув і дзеркало, щоб сосни не повторювалися. */
+const FOREST = [
+  "object-right-bottom",
+  "object-left-bottom -scale-x-100",
+  "object-bottom scale-150 origin-bottom",
+  "object-left -scale-x-100 scale-125 origin-bottom-right",
+  "object-right scale-125 origin-bottom-left",
+  "object-center -scale-x-100 scale-150 origin-bottom",
+];
+
 /** Сторінка «Консультації»: шість напрямів обʼємними картками, у кожної «Дізнатися більше» та «Обрати напрям» (веде до форми запису). */
 export function ConsultationsGrid({ lang, embedded = false }: { lang: Lang; embedded?: boolean }) {
   const t = TEXT[lang];
@@ -294,7 +304,7 @@ export function ConsultationsGrid({ lang, embedded = false }: { lang: Lang; embe
               >
                 {/* на мобільній у кожній картці свої ялини внизу: скло лишається, ліс проступає крізь нього */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-card lg:hidden">
-                  <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className="object-cover object-right-bottom opacity-70" />
+                  <Image src="/images/hero-forest.jpg" alt="" fill sizes="100vw" className={["object-cover opacity-70", FOREST[i % FOREST.length]].join(" ")} />
                   <div className="absolute inset-0 bg-linear-to-b from-canvas via-canvas/60 to-canvas/10" />
                 </div>
                 <span aria-hidden="true" className="absolute right-5 top-5 font-display text-title italic text-line/60">
