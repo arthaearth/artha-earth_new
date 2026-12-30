@@ -16,7 +16,7 @@ description: Правила руху на сайті Artha & Earth: де жив�
 - Анімуємо лише `transform` і `opacity`.
 
 ## Вихід першого екрана
-Атрибути `data-intro="label|title|divider|text|actions|media"`. Серверну секцію обгорни `IntroSequence`, клієнтську підключи хуком `useIntro(ref)`. Усе вкладається в `--intro-duration` (1,4 с). Секція нижче першого екрана (`embedded`) `data-intro` не ставить, а ставить `data-reveal`. CSS ховає `[data-intro]`, а запасна анімація показує їх сама, якщо скрипт не запустився: не ламай це.
+Атрибути `data-intro="label|title|divider|text|actions|media"`. Серверну секцію обгорни `IntroSequence`, клієнтську підключи хуком `useIntro(ref)`. Усе вкладається в `--intro-duration` (1 с). Секція нижче першого екрана (`embedded`) `data-intro` не ставить, а ставить `data-reveal`. CSS ховає `[data-intro]`, а запасна анімація показує їх сама, якщо скрипт не запустився: не ламай це.
 
 ## Поява при скролі і сітка кейсів
 - Атрибут `data-reveal` на елементі: `slide`, `fade`, `title` (по словах), `draw` (лінія), `media` (фото). `data-parallax` на обгортці картинки.
